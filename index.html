@@ -24,6 +24,40 @@ main{max-width:760px;margin:0 auto;padding:18px 16px 80px}
 .hide{display:none!important}
 svg.i{width:20px;height:20px;vertical-align:middle}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.appbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:10px 2px;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);margin:-18px -2px 4px}
+.ring.sm{width:44px;height:44px;position:relative;flex:none}.ring.sm svg{width:44px;height:44px;transform:rotate(-90deg)}.ring.sm b{position:absolute;inset:0;display:grid;place-items:center;font:800 10px Archivo,sans-serif;color:var(--led)}
+.abt{flex:1;display:flex;flex-direction:column;line-height:1.3}.abt>b{font:900 17px "Noto Serif TC",serif}.abt>span{font-size:12.5px;color:var(--mute)}.abt>span b{color:#fff;font-family:Archivo,sans-serif}
+.instb{background:var(--magic);color:#fff;font-weight:700;padding:0 14px;min-height:38px}
+nav#nav{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:30;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:0;padding:6px 4px calc(6px + env(safe-area-inset-bottom));background:#0b1226f2;backdrop-filter:blur(12px);border-top:1px solid #243154;border-bottom:0}
+nav#nav button{display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;font-size:11px;color:var(--mute);border-radius:12px;background:none;box-shadow:none}
+nav#nav button svg{width:24px;height:24px}
+nav#nav button.on{color:#fff;background:none;box-shadow:none;font-weight:700}
+nav#nav button.on svg{color:#8fb4ff;filter:drop-shadow(0 0 6px #6d8cff)}
+main{padding-bottom:110px!important}
+.sync{font-size:12px;margin:0 2px 10px}
+@media(min-width:900px){nav#nav{left:50%;transform:translateX(-50%);max-width:760px;border-radius:20px 20px 0 0;border:1px solid #243154}}
+
+.wd.row{display:flex;align-items:center;gap:8px;padding:8px 10px;margin-bottom:6px;border-radius:14px}
+.rowm{flex:1;display:flex;align-items:baseline;gap:8px;text-align:start;min-height:44px;padding:0}
+.rowm b{font-size:17px;flex:none;max-width:45%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rowm .rz{font-size:14px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rchk{display:flex;gap:4px;flex:none}
+.rchk label{display:flex;align-items:center;gap:3px;min-height:40px;padding:0 8px;border-radius:10px;border:1.5px solid var(--line);font-size:13px;cursor:pointer}
+.rchk input{width:16px;height:16px;accent-color:var(--ok)}.rchk label.re input{accent-color:var(--re)}
+.rchk label.on.ok{border-color:var(--ok);color:var(--ok)}.rchk label.on.re{border-color:var(--re);color:var(--re)}
+.tcard{position:relative;background:linear-gradient(180deg,#141f42,#0e152e);border:1px solid #2c3a66;border-radius:22px;padding:16px 18px 18px;min-height:46vh;display:flex;flex-direction:column}
+.tcard.ok{box-shadow:inset 0 0 0 2px var(--ok)}.tcard.re{box-shadow:inset 0 0 0 2px var(--re)}
+.tc-top{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.tc-w{font:800 clamp(32px,10vw,46px)/1.1 Archivo,sans-serif;color:var(--led);margin-top:14px;padding-inline-end:56px;overflow-wrap:anywhere}
+.tc-m{display:flex;gap:10px;color:var(--mute);margin-top:4px}
+.tc-say{position:absolute;right:16px;top:40px;width:48px;height:48px;border-radius:50%;background:#26325a;color:#fff;display:grid;place-items:center}
+.tc-rev{flex:1;margin-top:16px;border:1.5px dashed #3a4a7a;border-radius:16px;color:var(--mute);font-size:16px;min-height:140px}
+.tc-rev small{font-size:13px}
+.tc-d{margin-top:6px}
+.tc-acts{position:sticky;bottom:82px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;z-index:5}
+.tc-acts button{min-height:58px;font-size:18px;border-radius:16px;box-shadow:0 6px 20px #0008}
+.donebar{background:#0e2a22;border:1px solid #2f8a5a;color:#9ff0c0;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px}
 </style>
 </head>
 <body>
@@ -47,24 +81,13 @@ nav button{font-size:14.5px;padding:0 4px;color:var(--mute);line-height:1.2}
 nav button.on{background:var(--magic);color:#fff;font-weight:700;box-shadow:0 0 18px #5a6cff55}
 .sync{font-size:13px;color:var(--mute);margin:8px 2px 12px}
 </style>
-<h1>多益龍族學院</h1>
-<p class="sub" id="subline">早上 8:00 新增 50 字・晚上 11:00 複習同一批</p>
-<div class="goal">
-  <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#2e3037" stroke-width="4"/><circle id="gArc" cx="18" cy="18" r="15.5" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100"/></svg><b id="gPct">0%</b></div>
-  <div>
-    <div class="gt"><strong id="gOk">0</strong> / 2,650 已學會</div>
-    <div class="gs"><div><b id="gRe">0</b>需複習</div><div><b id="gDays">0</b>距 1/31 天</div><div><b id="gPace">0</b>每天需學會</div></div>
-  </div>
-</div>
-<nav id="nav">
-  <button data-v="dragon">龍族</button>
-  <button data-v="today">今日</button>
-  <button data-v="tonight">晚上</button>
-  <button data-v="bank">單字庫</button>
-  <button data-v="practice">練習</button>
-  <button data-v="grammar">文法</button>
-</nav>
-<p class="sync" id="sync">連線中…</p>
+<header class="appbar">
+  <div class="ring sm"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#2e3757" stroke-width="4"/><circle id="gArc" cx="18" cy="18" r="15.5" fill="none" stroke="#ffd76a" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100"/></svg><b id="gPct">0%</b></div>
+  <div class="abt"><b>多益龍族學院</b><span>已學會 <b id="gOk">0</b>/2,650・需複習 <b id="gRe">0</b>・每天 <b id="gPace">0</b> 字<span id="gDays" class="hide"></span></span></div>
+  <button class="instb hide" data-install>安裝</button>
+</header>
+<nav id="nav"><button data-v="dragon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c3-1 5-4 6-8l2-6 2 5c2 1 4 3 4 6-3 0-4 1-5 3H4z"/><circle cx="13" cy="9" r=".8" fill="currentColor"/></svg><span>龍族</span></button><button data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>今日</span></button><button data-v="tonight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>晚上</span></button><button data-v="bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>單字庫</span></button><button data-v="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><span>練習</span></button><button data-v="grammar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 9 4h2l5 16M6.5 13h7"/><path d="M18 9v6M15 12h6"/></svg><span>文法</span></button></nav>
+<p class="sync" id="sync">連線中…</p><span id="subline" class="hide"></span>
 
 <style>
 .wd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
@@ -165,13 +188,13 @@ nav button.on{background:var(--magic);color:#fff;font-weight:700;box-shadow:0 0 
 </section>
 
 <section id="v-tonight" class="hide">
-  <div class="head"><div><h2>晚上複習</h2><p id="tnSub"></p></div><button class="chip" data-cover>全部遮住自測</button></div>
+  <div class="head"><div><h2>晚上複習</h2><p id="tnSub"></p></div><button class="chip hide" data-cover id="tnCov">全部遮住自測</button></div>
   <div class="wd">
     <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><b>今晚複習進度</b><span id="tnCount" class="en" style="font-size:20px;font-weight:700">0 / 50</span></div>
     <div class="bar2"><i id="tnOk" style="background:var(--ok);width:0"></i><i id="tnRe" style="background:var(--re);width:0"></i></div>
     <div style="font-size:14px;color:var(--mute)" id="tnDetail"></div>
   </div>
-  <div class="tools"><div class="seg"><button class="on" data-tf="all">全部</button><button data-tf="none">還沒勾</button><button data-tf="re">需複習</button><button data-tf="ok">已學會</button></div></div>
+  <div class="tools"><div class="seg"><button class="on" data-tmode="card">逐張複習</button><button data-tmode="list">清單</button></div><div class="seg hide" id="tnFil"><button class="on" data-tf="all">全部</button><button data-tf="none">還沒勾</button><button data-tf="re">需複習</button><button data-tf="ok">已學會</button></div></div>
   <div id="tnList"></div>
 </section>
 
@@ -221,7 +244,7 @@ nav button.on{background:var(--magic);color:#fff;font-weight:700;box-shadow:0 0 
 .dtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .race{font-size:13px;color:#c9d3f2}
 .rbadge{display:inline-block;font:800 12px Cinzel,serif;letter-spacing:.06em;padding:2px 10px;border-radius:999px;color:#0b1020;background:var(--c)}
-.dart{max-width:300px;margin:0 auto}
+.dart{max-width:230px;margin:-6px auto -4px}
 .nbar{height:14px;border-radius:7px;background:#1b2648;overflow:hidden;margin:12px 0 6px;box-shadow:inset 0 0 0 1px #2c3a66}
 .nbar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 60%,#fff 0%),var(--rc));box-shadow:0 0 14px var(--rc);transition:width .6s}
 .nrow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:#c9d3f2}
@@ -287,7 +310,7 @@ textarea{width:100%;margin-top:8px;font:12px/1.4 monospace;padding:10px;border-r
 @keyframes fadeout{to{opacity:0;transform:scale(1.15)}}
 @keyframes flash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
 @keyframes pop{to{opacity:1;transform:scale(1)}}
-#toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(92vw,420px)}
+#toasts{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(92vw,420px)}
 .toast{background:#141e3ef2;border:1px solid #3a4a86;color:#fff;padding:10px 14px;border-radius:14px;font-size:14px;box-shadow:0 8px 24px #0008;animation:tin .25s ease-out}
 .gain{background:#0e1630f2;border:1px solid var(--rc);color:#fff;padding:6px 14px;border-radius:999px;font-size:14px;box-shadow:0 0 18px color-mix(in srgb,var(--rc) 50%,transparent);animation:tin .2s ease-out,tup 1.8s ease-in forwards}
 .gain b{font:800 18px Archivo,sans-serif;color:var(--rc)}.gain span{margin-left:8px;font-size:12px;color:var(--mute)}
@@ -304,6 +327,9 @@ textarea{width:100%;margin-top:8px;font:12px/1.4 monospace;padding:10px;border-r
 .dquiz{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
 .qs{color:var(--ink)}
 @media (prefers-reduced-motion:reduce){.bob,.wob,.pt,.hx-old{animation:none!important}.hx-new{opacity:1;transform:none}}
+.dtabs{display:flex;width:100%;margin-bottom:12px}.dtabs button{flex:1;padding:0 6px}
+.nestg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.nestg .nestc{width:auto}
+.dhero{padding:14px 16px}.dhero .ftitle{font-size:24px;margin-top:0}.nextg{margin-top:8px;padding:8px 12px}.dacts{margin:10px 0 4px}.hint1{margin:4px 0 0;text-align:center}
 </style>
 <script>
 {
@@ -1668,16 +1694,18 @@ function detail(w){
   </div>`;
 }
 const head=w=>`<div class="wl"><b>${esc(w.w)}</b><div class="meta">${w.ipa?`<span class="ipa">${esc(w.ipa)}</span>`:""}<span>${esc(w.p)}</span>${w.t?`<span class="tag ${TAGC[w.t]||""}">${esc(w.t)}</span>`:""}</div></div>`;
-function card(w){
+const EXP=new Set();
+function card(w,cp){
   const s=stOf(w.k),c=COVER.has(w.k),cov=c&&!REVEALED.has(w.k);
-  return `<div class="wd ${s}" data-k="${w.k}">
+  if(cp&&!EXP.has(w.k))return `<div class="wd row ${s}" data-k="${w.k}" data-c="1"><button class="rowm" data-exp><b class="en">${esc(w.w)}</b><span class="pos">${esc(w.p)}</span><span class="rz">${esc(w.z)}</span></button><div class="rchk"><label class="ok ${s==="ok"?"on":""}" title="已學會"><input type="checkbox" data-s="ok" ${s==="ok"?"checked":""}>會</label><label class="re ${s==="re"?"on":""}" title="需複習"><input type="checkbox" data-s="re" ${s==="re"?"checked":""}>複習</label></div></div>`;
+  return `<div class="wd ${s}" data-k="${w.k}"${cp?' data-c="1"':""}>${cp?`<button class="link" data-exp style="float:right">收合</button>`:""}
   <div class="wt">${head(w)}<button class="ib" data-say aria-label="發音">${SPK}</button><button class="sb ${c?"on":""}" data-self>自測</button></div>
   ${cov?`<div class="cover"><button data-reveal>先想中文意思，想好了再翻開</button></div>`:detail(w)}
   ${c&&REVEALED.has(w.k)?`<div class="judge"><button class="bok" data-judge="ok">答對了 → 已學會</button><button class="bre" data-judge="re">答錯了 → 需複習</button></div>`:""}
   <div class="chk"><label class="ok ${s==="ok"?"on":""}"><input type="checkbox" data-s="ok" ${s==="ok"?"checked":""}>已學會</label><label class="re ${s==="re"?"on":""}"><input type="checkbox" data-s="re" ${s==="re"?"checked":""}>需複習</label></div>
 </div>`;
 }
-function patchRow(k){document.querySelectorAll(`.wd[data-k="${k}"]`).forEach(el=>{const t=document.createElement("div");t.innerHTML=card(BYK.get(k));el.replaceWith(t.firstElementChild)})}
+function patchRow(k){document.querySelectorAll(`.wd[data-k="${k}"]`).forEach(el=>{const t=document.createElement("div");t.innerHTML=card(BYK.get(k),el.dataset.c==="1");el.replaceWith(t.firstElementChild)})}
 
 /* ---------- stats ---------- */
 function renderStats(){
@@ -1733,9 +1761,27 @@ function renderTonightProg(){
   $("tnDetail").textContent=`已學會 ${ok}・需複習 ${re}・還沒勾 ${ws.length-ok-re}`+(ws.length&&ok+re===ws.length?"　今晚複習完成！":"");
   $("tnSub").textContent=b?b.date+" 這一批・晚上 11:00 複習用":"";
 }
+let tnMode="card",TNI=-1,TNR=false;
 function renderTonight(){
   const b=latestBatch();let ws=batchWords(b);
   renderTonightProg();
+  document.querySelectorAll("[data-tmode]").forEach(x=>x.classList.toggle("on",x.dataset.tmode===tnMode));
+  $("tnFil").classList.toggle("hide",tnMode==="card");$("tnCov").classList.toggle("hide",tnMode==="card");
+  if(tnMode==="card"){
+    if(!ws.length){$("tnList").innerHTML=`<div class="empty">今天的單字還沒送達。</div>`;return}
+    if(TNI<0||TNI>=ws.length){TNI=ws.findIndex(w=>!stOf(w.k));if(TNI<0)TNI=0}
+    const allDone=ws.every(w=>stOf(w.k));
+    const w=ws[TNI],s=stOf(w.k);
+    $("tnList").innerHTML=`${allDone?`<div class="donebar">今晚 50 個字都勾完了！可以再看一次需複習的字，或去龍族頁看看你的龍。</div>`:""}
+    <div class="tcard ${s}"><div class="tc-top"><span>${TNI+1} / ${ws.length}</span><span>${s==="ok"?"已學會":s==="re"?"需複習":"還沒勾"}</span></div>
+      <div class="tc-w">${esc(w.w)}</div><div class="tc-m">${w.ipa?`<span class="ipa">${esc(w.ipa)}</span>`:""}<span>${esc(w.p)}</span></div>
+      <button class="tc-say" data-tsay aria-label="發音">${SPK}</button>
+      ${TNR?`<div class="tc-d">${detail(w)}</div>`:`<button class="tc-rev" data-trev>先想中文意思<br><small>點這裡翻開答案</small></button>`}
+    </div>
+    <div class="tc-acts"><button class="bre" data-tmark="re">需複習</button><button class="bok" data-tmark="ok">已學會</button></div>
+    <div class="lnav"><button data-tmv="-1">← 上一個</button><button data-tmv="1">下一個 →</button></div>`;
+    return;
+  }
   if(tnFilter!=="all")ws=ws.filter(w=>tnFilter==="none"?!stOf(w.k):stOf(w.k)===tnFilter);
   $("tnList").innerHTML=ws.length?ws.map(card).join(""):`<div class="empty">${b?"這個篩選目前沒有單字。":"今天的單字還沒送達。"}</div>`;
 }
@@ -1761,7 +1807,7 @@ function bankList(){
 function renderBank(){
   const l=bankList();
   $("bkSub").textContent=`共 ${WORDS.length.toLocaleString()} 字・符合 ${l.length} 字`;
-  $("bkList").innerHTML=l.length?l.slice(0,bkN).map(card).join(""):`<div class="empty">沒有符合的單字。</div>`;
+  $("bkList").innerHTML=l.length?l.slice(0,bkN).map(w=>card(w,1)).join(""):`<div class="empty">沒有符合的單字。</div>`;
   $("bkMore").classList.toggle("hide",l.length<=bkN);
 }
 
@@ -1880,6 +1926,7 @@ document.addEventListener("click",e=>{
   if(wd){
     const k=wd.dataset.k;
     if(t.closest("[data-say]")){speak(BYK.get(k).w);return}
+    if(t.closest("[data-exp]")){if(EXP.has(k))EXP.delete(k);else{EXP.add(k);speak(BYK.get(k).w)}patchRow(k);return}
     if(t.closest("[data-self]")){if(COVER.has(k)){COVER.delete(k);REVEALED.delete(k)}else{COVER.add(k);REVEALED.delete(k)}patchRow(k);return}
     if(t.closest("[data-reveal]")){REVEALED.add(k);patchRow(k);speak(BYK.get(k).w);return}
     const j=t.closest("[data-judge]");if(j){COVER.delete(k);REVEALED.delete(k);setStatus(k,{s:j.dataset.judge});return}
@@ -1894,6 +1941,12 @@ document.addEventListener("click",e=>{
   const la=t.closest("[data-la]");if(la&&L.ans===null){L.ans=+la.dataset.la;const w=batchWords(latestBatch())[L.i];if(L.ans!==w.q.a)setStatus(w.k,{s:"re",wr:((ST[w.k]||{}).wr||0)+1});else feed("p5","c:"+w.k,5);renderToday();return}
   const lm=t.closest("[data-lm]");if(lm){const w=batchWords(latestBatch())[L.i];setStatus(w.k,{s:lm.dataset.lm});learnGo(1);return}
   const ln=t.closest("[data-lnav]");if(ln){learnGo(+ln.dataset.lnav);return}
+  const tmo=t.closest("[data-tmode]");if(tmo){tnMode=tmo.dataset.tmode;TNR=false;renderTonight();return}
+  if(t.closest("[data-tsay]")){const w=batchWords(latestBatch())[TNI];if(w)speak(w.w);return}
+  if(t.closest("[data-trev]")){TNR=true;renderTonight();const w=batchWords(latestBatch())[TNI];if(w)speak(w.w);return}
+  const tmk=t.closest("[data-tmark]");if(tmk){const ws=batchWords(latestBatch()),w=ws[TNI];setStatus(w.k,{s:tmk.dataset.tmark});
+    let nx=-1;for(let j=1;j<=ws.length;j++){const c=(TNI+j)%ws.length;if(!stOf(ws[c].k)){nx=c;break}}TNI=nx<0?Math.min(TNI+1,ws.length-1):nx;TNR=false;renderTonight();return}
+  const tmv=t.closest("[data-tmv]");if(tmv){const n=batchWords(latestBatch()).length;TNI=(TNI+ +tmv.dataset.tmv+n)%n;TNR=false;renderTonight();return}
   const tf=t.closest("[data-tf]");if(tf){tnFilter=tf.dataset.tf;document.querySelectorAll("[data-tf]").forEach(b=>b.classList.toggle("on",b===tf));renderTonight();return}
   if(t.closest("#bkMore")){bkN+=30;renderBank();return}
   const pmb=t.closest("[data-pm]");if(pmb){pm=pmb.dataset.pm;document.querySelectorAll("[data-pm]").forEach(b=>b.classList.toggle("on",b===pmb));startPractice();return}
@@ -2245,7 +2298,9 @@ function quizClick(t){
 }
 
 /* ---------- 龍族首頁 ---------- */
-let dSub="home";
+let dSub="home",dTab="grow",DEFERRED=null;
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();DEFERRED=e;document.querySelectorAll("[data-install]").forEach(b=>b.classList.remove("hide"))});
+addEventListener("appinstalled",()=>{DEFERRED=null;document.querySelectorAll("[data-install]").forEach(b=>b.classList.add("hide"));toast("安裝完成！可以從手機桌面打開龍族學院")});
 function nextOf(o){return o.st<3?TH[o.st+1]:1000}
 function renderDragon(){
   const box=$("dBox");
@@ -2271,23 +2326,29 @@ function renderDragon(){
       <div class="nrow"><span>目前養分 <b>${o.n}</b>${o.st<4?` / ${nx}`:""}</span><span>${esc(goal)}</span></div>
       ${o.st<4?`<div class="nextg"><span>下一個成長目標</span><b>${esc(STAGE[o.st+1])}</b>${o.st===0?`<em>孵化後解鎖專屬技能：${esc(D.skill)}</em>`:o.st===3?"<em>覺醒後全身發光，外觀與技能全面強化</em>":""}</div>`:""}
       <div class="dacts"><button class="bin" data-feed>快速餵養・10 題</button>${o.st===3&&o.n>=1000?`<button class="bok" data-trial>挑戰覺醒試煉</button>`:`<button class="bgh" data-go="practice">去練習區</button>`}</div>
-      <p class="mute small">主要靠「${esc(RACE[D.r].feed)}」培育：這類題目養分 ×2${D.r==="S"?"（星空龍族所有題型 ×1.2）":""}。${o.st>=1?"技能「"+esc(D.skill)+"」："+esc(RACE[D.r].skill):""}</p>
+      <p class="mute small hint1">主要吃「${esc(RACE[D.r].feed)}」：養分 ×${D.r==="S"?"1.2":"2"}${o.st>=1?"・技能「"+esc(D.skill)+"」":""}</p>
     </div>`}
   else hero=`<div class="dhero"><h2 class="ftitle">選一隻龍來培育</h2><p class="mute">從下方的孵化室選擇。</p></div>`;
   const tasks=TASKS.map((t,i)=>{const v=Math.min(t.goal,t.f()),d=GAME.dt.cl[i];return`<div class="task ${d?"done":""}"><span class="tk">${d?"✓":""}</span><div><b>${esc(t.n)}</b><div class="tbar"><i style="width:${v/t.goal*100}%"></i></div></div><span class="tn">${d?"+15":v+"/"+t.goal}</span></div>`}).join("");
   const near=DRAGONS.filter(D=>!GAME.own[D.id]).map(D=>({D,p:Math.min(1,uVal(D.u)/D.u.n)})).sort((a,b)=>b.p-a.p).slice(0,3);
-  box.innerHTML=hero+`
-  <div class="panel"><div class="ph"><h3>今日任務</h3><span class="mute">每完成一項 +15 養分</span></div>${tasks}</div>
-  <div class="panel"><div class="ph"><h3>孵化室</h3><span class="mute">已擁有 ${owned.length} / 50</span></div>
-    <div class="nest">${owned.map(id=>{const D=DBY[id],o=GAME.own[id];return`<button class="nestc ${id===GAME.partner?"on":""}" data-partner="${id}" style="--rc:${RACE[D.r].col}">${dragonSVG(D,o.st,{anim:false})}<b>${esc(D.name)}</b><span>${esc(STAGE[o.st])}・${o.n}</span></button>`}).join("")}</div>
-    <p class="mute small">點一下就能切換培育中的龍，養分只會給培育中的那一隻。</p></div>
-  <div class="panel"><div class="ph"><h3>即將獲得的龍蛋</h3><button class="link" data-go="dex">查看圖鑑</button></div>
-    ${near.map(({D,p})=>`<div class="near"><div class="nicon">${dragonSVG(D,0,{sil:true,anim:false})}</div><div><b>${esc(RACE[D.r].n)}・<span style="color:${RAR[D.rar].c}">${RAR[D.rar].n}</span></b><div class="mute small">${esc(uText(D.u))}</div><div class="tbar"><i style="width:${p*100}%"></i></div></div><span class="tn">${Math.min(uVal(D.u),D.u.n)}/${D.u.n}</span></div>`).join("")}</div>
-  <div class="panel boss"><div class="ph"><h3>BOSS 戰</h3><span class="lock">即將開放</span></div><p class="mute">炎獄巨龍、冰霜巨獸、雷霆魔王、深淵古樹、虛空龍神正在甦醒中。先把你的龍培育起來吧。</p></div>
+  const done=GAME.dt.cl.filter(Boolean).length;
+  const tabs=`<div class="seg dtabs">${[["grow","培育"],["tasks","任務 "+done+"/3"],["nest","孵化室"],["more","更多"]].map(([k,x])=>`<button class="${dTab===k?"on":""}" data-dtab="${k}">${x}</button>`).join("")}</div>`;
+  let body="";
+  if(dTab==="grow")body=hero;
+  else if(dTab==="tasks")body=`<div class="panel"><div class="ph"><h3>今日任務</h3><span class="mute small">每項 +15 養分</span></div>${tasks}</div>
+  <div class="panel"><div class="ph"><h3>即將獲得的龍蛋</h3><button class="link" data-go="dex">圖鑑</button></div>
+    ${near.map(({D,p})=>`<div class="near"><div class="nicon">${dragonSVG(D,0,{sil:true,anim:false})}</div><div><b>${esc(RACE[D.r].n)}・<span style="color:${RAR[D.rar].c}">${RAR[D.rar].n}</span></b><div class="mute small">${esc(uText(D.u))}</div><div class="tbar"><i style="width:${p*100}%"></i></div></div><span class="tn">${Math.min(uVal(D.u),D.u.n)}/${D.u.n}</span></div>`).join("")}</div>`;
+  else if(dTab==="nest")body=`<div class="panel"><div class="ph"><h3>孵化室</h3><span class="mute small">已擁有 ${owned.length} / 50</span></div>
+    <div class="nestg">${owned.map(id=>{const D=DBY[id],o=GAME.own[id];return`<button class="nestc ${id===GAME.partner?"on":""}" data-partner="${id}" style="--rc:${RACE[D.r].col}">${dragonSVG(D,o.st,{anim:false})}<b>${esc(D.name)}</b><span>${esc(STAGE[o.st])}・${o.n}</span></button>`}).join("")}</div>
+    <p class="mute small">點一下切換培育中的龍，養分只會給培育中的那一隻。</p><button class="bgh wide" data-go="dex">打開完整圖鑑（50 隻）</button></div>`;
+  else body=`<div class="panel"><div class="ph"><h3>安裝到手機</h3></div><button class="bin wide hide" data-install>安裝龍族學院到手機</button><p class="mute small">如果沒有出現安裝按鈕：在手機 Chrome 點右上角「⋮」→「安裝應用程式」或「加到主畫面」。</p></div>
+  <div class="panel boss"><div class="ph"><h3>BOSS 戰</h3><span class="lock">即將開放</span></div><p class="mute small">炎獄巨龍、冰霜巨獸、雷霆魔王、深淵古樹、虛空龍神正在甦醒中。</p></div>
   <div class="panel"><div class="ph"><h3>備份與匯入</h3></div>
     <div class="dacts" style="margin:0"><button class="bgh" data-backup>匯出完整備份</button>${LOCAL?`<button class="bgh" data-imp>匯入備份或單字包</button>`:`<span></span>`}</div>
     <textarea id="bkTxt" class="hide" rows="4"></textarea>
-    ${LOCAL?`<button class="bin wide hide" id="impGo" data-impgo>確認匯入</button><p class="mute small">備份包含單字進度、龍族進度和所有單字批次。單字包是 {"date":"YYYY-MM-DD","words":[…]} 格式的 JSON，可以一次貼多包。</p>`:`<p class="mute small">匯出的備份可以匯入離線版，把進度帶過去。</p>`}</div>`;
+    ${LOCAL?`<button class="bin wide hide" id="impGo" data-impgo>確認匯入</button><p class="mute small">備份包含單字進度、龍族進度和所有單字批次。</p>`:`<p class="mute small">匯出的備份可以匯入離線版，把進度帶過去。</p>`}</div>`;
+  box.innerHTML=tabs+body;
+  if(DEFERRED)box.querySelectorAll("[data-install]").forEach(x=>x.classList.remove("hide"));
 }
 
 /* ---------- 圖鑑 ---------- */
@@ -2332,6 +2393,8 @@ function dragonClick(t){
   if(t.closest("[data-feed]")){const P=partner();dSub="quiz";renderDragon();runQuiz("dq",itemsFor(P?P.D.r:"S",6).concat(itemsFor("S",4)),{onDone:()=>{dSub="home";renderDragon()}});return true}
   if(t.closest("[data-trial]")){const P=partner();dSub="quiz";renderDragon();runQuiz("dq",itemsFor(P.D.r,10),{need:8,hints:0,doneText:"回龍族首頁",onEnd:(r,pass)=>{if(pass&&P.o.st===3){P.o.st=4;P.o.h.push([today(),"通過覺醒試煉，覺醒！"]);EVQ.push({id:P.id,st:4});saveGame();setTimeout(showEvents,400)}},onDone:()=>{dSub="home";renderDragon()}});return true}
   if(t.closest("[data-close]")){closeModal();return true}
+  const dt=t.closest("[data-dtab]");if(dt){dTab=dt.dataset.dtab;renderDragon();return true}
+  if(t.closest("[data-install]")){if(DEFERRED){DEFERRED.prompt();DEFERRED.userChoice.finally(()=>{DEFERRED=null})}else toast("請在 Chrome 選單選「安裝應用程式」或「加到主畫面」");return true}
   const dd=t.closest("[data-dd]");if(dd){dexDetail(dd.dataset.dd);return true}
   const dds=t.closest("[data-dds]");if(dds){const[a,b]=dds.dataset.dds.split(":");dexDetail(a,+b);return true}
   const dx=t.closest("[data-dx]");if(dx){const[k,v]=dx.dataset.dx.split(":");DX[k]=v;renderDex();return true}
