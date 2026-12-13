@@ -143,14 +143,14 @@ html,body{height:var(--H,100dvh)!important;overflow:hidden!important}body{displa
 .fam{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}.fam li{padding-left:14px;position:relative}.fam li:before{content:"•";position:absolute;left:2px;color:var(--led)}.fam i{color:var(--mute);font-size:13px}
 .warnl{color:#ffcf7a;font-size:13.5px;margin-top:6px!important}
 html,body{-webkit-text-size-adjust:none!important;text-size-adjust:none!important}
-#scr{padding-top:calc(env(safe-area-inset-top,0px) / var(--rz,1))}
-nav#nav{padding-bottom:calc(8px*var(--nf,1) + env(safe-area-inset-bottom,0px) / var(--nzz,1))!important}
+#scr{padding-top:var(--padT,0px)}
+nav#nav{padding-bottom:calc(8px*var(--nf,1) + var(--padB,0px))!important}
 html.narrow main{max-width:none!important;padding-left:12px!important;padding-right:12px!important}
 </style>
 <script>
 (function(){function fit(){var p=1;try{p=+(localStorage.getItem("uiScale")||1)||1}catch(e){}
 var w=window.innerWidth,fs=window.__fs||1,z=(w<370?w/390:1)*p/fs;z=Math.max(.35,Math.min(1.3,z));
-var r=document.documentElement;r.style.zoom=z;var wf=(w<370?w/390:1);r.style.setProperty("--nf",fs);var nz=wf/(fs*z);r.style.setProperty("--nz",nz);r.style.setProperty("--rz",z);r.style.setProperty("--nzz",z*nz);r.classList.toggle("narrow",w*1<720||w/z<900);r.style.setProperty("--H",(window.innerHeight/z)+"px");window.__uiz=z;var dg=document.getElementById("uidiag");if(dg)dg.textContent="畫面寬 "+w+"・縮放 "+z.toFixed(2)+"・字型放大 "+fs.toFixed(2)}
+var r=document.documentElement;r.style.zoom=z;var wf=(w<370?w/390:1);r.style.setProperty("--nf",fs);var nz=wf/(fs*z);r.style.setProperty("--nz",nz);r.style.setProperty("--rz",z);r.style.setProperty("--nzz",z*nz);var it=0,ib=0;try{var pr=window.__ins;if(!pr&&document.body){var e=document.createElement("div");e.style.cssText="position:fixed;visibility:hidden;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)";document.body.appendChild(e);var cs=getComputedStyle(e);pr=[parseFloat(cs.paddingTop)||0,parseFloat(cs.paddingBottom)||0];e.remove();window.__ins=pr}if(pr){it=pr[0];ib=pr[1]}var sh=screen.height,full=window.innerHeight*z>=sh*0.97||window.innerHeight>=sh*0.97;var mt=+(localStorage.getItem("padT")||-1),mb=+(localStorage.getItem("padB")||-1);if(it<1&&full)it=sh*0.036;if(ib<1&&full)ib=sh*0.06;if(mt>=0)it=mt;if(mb>=0)ib=mb}catch(_){}r.style.setProperty("--padT",(it/z)+"px");r.style.setProperty("--padB",(ib/(z*nz))+"px");window.__pad=[Math.round(it),Math.round(ib)];r.classList.toggle("narrow",w*1<720||w/z<900);r.style.setProperty("--H",(window.innerHeight/z)+"px");window.__uiz=z;var dg=document.getElementById("uidiag");if(dg)dg.textContent="畫面寬 "+w+"・縮放 "+z.toFixed(2)+"・字型放大 "+fs.toFixed(2)+"・上下留白 "+(window.__pad||[0,0]).join("/")}
 fit();window.addEventListener("resize",function(){fit();window.fitWords&&setTimeout(function(){fitWords()},100)});window.__fit=fit})();
 </script>
 </head>
@@ -317,7 +317,7 @@ nav button.on{background:var(--magic);color:#fff;font-weight:700;box-shadow:0 0 
 </section>
 
 </main>
-<script>(function(){var m=document.querySelector("main"),n=document.getElementById("nav"),w=document.createElement("div");w.id="scr";m.parentNode.insertBefore(w,m);w.appendChild(m);document.body.insertBefore(n,w.nextSibling)})()</script>
+<script>(function(){var m=document.querySelector("main"),n=document.getElementById("nav"),w=document.createElement("div");w.id="scr";m.parentNode.insertBefore(w,m);w.appendChild(m);document.body.insertBefore(n,w.nextSibling);window.__fit&&window.__fit()})()</script>
 <script>(function(){function m(){var r=document.documentElement,oz=r.style.zoom;r.style.zoom=1;var t=document.createElement("div");t.style.cssText="position:absolute;left:-9999px;top:0;visibility:hidden;font-size:20px;line-height:1;white-space:nowrap;width:auto";t.textContent="多益龍族學院測試文字 TOEIC Dragon Academy measuring text size for scaling detection 多益龍族學院測試文字";document.body.appendChild(t);var a=parseFloat(getComputedStyle(t).fontSize)/20||1,b=t.offsetHeight/20||1;t.remove();r.style.zoom=oz;var f=Math.max(1,a,b>1.15?b:1);f=Math.min(f,3);if(Math.abs(f-(window.__fs||1))>.05){window.__fs=f;window.__fit&&window.__fit()}}m();setTimeout(m,300);window.addEventListener("load",m);window.addEventListener("resize",function(){setTimeout(m,200)})})()</script>
 <div id="toasts" aria-live="polite"></div>
 <div id="modal"><div class="mback" data-close></div><div class="mpanel" id="mBody"></div></div>
@@ -2032,7 +2032,7 @@ function slideHTML(w,i,n){
    <div class="sl-body"><button class="sl-cover" data-dcov>先想中文意思<small>點一下翻開答案</small></button><div class="sl-ans">
     <div class="sl-zh">${esc(w.z)}</div>
     ${w.ex?`<div class="sl-ex"><p class="en">${hl(w.ex,w.w)}</p><p class="zhs">${esc(w.ez||"")}</p></div>`:""}
-    <div class="sl-tabs">${tabs.map(([t,x])=>`<button class="${t===DTAB?"on":""}" data-dtab="${t}">${x}</button>`).join("")}</div>
+    <div class="sl-tabs">${tabs.map(([t,x])=>`<button class="${t===DTAB?"on":""}" data-wtab="${t}">${x}</button>`).join("")}</div>
     <div class="sl-tp">${tabBody(w,DTAB)}</div>
    </div></div>
    <div class="sl-acts"><button class="bre" data-dmark="re">需複習</button><button class="bok" data-dmark="ok">已學會</button></div>
@@ -2062,7 +2062,7 @@ addEventListener("keydown",e=>{const dk=[...document.querySelectorAll(".deck")].
 function deckClick(t){
   const sl=t.closest(".slide[data-k]");
   if(sl){const k=sl.dataset.k,dk=sl.parentElement;
-    const tb=t.closest("[data-dtab]");if(tb){DTAB=tb.dataset.dtab;try{localStorage.setItem("toeicDTab",DTAB)}catch(e){};document.querySelectorAll(".slide[data-k]").forEach(x=>{x.querySelectorAll("[data-dtab]").forEach(b=>b.classList.toggle("on",b.dataset.dtab===DTAB));const p=x.querySelector(".sl-tp");if(p)p.innerHTML=tabBody(BYK.get(x.dataset.k),DTAB)});return true}
+    const tb=t.closest("[data-wtab]");if(tb){DTAB=tb.dataset.wtab;try{localStorage.setItem("toeicDTab",DTAB)}catch(e){};document.querySelectorAll(".slide[data-k]").forEach(x=>{x.querySelectorAll("[data-wtab]").forEach(b=>b.classList.toggle("on",b.dataset.wtab===DTAB));const p=x.querySelector(".sl-tp");if(p)p.innerHTML=tabBody(BYK.get(x.dataset.k),DTAB)});return true}
     if(t.closest("[data-dsay]")){speak(BYK.get(k).w);return true}
     if(t.closest("[data-dcov]")){sl.classList.add("rev");speak(BYK.get(k).w);return true}
     const m=t.closest("[data-dmark]");if(m){const v=m.dataset.dmark;setStatus(k,{s:stOf(k)===v?"":v});
@@ -2563,9 +2563,9 @@ function renderDragon(){
   else if(dTab==="nest")body=`<div class="panel"><div class="ph"><h3>孵化室</h3><span class="mute small">已擁有 ${owned.length} / 50</span></div>
     <div class="nestg">${owned.map(id=>{const D=DBY[id],o=GAME.own[id];return`<button class="nestc ${id===GAME.partner?"on":""}" data-partner="${id}" style="--rc:${RACE[D.r].col}">${dragonSVG(D,o.st,{anim:false})}<b>${esc(D.name)}</b><span>${esc(STAGE[o.st])}・${o.n}</span></button>`}).join("")}</div>
     <p class="mute small">點一下切換培育中的龍，養分只會給培育中的那一隻。</p><button class="bgh wide" data-go="dex">打開完整圖鑑（50 隻）</button></div>`;
-  else body=`<div class="panel"><div class="ph"><h3>文字大小</h3><span class="mute small">只調整內容字體・v11</span></div>
+  else body=`<div class="panel"><div class="ph"><h3>文字大小</h3><span class="mute small">只調整內容字體・v12</span></div>
     <div class="seg" style="display:flex">${[["0.5","極小"],["0.65","很小"],["0.8","小"],["1","標準"],["1.15","大"]].map(([v,x])=>`<button style="flex:1" class="${String(+(localStorage.getItem("uiScale")||1))===v?"on":""}" data-uis="${v}">${x}</button>`).join("")}</div>
-    <p class="mute small">手機的字型設定很大時，App 會自動縮回；如果字還是太大，直接選「很小」或「極小」。</p><p class="mute small" id="uidiag"></p></div>
+    <p class="mute small">手機的字型設定很大時，App 會自動縮回；如果字還是太大，直接選「很小」或「極小」。</p><div class="ph" style="margin-top:10px"><h3>上下留白</h3><span class="mute small">上面或下面被遮住時調整</span></div><div class="seg" style="display:flex">${[["-1","自動"],["0","不留"],["24","少"],["40","中"],["56","多"]].map(([v,x])=>`<button style="flex:1" class="${String(+(localStorage.getItem("padB")||-1))===v?"on":""}" data-pad="${v}">${x}</button>`).join("")}</div><p class="mute small" id="uidiag"></p></div>
   <div class="panel"><div class="ph"><h3>安裝到手機</h3></div><button class="bin wide hide" data-install>安裝龍族學院到手機</button><p class="mute small">如果沒有出現安裝按鈕：在手機 Chrome 點右上角「⋮」→「安裝應用程式」或「加到主畫面」。</p></div>
   <div class="panel boss"><div class="ph"><h3>BOSS 戰</h3><span class="lock">即將開放</span></div><p class="mute small">炎獄巨龍、冰霜巨獸、雷霆魔王、深淵古樹、虛空龍神正在甦醒中。</p></div>
   <div class="panel"><div class="ph"><h3>備份與匯入</h3></div>
@@ -2619,7 +2619,8 @@ function dragonClick(t){
   if(t.closest("[data-feed]")){const P=partner();dSub="quiz";renderDragon();runQuiz("dq",itemsFor(P?P.D.r:"S",6).concat(itemsFor("S",4)),{onDone:()=>{dSub="home";renderDragon()}});return true}
   if(t.closest("[data-trial]")){const P=partner();dSub="quiz";renderDragon();runQuiz("dq",itemsFor(P.D.r,10),{need:8,hints:0,doneText:"回龍族首頁",onEnd:(r,pass)=>{if(pass&&P.o.st===3){P.o.st=4;P.o.h.push([today(),"通過覺醒試煉，覺醒！"]);EVQ.push({id:P.id,st:4});saveGame();setTimeout(showEvents,400)}},onDone:()=>{dSub="home";renderDragon()}});return true}
   if(t.closest("[data-close]")){closeModal();return true}
-  const us=t.closest("[data-uis]");if(us){try{localStorage.setItem("uiScale",us.dataset.uis)}catch(e){}if(window.__fit)window.__fit();renderDragon();return true}
+  const pd=t.closest("[data-pad]");if(pd){try{const v=+pd.dataset.pad;if(v<0){localStorage.removeItem("padT");localStorage.removeItem("padB")}else{localStorage.setItem("padT",String(Math.round(v*0.6)));localStorage.setItem("padB",String(v))}}catch(e){}renderDragon();if(window.__fit)window.__fit();return true}
+  const us=t.closest("[data-uis]");if(us){try{localStorage.setItem("uiScale",us.dataset.uis)}catch(e){}renderDragon();if(window.__fit)window.__fit();return true}
   const dt=t.closest("[data-dtab]");if(dt){dTab=dt.dataset.dtab;renderDragon();return true}
   if(t.closest("[data-install]")){if(DEFERRED){DEFERRED.prompt();DEFERRED.userChoice.finally(()=>{DEFERRED=null})}else toast("請在 Chrome 選單選「安裝應用程式」或「加到主畫面」");return true}
   const dd=t.closest("[data-dd]");if(dd){dexDetail(dd.dataset.dd);return true}
