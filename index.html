@@ -146,6 +146,17 @@ html,body{-webkit-text-size-adjust:none!important;text-size-adjust:none!importan
 #scr{padding-top:var(--padT,0px)}
 nav#nav{padding-bottom:calc(8px*var(--nf,1) + var(--padB,0px))!important}
 html.narrow main{max-width:none!important;padding-left:12px!important;padding-right:12px!important}
+.sl-body{overscroll-behavior:auto!important;overscroll-behavior-y:contain!important;touch-action:pan-x pan-y}
+.slide,.sl-in,.sl-ans,.sl-tp,.sl-ex{touch-action:pan-x pan-y}
+.sl-tabs{overflow:visible!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sl-tabs button{padding:7px 4px!important;font-size:12.5px!important;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.deck .sl-in{transform-origin:50% 90%;will-change:transform,opacity;transition:box-shadow .2s}
+.slide.fly-ok .sl-in{transition:transform .32s cubic-bezier(.4,.0,.6,1),opacity .32s!important;transform:translateX(-30%) rotate(-8deg) scale(.9)!important;opacity:0!important}
+.slide.fly-re .sl-in{transition:transform .32s cubic-bezier(.4,.0,.6,1),opacity .32s!important;transform:translateX(-30%) rotate(-8deg) scale(.9)!important;opacity:0!important}
+.slide.fly-ok .sl-in:after,.slide.fly-re .sl-in:after{content:"";position:absolute;inset:0;border-radius:inherit}
+.slide.fly-ok .sl-in:after{background:#2fd18a33}.slide.fly-re .sl-in:after{background:#ffa53a33}
+@keyframes dknudge{0%,100%{transform:translateX(0)}30%{transform:translateX(-26px) rotate(-1.5deg)}60%{transform:translateX(8px)}}
+.deck.nudge .slide:first-child .sl-in{animation:dknudge 1.1s ease-in-out .5s 1}
+@media (prefers-reduced-motion:reduce){.deck .sl-in{transform:none!important;opacity:1!important;animation:none!important}}
 </style>
 <script>
 (function(){function fit(){var p=1;try{p=+(localStorage.getItem("uiScale")||1)||1}catch(e){}
@@ -2052,7 +2063,10 @@ function deckSettled(dk){const i=deckIdx(dk),sl=dk.children[i];const pos=documen
 function initDeck(id){
   const dk=document.getElementById("dk-"+id);if(!dk)return;
   requestAnimationFrame(()=>{fitWords(dk);dk.scrollLeft=(+dk.dataset.start||0)*dk.clientWidth;dk.dataset.last=dk.dataset.start;const pos=document.getElementById("dkpos-"+id);if(pos)pos.textContent=((+dk.dataset.start||0)+1)+" / "+dk.children.length});
-  dk.addEventListener("scroll",()=>{clearTimeout(DKT);DKT=setTimeout(()=>deckSettled(dk),160)},{passive:true});
+  let raf=0;const anim=()=>{raf=0;const w=dk.clientWidth||1,x=dk.scrollLeft,i0=Math.floor(x/w);for(let j=Math.max(0,i0-1);j<=i0+2&&j<dk.children.length;j++){const c=dk.children[j],el=c.firstElementChild;if(!el||c.classList.contains("fly-ok")||c.classList.contains("fly-re"))continue;const o=Math.max(-1,Math.min(1,(c.offsetLeft-dk.children[0].offsetLeft-x)/w)),a=Math.abs(o);el.style.transform=a<.002?"":`translateY(${a*14}px) rotate(${o*5}deg) scale(${1-a*.1})`;el.style.opacity=a<.002?"":String(1-a*.45)}};
+  dk.__anim=anim;
+  dk.addEventListener("scroll",()=>{if(!raf)raf=requestAnimationFrame(anim);clearTimeout(DKT);DKT=setTimeout(()=>deckSettled(dk),160)},{passive:true});
+  try{if(!localStorage.getItem("dkNudged")){dk.classList.add("nudge");localStorage.setItem("dkNudged","1");setTimeout(()=>dk.classList.remove("nudge"),2200)}}catch(e){}
 }
 function patchDecks(k){
   document.querySelectorAll(".slide[data-k]").forEach(sl=>{if(k&&sl.dataset.k!==k)return;const s=stOf(sl.dataset.k);sl.classList.remove("ok","re");if(s)sl.classList.add(s);const st=sl.querySelector(".sl-st");if(st)st.textContent=STXT[s]})
@@ -2067,7 +2081,7 @@ function deckClick(t){
     if(t.closest("[data-dcov]")){sl.classList.add("rev");speak(BYK.get(k).w);return true}
     const m=t.closest("[data-dmark]");if(m){const v=m.dataset.dmark;setStatus(k,{s:stOf(k)===v?"":v});
       if(stOf(k)){const i=[...dk.children].indexOf(sl);let nx=i+1;if(dk.dataset.skip){for(let j=i+1;j<dk.children.length;j++){const c=dk.children[j];if(c.dataset.k&&!stOf(c.dataset.k)){nx=j;break}}}
-        if(nx<dk.children.length)setTimeout(()=>deckGo(dk,nx),220)}
+        if(nx<dk.children.length){const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;if(reduce)setTimeout(()=>deckGo(dk,nx),220);else{sl.classList.add(v==="ok"?"fly-ok":"fly-re");setTimeout(()=>{deckGo(dk,nx);setTimeout(()=>{sl.classList.remove("fly-ok","fly-re");dk.__anim&&dk.__anim()},450)},300)}}}
       return true}
     if(t.closest(".sl-w")){speak(BYK.get(k).w);return true}
   }
@@ -2563,7 +2577,7 @@ function renderDragon(){
   else if(dTab==="nest")body=`<div class="panel"><div class="ph"><h3>孵化室</h3><span class="mute small">已擁有 ${owned.length} / 50</span></div>
     <div class="nestg">${owned.map(id=>{const D=DBY[id],o=GAME.own[id];return`<button class="nestc ${id===GAME.partner?"on":""}" data-partner="${id}" style="--rc:${RACE[D.r].col}">${dragonSVG(D,o.st,{anim:false})}<b>${esc(D.name)}</b><span>${esc(STAGE[o.st])}・${o.n}</span></button>`}).join("")}</div>
     <p class="mute small">點一下切換培育中的龍，養分只會給培育中的那一隻。</p><button class="bgh wide" data-go="dex">打開完整圖鑑（50 隻）</button></div>`;
-  else body=`<div class="panel"><div class="ph"><h3>文字大小</h3><span class="mute small">只調整內容字體・v12</span></div>
+  else body=`<div class="panel"><div class="ph"><h3>文字大小</h3><span class="mute small">只調整內容字體・v13</span></div>
     <div class="seg" style="display:flex">${[["0.5","極小"],["0.65","很小"],["0.8","小"],["1","標準"],["1.15","大"]].map(([v,x])=>`<button style="flex:1" class="${String(+(localStorage.getItem("uiScale")||1))===v?"on":""}" data-uis="${v}">${x}</button>`).join("")}</div>
     <p class="mute small">手機的字型設定很大時，App 會自動縮回；如果字還是太大，直接選「很小」或「極小」。</p><div class="ph" style="margin-top:10px"><h3>上下留白</h3><span class="mute small">上面或下面被遮住時調整</span></div><div class="seg" style="display:flex">${[["-1","自動"],["0","不留"],["24","少"],["40","中"],["56","多"]].map(([v,x])=>`<button style="flex:1" class="${String(+(localStorage.getItem("padB")||-1))===v?"on":""}" data-pad="${v}">${x}</button>`).join("")}</div><p class="mute small" id="uidiag"></p></div>
   <div class="panel"><div class="ph"><h3>安裝到手機</h3></div><button class="bin wide hide" data-install>安裝龍族學院到手機</button><p class="mute small">如果沒有出現安裝按鈕：在手機 Chrome 點右上角「⋮」→「安裝應用程式」或「加到主畫面」。</p></div>
