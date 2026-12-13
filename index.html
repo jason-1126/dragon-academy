@@ -60,7 +60,7 @@ main{padding-bottom:110px!important}
 .donebar{background:#0e2a22;border:1px solid #2f8a5a;color:#9ff0c0;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px}
 
 .dkbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.dkbar .chip{min-height:36px;font-size:13px;padding:0 12px}.dkhint{margin-left:auto}
-.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:12px;height:calc(100dvh - 262px);min-height:400px;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:12px;height:calc(var(--H,100dvh) - 262px);min-height:400px;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
 .deck::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;height:100%}
 .sl-in{position:relative;height:100%;display:flex;flex-direction:column;background:radial-gradient(360px 240px at 50% 0%,#2a3a7a55,transparent 70%),linear-gradient(180deg,#141f42,#0d1430);border:1px solid #2c3a66;border-radius:24px;padding:16px 18px 14px}
@@ -90,22 +90,22 @@ main{padding-bottom:110px!important}
 .gn-trap{margin-top:12px;padding:10px 12px;border-radius:12px;background:#2a1a0e;border:1px solid #6a4214;color:#ffd2a1;font-size:14.5px}
 .gn-trap b{display:block;color:var(--re);margin-bottom:2px}
 .sl-acts.one{grid-template-columns:1fr}
-.gdeck{height:calc(100dvh - 300px)}
+.gdeck{height:calc(var(--H,100dvh) - 300px)}
 
 #sync{display:none}
 main{padding-top:10px!important}
 .head{margin:0 0 10px!important;align-items:center!important}
 .head h2{font-size:20px!important}
 .head p{font-size:12.5px!important}
-.deck{height:calc(100dvh - 250px)!important;min-height:380px}
-.gdeck{height:calc(100dvh - 285px)!important}
+.deck{height:calc(var(--H,100dvh) - 250px)!important;min-height:380px}
+.gdeck{height:calc(var(--H,100dvh) - 285px)!important}
 .goalp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
 .goalp .ring{width:72px;height:72px;position:relative}.goalp .ring svg{width:72px;height:72px;transform:rotate(-90deg)}.goalp .ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 14px Archivo,sans-serif;color:var(--led)}
 .goalp .gt strong{font:800 26px Archivo,sans-serif;color:#fff}.goalp .gt{font-size:14px;color:var(--mute)}
 .goalp .gs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;font-size:12px;color:var(--mute)}.goalp .gs b{display:block;font:700 17px Archivo,sans-serif;color:#fff}
 #v-tonight>.wd{padding:8px 12px;margin-bottom:8px}#v-tonight>.wd .bar2{margin:6px 0 2px;height:8px}#tnDetail{display:none}
 #v-tonight .head p{display:none}
-#tnList .deck{height:calc(100dvh - 330px)!important;min-height:340px}
+#tnList .deck{height:calc(var(--H,100dvh) - 330px)!important;min-height:340px}
 
 /* ===== 精簡字級與固定操作 ===== */
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -134,8 +134,14 @@ nav#nav button{min-height:48px;font-size:10.5px}nav#nav button svg{width:22px;he
 /* 下一步按鈕固定在底部分頁列上方 */
 [data-next],[data-qnext],[data-gnext],[data-again],[data-qdone],[data-gstart]{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 6px 20px #000a}
 .learn .acts{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:6;background:var(--card);padding:6px 0 2px}
-.deck{height:calc(100dvh - 230px)!important}#tnList .deck{height:calc(100dvh - 300px)!important}.gdeck{height:calc(100dvh - 262px)!important}
+.deck{height:calc(var(--H,100dvh) - 230px)!important}#tnList .deck{height:calc(var(--H,100dvh) - 300px)!important}.gdeck{height:calc(var(--H,100dvh) - 262px)!important}
 </style>
+<script>
+(function(){function fit(){var p=1;try{p=+(localStorage.getItem("uiScale")||1)||1}catch(e){}
+var w=window.innerWidth,z=(w<370?w/390:1)*p;z=Math.max(.45,Math.min(1.3,z));
+var r=document.documentElement;r.style.zoom=z;r.style.setProperty("--H",(window.innerHeight/z)+"px");window.__uiz=z}
+fit();window.addEventListener("resize",fit);window.__fit=fit})();
+</script>
 </head>
 <body>
 <main>
@@ -412,7 +418,7 @@ textarea{width:100%;margin-top:8px;font:12px/1.4 monospace;padding:10px;border-r
 .dart{max-width:190px}
 @media(max-height:760px){.dart{max-width:160px}}
 .dhero .ftitle{font-size:21px!important}.dhero .ftitle small{font-size:12.5px}.race{font-size:12px}
-.dart{max-width:clamp(120px,calc(100dvh - 480px),190px)!important}
+.dart{max-width:clamp(120px,calc(var(--H,100dvh) - 480px),190px)!important}
 .nrow{font-size:12.5px}.nrow b{font-size:16px}.nbar{height:10px;margin:8px 0 4px}
 .nextg b{font-size:14px}.nextg em{font-size:12.5px}.dacts button{min-height:46px;font-size:15px}
 .ph h3{font-size:16px}.task b{font-size:13.5px}.panel{padding:12px 14px}
@@ -2527,7 +2533,10 @@ function renderDragon(){
   else if(dTab==="nest")body=`<div class="panel"><div class="ph"><h3>孵化室</h3><span class="mute small">已擁有 ${owned.length} / 50</span></div>
     <div class="nestg">${owned.map(id=>{const D=DBY[id],o=GAME.own[id];return`<button class="nestc ${id===GAME.partner?"on":""}" data-partner="${id}" style="--rc:${RACE[D.r].col}">${dragonSVG(D,o.st,{anim:false})}<b>${esc(D.name)}</b><span>${esc(STAGE[o.st])}・${o.n}</span></button>`}).join("")}</div>
     <p class="mute small">點一下切換培育中的龍，養分只會給培育中的那一隻。</p><button class="bgh wide" data-go="dex">打開完整圖鑑（50 隻）</button></div>`;
-  else body=`<div class="panel"><div class="ph"><h3>安裝到手機</h3></div><button class="bin wide hide" data-install>安裝龍族學院到手機</button><p class="mute small">如果沒有出現安裝按鈕：在手機 Chrome 點右上角「⋮」→「安裝應用程式」或「加到主畫面」。</p></div>
+  else body=`<div class="panel"><div class="ph"><h3>文字大小</h3><span class="mute small">畫面太擠或太小時調整</span></div>
+    <div class="seg" style="display:flex">${[["0.85","小"],["1","標準"],["1.15","大"],["1.3","特大"]].map(([v,x])=>`<button style="flex:1" class="${String(+(localStorage.getItem("uiScale")||1))===v?"on":""}" data-uis="${v}">${x}</button>`).join("")}</div>
+    <p class="mute small">手機的字型設定很大時，App 會自動縮回適合的大小；這裡可以再微調。</p></div>
+  <div class="panel"><div class="ph"><h3>安裝到手機</h3></div><button class="bin wide hide" data-install>安裝龍族學院到手機</button><p class="mute small">如果沒有出現安裝按鈕：在手機 Chrome 點右上角「⋮」→「安裝應用程式」或「加到主畫面」。</p></div>
   <div class="panel boss"><div class="ph"><h3>BOSS 戰</h3><span class="lock">即將開放</span></div><p class="mute small">炎獄巨龍、冰霜巨獸、雷霆魔王、深淵古樹、虛空龍神正在甦醒中。</p></div>
   <div class="panel"><div class="ph"><h3>備份與匯入</h3></div>
     <div class="dacts" style="margin:0"><button class="bgh" data-backup>匯出完整備份</button>${LOCAL?`<button class="bgh" data-imp>匯入備份或單字包</button>`:`<span></span>`}</div>
@@ -2580,6 +2589,7 @@ function dragonClick(t){
   if(t.closest("[data-feed]")){const P=partner();dSub="quiz";renderDragon();runQuiz("dq",itemsFor(P?P.D.r:"S",6).concat(itemsFor("S",4)),{onDone:()=>{dSub="home";renderDragon()}});return true}
   if(t.closest("[data-trial]")){const P=partner();dSub="quiz";renderDragon();runQuiz("dq",itemsFor(P.D.r,10),{need:8,hints:0,doneText:"回龍族首頁",onEnd:(r,pass)=>{if(pass&&P.o.st===3){P.o.st=4;P.o.h.push([today(),"通過覺醒試煉，覺醒！"]);EVQ.push({id:P.id,st:4});saveGame();setTimeout(showEvents,400)}},onDone:()=>{dSub="home";renderDragon()}});return true}
   if(t.closest("[data-close]")){closeModal();return true}
+  const us=t.closest("[data-uis]");if(us){try{localStorage.setItem("uiScale",us.dataset.uis)}catch(e){}if(window.__fit)window.__fit();renderDragon();return true}
   const dt=t.closest("[data-dtab]");if(dt){dTab=dt.dataset.dtab;renderDragon();return true}
   if(t.closest("[data-install]")){if(DEFERRED){DEFERRED.prompt();DEFERRED.userChoice.finally(()=>{DEFERRED=null})}else toast("請在 Chrome 選單選「安裝應用程式」或「加到主畫面」");return true}
   const dd=t.closest("[data-dd]");if(dd){dexDetail(dd.dataset.dd);return true}
