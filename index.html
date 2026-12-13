@@ -106,6 +106,35 @@ main{padding-top:10px!important}
 #v-tonight>.wd{padding:8px 12px;margin-bottom:8px}#v-tonight>.wd .bar2{margin:6px 0 2px;height:8px}#tnDetail{display:none}
 #v-tonight .head p{display:none}
 #tnList .deck{height:calc(100dvh - 330px)!important;min-height:340px}
+
+/* ===== 精簡字級與固定操作 ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-size:14.5px;line-height:1.5}
+.head h2{font-size:18px!important}.head p{font-size:12px!important}
+.seg button{min-height:36px;font-size:13.5px;padding:0 11px}
+.chip{font-size:13px;min-height:36px;padding:0 11px}
+.tools{gap:6px;margin-bottom:8px}.tools select,.tools input{min-height:40px;font-size:14px}
+nav#nav button{min-height:48px;font-size:10.5px}nav#nav button svg{width:22px;height:22px}
+.wd{padding:10px 12px;margin-bottom:8px;border-radius:16px}
+.wl b{font-size:19px}.meta{font-size:12.5px}.zh{font-size:16px;margin-top:6px}
+.exb{padding:8px 10px}.ex{font-size:14.5px}.ez{font-size:13px}.k{font-size:13.5px;grid-template-columns:48px minmax(0,1fr)}.k>span:first-child{font-size:11.5px}
+.chk label{min-height:40px;font-size:14px}
+.qs{font-size:16px;padding:10px 12px}
+.opts{gap:6px;margin-top:8px}.opt{font-size:15px;padding:8px 12px;min-height:44px}
+.why{font-size:13.5px;padding:8px 10px;margin:8px 0}
+.qn{font-size:12.5px;margin-bottom:4px}
+.lw{font-size:clamp(28px,9vw,40px)!important}.lm{font-size:13.5px}.lh{padding:16px 16px 14px}.lb{padding:12px 16px 16px}.lq{font-size:13.5px;margin-bottom:8px}
+.lsay{width:44px;height:44px;top:34px}
+.acts button{min-height:48px;font-size:15px}
+.sl-in{padding:12px 14px 12px}.sl-w{font-size:clamp(28px,9vw,42px)!important;margin-top:8px}.sl-m{font-size:13px}.sl-say{width:44px;height:44px;top:36px}
+.sl-cover{font-size:15px}.sl-acts button{min-height:50px;font-size:16px}
+.gn-t{font-size:21px}.gn-r{font-size:14px;gap:4px}.gn-ex>div{padding:6px 8px}.gn-trap{font-size:13.5px}
+.dkbar .chip{min-height:32px;font-size:12px}.dknav{margin-top:2px}
+.res b{font-size:36px}
+/* 下一步按鈕固定在底部分頁列上方 */
+[data-next],[data-qnext],[data-gnext],[data-again],[data-qdone],[data-gstart]{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 6px 20px #000a}
+.learn .acts{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:6;background:var(--card);padding:6px 0 2px}
+.deck{height:calc(100dvh - 230px)!important}#tnList .deck{height:calc(100dvh - 300px)!important}.gdeck{height:calc(100dvh - 262px)!important}
 </style>
 </head>
 <body>
@@ -186,7 +215,8 @@ nav button.on{background:var(--magic);color:#fff;font-weight:700;box-shadow:0 0 
 .wide{width:100%;min-height:52px;margin-top:10px}
 .bar2{height:12px;border-radius:6px;background:var(--line);overflow:hidden;display:flex;margin:10px 0 6px}
 .bar2 i{display:block;height:100%;transition:width .3s}
-.learn{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.learn{background:var(--card);border:1px solid var(--line);border-radius:22px}
+.lh{border-radius:22px 22px 0 0}
 .lh{background:var(--board);color:#f4f3ef;padding:20px 20px 18px;position:relative}
 .lp{display:flex;gap:3px;margin-bottom:16px}
 .lp i{flex:1;height:4px;border-radius:2px;background:#33353c}
@@ -355,7 +385,7 @@ textarea{width:100%;margin-top:8px;font:12px/1.4 monospace;padding:10px;border-r
 @keyframes fadeout{to{opacity:0;transform:scale(1.15)}}
 @keyframes flash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
 @keyframes pop{to{opacity:1;transform:scale(1)}}
-#toasts{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(92vw,420px)}
+#toasts{position:fixed;left:50%;top:calc(10px + env(safe-area-inset-top));transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(92vw,420px)}
 .toast{background:#141e3ef2;border:1px solid #3a4a86;color:#fff;padding:10px 14px;border-radius:14px;font-size:14px;box-shadow:0 8px 24px #0008;animation:tin .25s ease-out}
 .gain{background:#0e1630f2;border:1px solid var(--rc);color:#fff;padding:6px 14px;border-radius:999px;font-size:14px;box-shadow:0 0 18px color-mix(in srgb,var(--rc) 50%,transparent);animation:tin .2s ease-out,tup 1.8s ease-in forwards}
 .gain b{font:800 18px Archivo,sans-serif;color:var(--rc)}.gain span{margin-left:8px;font-size:12px;color:var(--mute)}
@@ -381,6 +411,13 @@ textarea{width:100%;margin-top:8px;font:12px/1.4 monospace;padding:10px;border-r
 .starter{width:calc(33.33% - 6px)}
 .dart{max-width:190px}
 @media(max-height:760px){.dart{max-width:160px}}
+.dhero .ftitle{font-size:21px!important}.dhero .ftitle small{font-size:12.5px}.race{font-size:12px}
+.dart{max-width:clamp(120px,calc(100dvh - 480px),190px)!important}
+.nrow{font-size:12.5px}.nrow b{font-size:16px}.nbar{height:10px;margin:8px 0 4px}
+.nextg b{font-size:14px}.nextg em{font-size:12.5px}.dacts button{min-height:46px;font-size:15px}
+.ph h3{font-size:16px}.task b{font-size:13.5px}.panel{padding:12px 14px}
+.qw{font-size:22px}.starter b{font-size:13px}.intro2 .ftitle{font-size:21px}
+.dtabs button{font-size:13px}
 </style>
 <script>
 {
