@@ -1,0 +1,2382 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b1124">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="龍族學院">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>多益單字複習區</title>
+<meta name="claude:search" content="A TOEIC study game where correct answers feed and evolve 50 collectible dragons through egg, hatchling and awakened stages, with a dragon collection book. Also a vocabulary study hub: a daily batch of 50 high-level business words with phonetics, audio, example sentences, word families, memory hooks and the grammar each word is tested with, plus a base word list. Includes a one-word-at-a-time learning mode, learned and needs-review checkboxes, filters, flashcards, spaced repetition, quizzes, Part 5 style context questions, a self-test that hides meanings, an evening review with progress, and a grammar test. Similar to Anki or a vocabulary notebook.">
+<style>
+:root{color-scheme:dark;--bg:#090e1c;--card:#111a30;--soft:#18233f;--ink:#e9edf8;--mute:#8f9aba;--line:#243154;--acc:#ff5a6e;--ok:#35c98a;--re:#ffa23a;--led:#ffd76a;--board:#0c1328;--blue:#7cc8ff;--magic:linear-gradient(135deg,#6d5cff,#2f9bff)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(900px 520px at 85% -8%,#26307066,transparent 70%),radial-gradient(700px 520px at -10% 35%,#3b1f6a44,transparent 70%),var(--bg);background-attachment:fixed;color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;min-height:44px;border-radius:12px}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.en{font-family:Archivo,system-ui,sans-serif}
+main{max-width:760px;margin:0 auto;padding:18px 16px 80px}
+.hide{display:none!important}
+svg.i{width:20px;height:20px;vertical-align:middle}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+h1{font:900 30px/1.1 "Noto Serif TC",serif;margin:0;letter-spacing:.02em}
+.ftitle{font-family:"Noto Serif TC",serif;font-weight:900}
+.kick{font:600 12px Cinzel,serif;letter-spacing:.18em;color:var(--led);margin:0 0 4px;text-transform:uppercase}
+.sub{color:var(--mute);font-size:14px;margin:6px 0 14px}
+.goal{background:var(--board);color:#f4f3ef;border-radius:22px;padding:18px 20px;margin-bottom:14px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.ring{width:92px;height:92px;position:relative}
+.ring svg{width:92px;height:92px;transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 19px Archivo,sans-serif;color:var(--led)}
+.gt{font-size:15px;color:#c9cad0}
+.gt strong{font:800 30px/1.1 Archivo,sans-serif;color:#fff}
+.gs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px;font-size:12.5px;color:#a9aab0}
+.gs b{display:block;font:700 18px Archivo,sans-serif;color:#fff}
+nav{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5;margin-bottom:4px;border-bottom:1px solid var(--line)}
+nav button{font-size:14.5px;padding:0 4px;color:var(--mute);line-height:1.2}
+nav button.on{background:var(--magic);color:#fff;font-weight:700;box-shadow:0 0 18px #5a6cff55}
+.sync{font-size:13px;color:var(--mute);margin:8px 2px 12px}
+</style>
+<h1>多益龍族學院</h1>
+<p class="sub" id="subline">早上 8:00 新增 50 字・晚上 11:00 複習同一批</p>
+<div class="goal">
+  <div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#2e3037" stroke-width="4"/><circle id="gArc" cx="18" cy="18" r="15.5" fill="none" stroke="#ffd23f" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100"/></svg><b id="gPct">0%</b></div>
+  <div>
+    <div class="gt"><strong id="gOk">0</strong> / 2,650 已學會</div>
+    <div class="gs"><div><b id="gRe">0</b>需複習</div><div><b id="gDays">0</b>距 1/31 天</div><div><b id="gPace">0</b>每天需學會</div></div>
+  </div>
+</div>
+<nav id="nav">
+  <button data-v="dragon">龍族</button>
+  <button data-v="today">今日</button>
+  <button data-v="tonight">晚上</button>
+  <button data-v="bank">單字庫</button>
+  <button data-v="practice">練習</button>
+  <button data-v="grammar">文法</button>
+</nav>
+<p class="sync" id="sync">連線中…</p>
+
+<style>
+.wd{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin-bottom:12px}
+.wd.ok{box-shadow:inset 4px 0 0 var(--ok)}.wd.re{box-shadow:inset 4px 0 0 var(--re)}
+.wt{display:flex;align-items:center;gap:8px}
+.wt button{flex:none}
+.wl{flex:1}
+.wl b{font:700 23px/1.2 Archivo,sans-serif;overflow-wrap:anywhere}
+.meta{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;font-size:13.5px;color:var(--mute);margin-top:2px}
+.ipa{font-family:"Segoe UI","Lucida Sans Unicode",Archivo,sans-serif;color:var(--blue)}
+.tag{font-size:12px;padding:0 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line)}
+.tag.t1{color:var(--blue)}.tag.t2{color:var(--acc)}.tag.t3{color:#8a4fbf}.tag.t4{color:#00897b}
+.ib{width:44px;background:var(--soft);display:grid;place-items:center}
+.sb{padding:0 12px;background:var(--soft);font-size:14px;border:1.5px solid var(--line)}
+.sb.on{background:var(--magic);color:#fff;border-color:transparent}
+.zh{font-size:18px;font-weight:700;margin-top:8px}
+.exb{margin-top:6px;padding:10px 12px;background:var(--soft);border-radius:12px}
+.ex{font-family:Archivo,sans-serif;font-size:16px}
+.ex mark{background:none;color:var(--acc);font-weight:700}
+.ez{font-size:14px;color:var(--mute)}
+.ks{display:grid;gap:6px;margin-top:8px}
+.k{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;font-size:14.5px;align-items:baseline}
+.k>span:first-child{font-size:12.5px;color:var(--mute);font-weight:700}
+.k.warn>span:last-child{color:var(--re)}
+.cover{margin-top:10px}
+.cover button{width:100%;border:1.5px dashed var(--line);background:var(--soft);font-size:15px;color:var(--mute)}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.judge button{font-size:14.5px}
+.chk{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.chk label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);font-size:15px;cursor:pointer;user-select:none}
+.chk input{width:20px;height:20px;accent-color:var(--ok)}
+.chk label.re input{accent-color:var(--re)}
+.chk label.on.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,transparent);font-weight:700}
+.chk label.on.re{border-color:var(--re);background:color-mix(in srgb,var(--re) 14%,transparent);font-weight:700}
+.head{display:flex;justify-content:space-between;align-items:end;gap:10px;flex-wrap:wrap;margin:4px 0 12px}
+.head h2{margin:0;font-size:22px}
+.head p{margin:0;color:var(--mute);font-size:14px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:3px;gap:2px}
+.seg button{padding:0 14px;font-size:14.5px;color:var(--mute);min-height:40px;border-radius:11px}
+.seg button.on{background:var(--magic);color:#fff;font-weight:700}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.tools select,.tools input{min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);padding:0 10px;font-size:16px}
+.tools input{flex:1;min-width:140px}
+.chip{padding:0 14px;border:1.5px solid var(--line);background:var(--card);font-size:14.5px}
+.chip.on{background:var(--magic);color:#fff;border-color:transparent}
+.more{width:100%;border:1.5px solid var(--line);background:var(--card)}
+.empty{padding:24px;text-align:center;color:var(--mute);background:var(--card);border-radius:18px;border:1px dashed var(--line)}
+.bok{background:var(--ok);color:#fff;font-weight:700}
+.bre{background:var(--re);color:#fff;font-weight:700}
+.bgh{background:var(--card);border:1.5px solid var(--line)}
+.bin{background:var(--magic);color:#fff;font-weight:700;box-shadow:0 4px 18px #3d5cff44}
+.wide{width:100%;min-height:52px;margin-top:10px}
+.bar2{height:12px;border-radius:6px;background:var(--line);overflow:hidden;display:flex;margin:10px 0 6px}
+.bar2 i{display:block;height:100%;transition:width .3s}
+.learn{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden}
+.lh{background:var(--board);color:#f4f3ef;padding:20px 20px 18px;position:relative}
+.lp{display:flex;gap:3px;margin-bottom:16px}
+.lp i{flex:1;height:4px;border-radius:2px;background:#33353c}
+.lp i.d{background:var(--led)}.lp i.n{background:#fff}
+.lw{font:800 clamp(34px,10vw,50px)/1.05 Archivo,sans-serif;color:var(--led);overflow-wrap:anywhere;padding-inline-end:60px}
+.lm{margin-top:8px;color:#a9aab0;font-size:15px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.lm .ipa{color:#8cc8ff}
+.lsay{position:absolute;right:16px;top:40px;width:52px;height:52px;border-radius:50%;background:#2b2d33;color:#fff;display:grid;place-items:center}
+.lb{padding:16px 20px 20px}
+.lq{font-size:15px;color:var(--mute);margin:0 0 10px}
+.qs{font:500 18px/1.5 Archivo,"Noto Sans TC",sans-serif;background:var(--soft);border-radius:14px;padding:12px 14px}
+.opts{display:grid;gap:8px;margin-top:10px}
+.opt{text-align:start;background:var(--card);border:2px solid var(--line);padding:10px 14px;font-size:17px}
+.opt.good{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.bad{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 12%,var(--card))}
+.why{margin:10px 0;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:15px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.acts.one{grid-template-columns:1fr}
+.acts button{min-height:52px;font-size:16px}
+.lnav{display:flex;justify-content:space-between;margin-top:8px}
+.lnav button{padding:0 14px;color:var(--mute)}
+.card3{background:var(--board);color:#f4f3ef;border-radius:22px;min-height:250px;padding:22px;display:flex;flex-direction:column;justify-content:center;text-align:center;cursor:pointer;margin-bottom:12px}
+.card3 .w{font:800 clamp(30px,9vw,44px)/1.1 Archivo,sans-serif;color:var(--led);overflow-wrap:anywhere}
+.card3 .p{color:#a9aab0;font-size:14px;margin-top:4px}
+.card3 .z{font-size:22px;font-weight:700;margin-top:14px}
+.card3 .e{font-family:Archivo,sans-serif;margin-top:8px;color:#e3e3e6}
+.card3 .ee{font-size:14px;color:#a9aab0}
+.card3 .hint{font-size:13px;color:#a9aab0;margin-top:14px}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.row2 button,.row3 button{min-height:52px}
+.qn{font-size:14px;color:var(--mute);display:flex;justify-content:space-between;margin-bottom:6px}
+.res{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+.res b{display:block;font:800 44px Archivo,sans-serif}
+</style>
+
+<section id="v-dragon"><div id="dBox"></div></section>
+<section id="v-dex" class="hide"><div id="dexBox"></div></section>
+<section id="v-today" class="hide">
+  <div class="head"><div><h2 id="tdTitle">今日 50 字</h2><p id="tdSub"></p></div>
+    <div class="seg"><button data-tm="learn" class="on">學習模式</button><button data-tm="list">清單</button></div></div>
+  <div id="tdBox"></div>
+</section>
+
+<section id="v-tonight" class="hide">
+  <div class="head"><div><h2>晚上複習</h2><p id="tnSub"></p></div><button class="chip" data-cover>全部遮住自測</button></div>
+  <div class="wd">
+    <div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:baseline"><b>今晚複習進度</b><span id="tnCount" class="en" style="font-size:20px;font-weight:700">0 / 50</span></div>
+    <div class="bar2"><i id="tnOk" style="background:var(--ok);width:0"></i><i id="tnRe" style="background:var(--re);width:0"></i></div>
+    <div style="font-size:14px;color:var(--mute)" id="tnDetail"></div>
+  </div>
+  <div class="tools"><div class="seg"><button class="on" data-tf="all">全部</button><button data-tf="none">還沒勾</button><button data-tf="re">需複習</button><button data-tf="ok">已學會</button></div></div>
+  <div id="tnList"></div>
+</section>
+
+<section id="v-bank" class="hide">
+  <div class="head"><div><h2>單字庫</h2><p id="bkSub"></p></div><button class="chip" data-cover>全部遮住自測</button></div>
+  <div class="tools">
+    <select id="bkSt" aria-label="狀態篩選"><option value="all">全部狀態</option><option value="re">只看需複習</option><option value="ok">只看已學會</option><option value="none">還沒標記</option></select>
+    <select id="bkSrc" aria-label="來源篩選"></select>
+    <input id="bkQ" type="search" placeholder="搜尋英文或中文" aria-label="搜尋">
+  </div>
+  <div id="bkList"></div>
+  <button class="more hide" id="bkMore">顯示更多</button>
+</section>
+
+<section id="v-practice" class="hide">
+  <div class="tools">
+    <div class="seg"><button class="on" data-pm="ctx">情境題</button><button data-pm="flash">閃卡</button><button data-pm="srs">間隔複習</button><button data-pm="quiz">小測驗</button><button data-pm="listen">聽力</button><button data-pm="read">閱讀</button></div>
+    <select id="pScope" aria-label="練習範圍"><option value="re">只練需複習</option><option value="today" selected>今日這批</option><option value="daily">所有每日新字</option><option value="notok">所有未學會</option><option value="all">全部單字</option></select>
+  </div>
+  <p class="sync" id="pInfo"></p>
+  <div id="pBox"></div>
+</section>
+
+<section id="v-grammar" class="hide">
+  <div class="head"><div><h2>文法測驗</h2><p>Part 5 題型，每輪 10 題，每題附解析</p></div></div>
+  <div class="tools" id="gTopics"></div>
+  <div id="gBox"></div>
+</section>
+
+</main>
+<div id="toasts" aria-live="polite"></div>
+<div id="modal"><div class="mback" data-close></div><div class="mpanel" id="mBody"></div></div>
+<style>
+.mute{color:var(--mute)}.small{font-size:13px}
+.dsvg{width:100%;height:auto;display:block;overflow:visible}
+.bob{animation:bob 3.4s ease-in-out infinite;transform-origin:100px 180px}
+.wob{animation:wob 2.6s ease-in-out infinite;transform-origin:100px 168px}
+.pt{animation:tw 2.8s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes wob{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-4deg)}86%{transform:rotate(4deg)}94%{transform:rotate(-2deg)}}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.dhero{position:relative;border-radius:24px;padding:18px 18px 16px;margin-bottom:14px;overflow:hidden;border:1px solid #2c3a66;
+  background:radial-gradient(420px 300px at 50% 32%,color-mix(in srgb,var(--rc,#6d5cff) 32%,transparent),transparent 70%),linear-gradient(180deg,#121b38,#0b1124)}
+.dhero.intro{text-align:center;padding:24px 18px}
+.dhero .ftitle{font-size:28px;margin:6px 0 2px;text-align:center}
+.dhero .ftitle small{display:block;font:500 14px "Noto Sans TC",sans-serif;color:var(--mute);margin-top:4px}
+.dtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.race{font-size:13px;color:#c9d3f2}
+.rbadge{display:inline-block;font:800 12px Cinzel,serif;letter-spacing:.06em;padding:2px 10px;border-radius:999px;color:#0b1020;background:var(--c)}
+.dart{max-width:300px;margin:0 auto}
+.nbar{height:14px;border-radius:7px;background:#1b2648;overflow:hidden;margin:12px 0 6px;box-shadow:inset 0 0 0 1px #2c3a66}
+.nbar i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 60%,#fff 0%),var(--rc));box-shadow:0 0 14px var(--rc);transition:width .6s}
+.nrow{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;color:#c9d3f2}
+.nrow b{font:800 18px Archivo,sans-serif;color:#fff}
+.nextg{margin-top:12px;padding:10px 12px;border-radius:14px;background:#0e1630cc;border:1px solid #2c3a66;display:grid;gap:2px}
+.nextg span{font-size:12px;color:var(--mute)}.nextg b{font-size:16px}.nextg em{font-style:normal;font-size:13.5px;color:var(--led)}
+.dacts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 8px}
+.dacts button{min-height:52px;font-size:16px}
+.starters{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+.starter{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 10px 14px;border-radius:20px;border:1.5px solid #2c3a66;background:radial-gradient(200px 160px at 50% 30%,color-mix(in srgb,var(--rc) 28%,transparent),transparent 70%),var(--card);transition:transform .15s,border-color .15s}
+.starter:hover{transform:translateY(-3px);border-color:var(--rc)}
+.starter .dsvg{max-width:120px}.starter b{font-size:16px}.starter span{font-size:12.5px;color:var(--mute);text-align:center}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px 16px;margin-bottom:12px}
+.ph{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px}
+.ph h3{margin:0;font:900 18px "Noto Serif TC",serif}
+.task{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.task:first-of-type{border-top:0}
+.tk{width:26px;height:26px;border-radius:50%;border:2px solid #3a4a7a;display:grid;place-items:center;font-weight:800;color:#0b1020}
+.task.done .tk{background:var(--ok);border-color:var(--ok)}
+.task b{font-size:15px;font-weight:500}.task.done b{color:var(--mute)}
+.tbar{height:6px;border-radius:3px;background:#1d2850;margin-top:5px;overflow:hidden}
+.tbar i{display:block;height:100%;background:var(--magic)}
+.tn{font:700 14px Archivo,sans-serif;color:#c9d3f2}
+.task.done .tn{color:var(--ok)}
+.nest{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px;scroll-snap-type:x mandatory}
+.nestc{flex:none;width:104px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;padding:8px 6px;border-radius:16px;border:1.5px solid var(--line);background:radial-gradient(120px 90px at 50% 35%,color-mix(in srgb,var(--rc) 22%,transparent),transparent 70%),var(--soft)}
+.nestc.on{border-color:var(--rc);box-shadow:0 0 16px color-mix(in srgb,var(--rc) 45%,transparent)}
+.nestc b{font-size:13px;line-height:1.3;text-align:center}.nestc span{font-size:11.5px;color:var(--mute)}
+.near{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.near:nth-of-type(2){border-top:0}
+.nicon{width:48px}
+.link{color:var(--blue);min-height:32px;padding:0}
+.boss{background:linear-gradient(135deg,#2a0f22,#141a33);border-color:#4a2448}
+.lock{font-size:12px;padding:2px 10px;border-radius:999px;border:1px solid #6a3a66;color:#ff9fc4}
+textarea{width:100%;margin-top:8px;font:12px/1.4 monospace;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--soft);color:var(--ink)}
+.dex{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.dcard{position:relative;display:flex;flex-direction:column;align-items:center;padding:16px 6px 10px;border-radius:16px;border:1.5px solid color-mix(in srgb,var(--rr) 50%,var(--line));background:radial-gradient(120px 100px at 50% 40%,color-mix(in srgb,var(--rc) 22%,transparent),transparent 70%),var(--card)}
+.dcard.lock{background:var(--card);border-color:var(--line)}
+.dcard b{font-size:13.5px;margin-top:2px}.dcard span{font-size:11.5px;color:var(--mute)}
+.dcard .no{position:absolute;left:8px;top:6px;font:700 10px Archivo,sans-serif}
+.dcard .rb{position:absolute;right:8px;top:6px;font:800 10px Cinzel,serif;color:var(--rr)}
+#modal{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;padding:16px}
+#modal.open{display:flex}
+.mback{position:absolute;inset:0;background:#03060ecc;backdrop-filter:blur(6px)}
+.mpanel{position:relative;width:min(520px,100%);max-height:92vh;overflow:auto;background:linear-gradient(180deg,#141e3e,#0d1428);border:1px solid #33427a;border-radius:24px;padding:18px;box-shadow:0 20px 60px #000a}
+.mpanel .dsvg{max-width:260px;margin:0 auto}
+.mpanel h3{text-align:center;font:900 22px "Noto Serif TC",serif;margin:8px 0}
+.mpanel p{text-align:center}
+.mpanel .ks{margin:10px 0}
+.mpanel .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mpanel .acts button,.evo>button{min-height:50px}
+.evo{text-align:center}.evo>button{width:100%;margin-top:8px}
+.sk{background:#0e1630;border:1px solid #2c3a66;border-radius:14px;padding:10px;font-size:14px}
+.stabs{display:flex;gap:4px;flex-wrap:wrap;justify-content:center;margin-bottom:6px}
+.stabs button{min-height:34px;padding:0 10px;font-size:13px;border:1px solid var(--line);color:var(--mute)}
+.stabs button.on{background:var(--magic);color:#fff;border-color:transparent}
+.hx{position:relative;max-width:260px;margin:0 auto;aspect-ratio:1}
+.hx>div{position:absolute;inset:0}
+.hx-old{animation:shake .25s 4 ease-in-out,fadeout .3s 1s forwards}
+.hx-flash{background:radial-gradient(circle,#fff 0,#fff8 25%,transparent 60%);opacity:0;animation:flash .7s .95s ease-out}
+.hx-new{opacity:0;transform:scale(.6);animation:pop .6s 1.2s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes fadeout{to{opacity:0;transform:scale(1.15)}}
+@keyframes flash{0%{opacity:0}30%{opacity:1}100%{opacity:0}}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+#toasts{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none;width:min(92vw,420px)}
+.toast{background:#141e3ef2;border:1px solid #3a4a86;color:#fff;padding:10px 14px;border-radius:14px;font-size:14px;box-shadow:0 8px 24px #0008;animation:tin .25s ease-out}
+.gain{background:#0e1630f2;border:1px solid var(--rc);color:#fff;padding:6px 14px;border-radius:999px;font-size:14px;box-shadow:0 0 18px color-mix(in srgb,var(--rc) 50%,transparent);animation:tin .2s ease-out,tup 1.8s ease-in forwards}
+.gain b{font:800 18px Archivo,sans-serif;color:var(--rc)}.gain span{margin-left:8px;font-size:12px;color:var(--mute)}
+@keyframes tin{from{opacity:0;transform:translateY(10px)}}
+@keyframes tup{70%{opacity:1}100%{opacity:0;transform:translateY(-14px)}}
+.qplay{display:flex;gap:8px;margin-top:10px}.qplay button{padding:0 14px;display:flex;align-items:center;gap:6px}
+.qw{font:700 26px Archivo,sans-serif}
+.qtools{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;align-items:center}
+.skillb{padding:0 12px;font-size:14px;border:1.5px solid;border-radius:12px}
+.skillb.ice{color:#9fe6ff;border-color:#2f7fa8;background:#0d2a3e}
+.skillb.jade{color:#9ff0c0;border-color:#2f8a5a;background:#0d2e22}
+.hintx{font-size:14px;color:#9ff0c0}
+.mini{margin-top:8px;font-size:14px}
+.dquiz{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px}
+.qs{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.bob,.wob,.pt,.hx-old{animation:none!important}.hx-new{opacity:1;transform:none}}
+</style>
+<script>
+{
+const LOCAL=true;
+const BUILTIN=[{"date": "2026-12-13", "words": [{"w": "expedite", "p": "v.", "z": "加速處理", "ex": "We will expedite your order at no extra cost.", "ez": "我們會免費加速處理您的訂單。", "c": "expedite the process", "t": "正式商務", "ipa": "/ˈɛkspəˌdaɪt/", "fam": "expedite v. → expedition n. 遠征；迅速 → expeditious adj. 迅速的", "gr": "expedite + 名詞；常見被動 be expedited", "hk": "ex- 向外 + ped 腳：把腳從綁住的地方解開，動作就變快了", "q": {"s": "We will ___ the shipping process for premium members.", "o": ["expedite", "expedition", "expeditious", "expeditiously"], "a": 0, "y": "助動詞 will 後面接原形動詞。"}}, {"w": "consolidate", "p": "v.", "z": "整合；合併", "ex": "The company plans to consolidate its two warehouses next year.", "ez": "公司計畫明年把兩個倉庫合併。", "c": "consolidate operations", "t": "正式商務", "ipa": "/kənˈsɑːləˌdeɪt/", "fam": "consolidate v. → consolidation n. 合併 → consolidated adj. 合併的", "gr": "consolidate A into B 把 A 併入 B", "hk": "con- 一起 + solid 堅固：放在一起，變成更堅固的一塊", "q": {"s": "The two branches were ___ into one office last year.", "o": ["consolidate", "consolidated", "consolidation", "consolidating"], "a": 1, "y": "were + p.p. 被動：分公司「被合併」。"}}, {"w": "reconcile", "p": "v.", "z": "核對（帳目）；調和", "ex": "Please reconcile the expense report with the receipts.", "ez": "請把費用報告和收據核對一致。", "c": "reconcile accounts", "t": "正式商務", "ipa": "/ˈrɛkənˌsaɪl/", "fam": "reconcile v. → reconciliation n. 核對；和解", "gr": "reconcile A with B 使 A 與 B 一致", "hk": "re- 再 + concile 和好：讓兩邊的數字再次「和好」對上", "q": {"s": "Please ___ the bank statement with our records.", "o": ["reconcile", "reconciliation", "reconciled", "reconciling"], "a": 0, "y": "祈使句 Please 後面接原形動詞。"}}, {"w": "procurement", "p": "n.", "z": "採購", "ex": "The procurement team is reviewing three vendor bids.", "ez": "採購團隊正在審查三家廠商的投標。", "c": "procurement process", "t": "正式商務", "ipa": "/proʊˈkjʊrmənt/", "fam": "procure v. 取得；採購 → procurement n. 採購", "gr": "procurement 不可數；procurement department 採購部", "hk": "pro- 向前 + cure 照料：事先把需要的東西照料好、買齊", "q": {"s": "All ___ requests must be approved by the finance manager.", "o": ["procure", "procured", "procurement", "procuring"], "a": 2, "y": "複合名詞 procurement requests（採購申請）。"}}, {"w": "stipulate", "p": "v.", "z": "規定；明訂", "ex": "The contract stipulates that payment is due within 30 days.", "ez": "合約規定款項須於 30 天內支付。", "c": "stipulate that", "t": "正式商務", "ipa": "/ˈstɪpjəˌleɪt/", "fam": "stipulate v. → stipulation n. 規定；條款", "gr": "stipulate that + 子句（子句動詞常用原形）", "hk": "想成「白紙黑字釘（stip）在合約上」的規定", "q": {"s": "The agreement ___ that all repairs be completed within ten days.", "o": ["stipulates", "stipulation", "stipulating", "to stipulate"], "a": 0, "y": "主詞 The agreement 後面缺主要動詞，用第三人稱單數。"}}, {"w": "adhere", "p": "v.", "z": "遵守；黏附", "ex": "All staff must adhere to the new security guidelines.", "ez": "所有員工都必須遵守新的安全準則。", "c": "adhere to the rules", "t": "正式商務", "n": "adhere to 的 to 是介系詞", "ipa": "/ədˈhɪr/", "fam": "adhere v. → adherence n. 遵守 → adhesive n./adj. 黏著劑；黏的", "gr": "adhere to + 名詞（to 是介系詞）", "hk": "ad- 向 + here 黏：緊緊黏著規定走", "q": {"s": "Employees must strictly adhere ___ the safety regulations.", "o": ["for", "to", "with", "on"], "a": 1, "y": "固定搭配 adhere to。"}}, {"w": "commence", "p": "v.", "z": "開始", "ex": "Construction will commence on March 1.", "ez": "工程將於 3 月 1 日開工。", "c": "commence operations", "t": "正式商務", "n": "比 start 正式，公告常用", "ipa": "/kəˈmɛns/", "fam": "commence v. → commencement n. 開始；畢業典禮", "gr": "commence + 名詞 / commence + V-ing；比 start 正式", "hk": "commencement 是畢業典禮：人生新階段的「開始」", "q": {"s": "The conference will ___ at 9 a.m. sharp.", "o": ["commence", "commencement", "commenced", "commencing"], "a": 0, "y": "will 後面接原形動詞。"}}, {"w": "tentative", "p": "adj.", "z": "暫定的", "ex": "We have a tentative meeting scheduled for Thursday.", "ez": "我們暫定在星期四開會。", "c": "tentative schedule", "t": "正式商務", "ipa": "/ˈtɛntətɪv/", "fam": "tentative adj. → tentatively adv. 暫定地", "gr": "修飾名詞：tentative date / schedule / agreement", "hk": "tent 帳篷：搭帳篷只是暫時的，隨時可以收", "q": {"s": "The meeting is ___ scheduled for next Wednesday.", "o": ["tentative", "tentatively", "tentativeness", "tent"], "a": 1, "y": "修飾過去分詞 scheduled 要用副詞。"}}, {"w": "preliminary", "p": "adj.", "z": "初步的", "ex": "The preliminary results look promising.", "ez": "初步結果看起來很有希望。", "c": "preliminary report", "t": "正式商務", "ipa": "/prɪˈlɪməˌnɛri/", "fam": "preliminary adj./n. 初步的；預備工作", "gr": "preliminary + 名詞：preliminary results / findings / talks", "hk": "pre- 之前 + limin 門檻：還沒跨過門檻前的階段", "q": {"s": "The ___ findings will be shared with the board on Friday.", "o": ["preliminary", "preliminarily", "prelim", "preliminaries"], "a": 0, "y": "the + ___ + 名詞，放形容詞。"}}, {"w": "pending", "p": "adj.", "z": "待決的；未定的", "ex": "The merger is pending government approval.", "ez": "這項合併案仍在等待政府核准。", "c": "pending approval", "t": "正式商務", "ipa": "/ˈpɛndɪŋ/", "fam": "pend v.（少用）→ pending adj./prep. 待決的；在…之前", "gr": "be pending + 名詞；pending 也可當介系詞：pending approval 在核准之前", "hk": "pend 懸掛：事情還「掛」在那邊沒決定", "q": {"s": "Your refund request is still ___ review.", "o": ["pend", "pending", "pended", "to pend"], "a": 1, "y": "be pending review 正在等待審核。"}}, {"w": "contingent", "p": "adj.", "z": "視…而定的", "ex": "The job offer is contingent on a background check.", "ez": "這份錄取取決於背景調查結果。", "c": "be contingent on", "t": "正式商務", "ipa": "/kənˈtɪndʒənt/", "fam": "contingent adj. → contingency n. 意外事件 → contingency plan 應變計畫", "gr": "be contingent on/upon + 名詞", "hk": "con- 一起 + tingent 碰觸：要先碰到另一件事，這件事才會成立", "q": {"s": "The deal is contingent ___ the approval of the shareholders.", "o": ["at", "in", "on", "to"], "a": 2, "y": "固定搭配 contingent on / upon。"}}, {"w": "discrepancy", "p": "n.", "z": "差異；不符", "ex": "We found a discrepancy between the invoice and the order.", "ez": "我們發現發票和訂單之間有出入。", "c": "a discrepancy between", "t": "正式商務", "ipa": "/dɪˈskrɛpənsi/", "fam": "discrepancy n. → discrepant adj. 有差異的", "gr": "a discrepancy between A and B / in + 名詞", "hk": "dis- 分開 + crep 發出聲音：兩個數字發出不同的聲音", "q": {"s": "Please report any ___ between the invoice and the delivery note.", "o": ["discrepant", "discrepancies", "discrepantly", "discrepance"], "a": 1, "y": "any + 名詞，這裡用複數名詞。"}}, {"w": "itemize", "p": "v.", "z": "逐項列出", "ex": "Please itemize all travel expenses on the form.", "ez": "請在表格上逐項列出所有差旅費用。", "c": "itemized receipt", "t": "正式商務", "ipa": "/ˈaɪtəˌmaɪz/", "fam": "item n. → itemize v. → itemized adj. 逐項列出的", "gr": "itemized + 名詞：itemized bill / receipt", "hk": "item 項目 + -ize 動詞化：把東西變成一項一項", "q": {"s": "Guests can request an ___ bill at the front desk.", "o": ["itemize", "itemized", "itemizing", "itemization"], "a": 1, "y": "an + ___ + bill，用過去分詞當形容詞（被逐項列出的帳單）。"}}, {"w": "surcharge", "p": "n.", "z": "附加費", "ex": "A fuel surcharge will be added to all shipments.", "ez": "所有貨運都會加收燃油附加費。", "c": "fuel surcharge", "t": "正式商務", "ipa": "/ˈsɜːrˌtʃɑːrdʒ/", "fam": "sur- 額外 + charge 費用", "gr": "a surcharge on + 名詞；add / apply a surcharge", "hk": "sur- 在上面：在原本費用上面再加的錢", "q": {"s": "A 10% ___ applies to orders placed after midnight.", "o": ["surcharge", "surcharged", "surcharging", "surcharges"], "a": 0, "y": "a + 數字 + 名詞（單數）。"}}, {"w": "liability", "p": "n.", "z": "（法律）責任；負債", "ex": "The company accepts no liability for lost items.", "ez": "公司對遺失物品不負任何責任。", "c": "liability insurance", "t": "正式商務", "ipa": "/ˌlaɪəˈbɪləti/", "fam": "liable adj. 有責任的 → liability n.", "gr": "be liable for + 名詞；liability for", "hk": "lie 綁：被綁在身上的責任", "q": {"s": "The company is not ___ for any damage caused by misuse.", "o": ["liability", "liable", "liabilities", "liably"], "a": 1, "y": "be 動詞後接形容詞：be liable for。"}}, {"w": "jeopardize", "p": "v.", "z": "危及", "ex": "Missing the deadline could jeopardize the entire project.", "ez": "錯過期限可能會危及整個專案。", "c": "jeopardize the deal", "t": "正式商務", "ipa": "/ˈdʒɛpərˌdaɪz/", "fam": "jeopardy n. 危險 → jeopardize v.", "gr": "jeopardize + 名詞（及物動詞）", "hk": "jeopardy 危險 + -ize：讓某事陷入危險", "q": {"s": "Poor customer service can ___ a company's reputation.", "o": ["jeopardy", "jeopardize", "jeopardized", "jeopardizing"], "a": 1, "y": "助動詞 can 後面接原形動詞。"}}, {"w": "mitigate", "p": "v.", "z": "減輕", "ex": "We hired consultants to mitigate the risks.", "ez": "我們聘請顧問來降低風險。", "c": "mitigate risks", "t": "正式商務", "ipa": "/ˈmɪtɪˌɡeɪt/", "fam": "mitigate v. → mitigation n. 減輕", "gr": "mitigate + 名詞：mitigate risks / impact / damage", "hk": "miti 溫和：把衝擊變溫和", "q": {"s": "The new policy aims to ___ the impact of rising costs.", "o": ["mitigate", "mitigation", "mitigating", "mitigated"], "a": 0, "y": "aim to + 原形動詞。"}}, {"w": "leverage", "p": "v./n.", "z": "善用；影響力", "ex": "We can leverage our brand to enter new markets.", "ez": "我們可以善用品牌優勢進入新市場。", "c": "leverage resources", "t": "正式商務", "ipa": "/ˈlɛvərɪdʒ/", "fam": "lever n. 槓桿 → leverage n./v. 槓桿作用；善用", "gr": "leverage + 名詞；gain leverage 取得優勢", "hk": "lever 槓桿：用小力氣撬動大東西", "q": {"s": "We can ___ our existing network to attract new clients.", "o": ["leverage", "leveraged", "leveraging", "leverages"], "a": 0, "y": "can 後面接原形動詞。"}}, {"w": "feasible", "p": "adj.", "z": "可行的", "ex": "The engineers confirmed that the plan is feasible.", "ez": "工程師確認這個計畫可行。", "c": "a feasible plan", "t": "正式商務", "n": "名詞 feasibility study 可行性研究", "ipa": "/ˈfiːzəbəl/", "fam": "feasible adj. → feasibility n. 可行性", "gr": "It is feasible to V；feasibility study 可行性研究", "hk": "feas 做 + -ible 可以：可以做得到的", "q": {"s": "The engineers are conducting a ___ study for the new bridge.", "o": ["feasible", "feasibly", "feasibility", "feasibleness"], "a": 2, "y": "feasibility study 是複合名詞。"}}, {"w": "incur", "p": "v.", "z": "招致；產生（費用）", "ex": "Customers who cancel late will incur a fee.", "ez": "太晚取消的顧客會被收取費用。", "c": "incur costs", "t": "正式商務", "ipa": "/ɪnˈkɜːr/", "fam": "incur v.（過去式 incurred）", "gr": "incur + costs / fees / expenses / losses", "hk": "in- 進入 + cur 跑：跑進麻煩裡，惹來費用", "q": {"s": "Late payments will ___ an additional fee.", "o": ["incur", "incurred", "incurring", "incurrence"], "a": 0, "y": "will 後面接原形動詞。"}}, {"w": "adapt", "p": "v.", "z": "適應；改編", "ex": "Employees quickly adapted to the new system.", "ez": "員工很快就適應了新系統。", "c": "adapt to changes", "t": "易混淆", "n": "adapt 適應 vs. adopt 採用", "ipa": "/əˈdæpt/", "fam": "adapt v. → adaptation n. → adaptable adj. 適應力強的", "gr": "adapt to + 名詞 / V-ing（to 是介系詞）", "hk": "adapt 裡有 apt（合適）：讓自己變得合適；adopt 裡有 opt（選擇）：選來用", "q": {"s": "New employees usually need time to adapt to ___ in a different culture.", "o": ["work", "working", "worked", "works"], "a": 1, "y": "adapt to 的 to 是介系詞，後接 V-ing。"}}, {"w": "compliment", "p": "n./v.", "z": "稱讚", "ex": "The manager complimented the team on its hard work.", "ez": "經理稱讚團隊的努力。", "c": "compliment A on B", "t": "易混淆", "n": "compliment 稱讚 vs. complement 補足", "ipa": "/ˈkɑːmpləmənt/", "fam": "compliment n./v. → complimentary adj. 讚美的；免費的", "gr": "compliment A on B 稱讚 A 的 B", "hk": "compl-i-ment 的 i：I like you，我稱讚你", "q": {"s": "The client ___ our team on its quick response.", "o": ["complemented", "complimented", "completed", "complied"], "a": 1, "y": "稱讚某人用 compliment A on B。"}}, {"w": "complement", "p": "v./n.", "z": "補足；相輔相成", "ex": "The new software complements our existing tools.", "ez": "新軟體與我們現有的工具相輔相成。", "c": "complement each other", "t": "易混淆", "n": "complement 補足 vs. compliment 稱讚", "ipa": "/ˈkɑːmpləmənt/", "fam": "complement v./n. → complementary adj. 互補的", "gr": "complement + 名詞；be complementary to", "hk": "compl-e-ment 的 e：complete，補足成完整", "q": {"s": "The wine perfectly ___ the flavor of the main dish.", "o": ["compliments", "complements", "completes", "complies"], "a": 1, "y": "讓味道相輔相成用 complement。"}}, {"w": "principal", "p": "adj./n.", "z": "主要的；本金", "ex": "Cost was the principal reason for the change.", "ez": "成本是這次改變的主要原因。", "c": "the principal reason", "t": "易混淆", "n": "principal 主要的 vs. principle 原則", "ipa": "/ˈprɪnsəpəl/", "fam": "principal adj./n. → principally adv. 主要地", "gr": "the principal + 名詞（形容詞）；也可指校長或本金", "hk": "princi-PAL：pal 朋友，主要的那位朋友（校長是你的 pal）", "q": {"s": "Rising costs were the ___ reason for the price increase.", "o": ["principle", "principal", "principally", "principles"], "a": 1, "y": "the + ___ + 名詞，要用形容詞 principal（主要的）。"}}, {"w": "principle", "p": "n.", "z": "原則", "ex": "We operate on the principle of fairness.", "ez": "我們秉持公平的原則經營。", "c": "in principle", "t": "易混淆", "n": "principle 原則 vs. principal 主要的", "ipa": "/ˈprɪnsəpəl/", "fam": "principle n.（只有名詞）", "gr": "in principle 原則上；on the principle that", "hk": "princip-LE 結尾和 ru-LE（規則）一樣", "q": {"s": "___, we agree with the proposal, but we need more details.", "o": ["In principal", "In principle", "Principally", "On principal"], "a": 1, "y": "in principle 原則上。"}}, {"w": "precede", "p": "v.", "z": "在…之前", "ex": "A short reception will precede the dinner.", "ez": "晚宴之前會有簡短的歡迎會。", "c": "precede the meeting", "t": "易混淆", "n": "precede 在前 vs. proceed 繼續進行", "ipa": "/prɪˈsiːd/", "fam": "precede v. → preceding adj. 前面的 → precedent n. 先例", "gr": "precede + 名詞（及物，不加 by）；the preceding page", "hk": "pre- 之前 + cede 走：走在前面；pro- 向前 + ceed = 繼續往前走", "q": {"s": "Please refer to the ___ section for more details.", "o": ["precede", "preceding", "precedent", "proceeding"], "a": 1, "y": "the + ___ + 名詞，preceding 前面的。"}}, {"w": "stationary", "p": "adj.", "z": "靜止的", "ex": "The truck remained stationary at the loading dock.", "ez": "卡車一直停在裝貨區沒有移動。", "c": "remain stationary", "t": "易混淆", "n": "stationary 靜止的 vs. stationery 文具", "ipa": "/ˈsteɪʃəˌnɛri/", "fam": "station 位置 → stationary adj.", "gr": "remain / stay stationary", "hk": "station-A-ry 的 a：stAnd still 站著不動", "q": {"s": "Passengers must remain ___ until the bus comes to a complete stop.", "o": ["stationery", "stationary", "stationed", "station"], "a": 1, "y": "remain + 形容詞，靜止的 stationary。"}}, {"w": "stationery", "p": "n.", "z": "文具", "ex": "Please order more stationery before the end of the month.", "ez": "月底前請再訂一些文具。", "c": "office stationery", "t": "易混淆", "n": "stationery 文具 vs. stationary 靜止的", "ipa": "/ˈsteɪʃəˌnɛri/", "fam": "stationer n. 文具商 → stationery n.（不可數）", "gr": "stationery 不可數，不加 s", "hk": "station-E-ry 的 e：Envelope 信封，屬於文具", "q": {"s": "Please order more ___ for the new employees.", "o": ["stationary", "stationery", "stations", "stationeries"], "a": 1, "y": "文具是 stationery，而且不可數。"}}, {"w": "insure", "p": "v.", "z": "為…投保", "ex": "We insure all shipments against damage.", "ez": "我們為所有貨物投保損壞險。", "c": "insure against", "t": "易混淆", "n": "insure 投保 vs. ensure 確保", "ipa": "/ɪnˈʃʊr/", "fam": "insure v. → insurance n. 保險", "gr": "insure A against B 為 A 投保 B 險", "hk": "insure 和 insurance 長得像：跟保險有關；ensure 是「確保」", "q": {"s": "Please ___ that all doors are locked before leaving.", "o": ["insure", "ensure", "assure", "sure"], "a": 1, "y": "確保某事用 ensure that。"}}, {"w": "elicit", "p": "v.", "z": "引出（回應、資訊）", "ex": "The survey was designed to elicit honest feedback.", "ez": "這份問卷是為了收集真實的意見。", "c": "elicit a response", "t": "易混淆", "n": "elicit 引出 vs. illicit 非法的", "ipa": "/ɪˈlɪsɪt/", "fam": "elicit v.", "gr": "elicit + 名詞 from + 人：elicit feedback from customers", "hk": "e- 向外 + licit 引誘：把答案引出來；illicit 是 il- 不 + licit 合法", "q": {"s": "The survey is designed to ___ feedback from customers.", "o": ["elicit", "illicit", "elicitation", "elicited"], "a": 0, "y": "be designed to + 原形動詞；引出回饋是 elicit。"}}, {"w": "imply", "p": "v.", "z": "暗示", "ex": "His tone implied that he was not satisfied.", "ez": "他的語氣暗示他並不滿意。", "c": "imply that", "t": "易混淆", "n": "imply 說話者暗示 vs. infer 聽者推斷", "ipa": "/ɪmˈplaɪ/", "fam": "imply v. → implication n. 含意 → implicit adj. 含蓄的", "gr": "imply that + 子句", "hk": "im- 裡面 + ply 摺：把意思摺在話裡面", "q": {"s": "What does the speaker ___ when he says, \"That's an interesting idea\"?", "o": ["infer", "imply", "implication", "implicit"], "a": 1, "y": "多益 Part 3、4 常考：說話者暗示什麼用 imply。"}}, {"w": "infer", "p": "v.", "z": "推斷", "ex": "From the data, we can infer that demand is rising.", "ez": "從數據可以推斷需求正在上升。", "c": "infer from", "t": "易混淆", "n": "infer 推斷 vs. imply 暗示", "ipa": "/ɪnˈfɜːr/", "fam": "infer v. → inference n. 推論", "gr": "infer A from B 從 B 推斷出 A", "hk": "in- 進 + fer 帶：把線索帶進腦袋得出結論", "q": {"s": "What can be ___ about the company from the article?", "o": ["implied", "inferred", "referred", "inferring"], "a": 1, "y": "Part 7 題型：What can be inferred about…?"}}, {"w": "respectively", "p": "adv.", "z": "分別地", "ex": "Sales rose 5% and 8% in May and June, respectively.", "ez": "五月和六月的銷售額分別成長 5% 和 8%。", "c": "A and B, respectively", "t": "易混淆", "n": "respectively 分別地 vs. respectfully 恭敬地", "ipa": "/rɪˈspɛktɪvli/", "fam": "respective adj. 各自的 → respectively adv.", "gr": "放句尾，前面通常有逗號", "hk": "respect 看待 + -ive：各自看待；respectfully 是「有禮貌地」", "q": {"s": "Ms. Chen and Mr. Park were promoted to director and manager, ___.", "o": ["respectfully", "respectively", "respective", "respecting"], "a": 1, "y": "分別地用 respectively。"}}, {"w": "continual", "p": "adj.", "z": "反覆發生的", "ex": "Continual interruptions made it hard to focus.", "ez": "一再被打斷讓人很難專心。", "c": "continual delays", "t": "易混淆", "n": "continual 斷斷續續反覆 vs. continuous 不間斷", "ipa": "/kənˈtɪnjuəl/", "fam": "continue v. → continual adj.（反覆）/ continuous adj.（不中斷）", "gr": "continual + 名詞（斷斷續續重複）", "hk": "continual 想成鬧鐘反覆響；continuous 想成水龍頭一直流", "q": {"s": "The factory has been in ___ operation for 24 hours without stopping.", "o": ["continual", "continuous", "continuing", "continuation"], "a": 1, "y": "不中斷的運轉用 continuous。"}}, {"w": "credible", "p": "adj.", "z": "可信的", "ex": "We need credible data before making a decision.", "ez": "做決定前我們需要可信的數據。", "c": "a credible source", "t": "易混淆", "n": "credible 可信的 vs. credulous 輕信的", "ipa": "/ˈkrɛdəbəl/", "fam": "credit 信用 → credible adj. → credibility n. 可信度", "gr": "a credible source / witness", "hk": "cred 相信 + -ible 可以：可以被相信的", "q": {"s": "The report lost ___ after several errors were found.", "o": ["credible", "credibly", "credibility", "credit"], "a": 2, "y": "lost 後接受詞，用名詞 credibility。"}}, {"w": "iron out", "p": "phr.", "z": "解決（問題、細節）", "ex": "We need to iron out a few details before signing.", "ez": "簽約前我們需要先把幾個細節談妥。", "c": "iron out the details", "t": "片語動詞", "ipa": "/ˈaɪərn aʊt/", "fam": "iron 熨斗 + out", "gr": "iron out + 名詞 / iron + 名詞 + out", "hk": "用熨斗把皺摺燙平：把問題燙平", "q": {"s": "Both sides met to ___ the remaining issues before signing.", "o": ["iron out", "iron in", "iron up", "iron off"], "a": 0, "y": "解決細節問題用 iron out。"}}, {"w": "follow up on", "p": "phr.", "z": "追蹤；後續跟進", "ex": "I will follow up on your request tomorrow.", "ez": "我明天會追蹤您的需求。", "c": "follow up on an inquiry", "t": "片語動詞", "ipa": "/ˈfɑːloʊ ʌp ɑːn/", "fam": "follow-up n./adj. 後續（追蹤）", "gr": "follow up on + 名詞；a follow-up call / email", "hk": "跟上去（follow up）把事情（on）處理完", "q": {"s": "I am writing to ___ our conversation last Tuesday.", "o": ["follow up on", "follow on up", "follow up with on", "following up"], "a": 0, "y": "be writing to + 原形動詞片語 follow up on。"}}, {"w": "phase out", "p": "phr.", "z": "逐步淘汰", "ex": "The company will phase out paper invoices by June.", "ez": "公司將在六月前逐步停用紙本發票。", "c": "phase out a product", "t": "片語動詞", "ipa": "/feɪz aʊt/", "fam": "phase n. 階段 → phase out / phase in（逐步引進）", "gr": "phase out + 名詞；be phased out", "hk": "一個階段一個階段（phase）退出（out）", "q": {"s": "The old model will be ___ by the end of the year.", "o": ["phased out", "phasing out", "phase out", "phases out"], "a": 0, "y": "will be + p.p. 被動：舊機型「被淘汰」。"}}, {"w": "roll out", "p": "phr.", "z": "推出；上線", "ex": "The new app will roll out nationwide next month.", "ez": "新的 App 下個月將在全國上線。", "c": "roll out a service", "t": "片語動詞", "ipa": "/roʊl aʊt/", "fam": "rollout n. 推出；上線", "gr": "roll out + 產品 / 服務；a nationwide rollout", "hk": "把新產品像地毯一樣「滾開」展示出來", "q": {"s": "The bank plans to ___ its new mobile app in March.", "o": ["roll out", "rolling out", "rolled out", "rollout"], "a": 0, "y": "plan to + 原形動詞。"}}, {"w": "draw up", "p": "phr.", "z": "擬定（文件）", "ex": "The lawyer will draw up a new contract.", "ez": "律師會擬一份新合約。", "c": "draw up a plan", "t": "片語動詞", "ipa": "/drɔː ʌp/", "fam": "draw 畫 → draw up 擬定", "gr": "draw up + a contract / plan / list", "hk": "把計畫「畫」出來", "q": {"s": "The legal team will ___ a contract for the new partnership.", "o": ["draw up", "draw on", "draw back", "draw in"], "a": 0, "y": "擬定合約用 draw up。"}}, {"w": "fill in for", "p": "phr.", "z": "代班", "ex": "Can you fill in for Maria while she is on leave?", "ez": "Maria 休假期間你可以幫她代班嗎？", "c": "fill in for a colleague", "t": "片語動詞", "ipa": "/fɪl ɪn fɔːr/", "fam": "fill in 填寫 → fill in for 代替", "gr": "fill in for + 人", "hk": "把某人的空位（in）填起來（fill）", "q": {"s": "Mr. Lopez will ___ Ms. Kato while she is on vacation.", "o": ["fill in for", "fill out", "fill up", "fill in with"], "a": 0, "y": "代替某人用 fill in for。"}}, {"w": "back up", "p": "phr.", "z": "備份；支持", "ex": "Please back up all files before the update.", "ez": "更新前請備份所有檔案。", "c": "back up data", "t": "片語動詞", "ipa": "/bæk ʌp/", "fam": "backup n./adj. 備份；後援", "gr": "back up + 檔案 / 主張；backup plan 備案", "hk": "在後面（back）撐著（up）", "q": {"s": "Make sure you have a ___ plan in case it rains.", "o": ["back up", "backup", "backing", "backed"], "a": 1, "y": "a + ___ + plan，名詞形容詞用法要寫成一個字 backup。"}}, {"w": "cut back on", "p": "phr.", "z": "削減", "ex": "We must cut back on travel expenses this year.", "ez": "今年我們必須減少差旅支出。", "c": "cut back on spending", "t": "片語動詞", "ipa": "/kʌt bæk ɑːn/", "fam": "cutback n. 削減", "gr": "cut back on + 名詞", "hk": "把支出剪（cut）回去（back）", "q": {"s": "Due to budget limits, we have to ___ overtime.", "o": ["cut back on", "cut off on", "cut in on", "cut down with"], "a": 0, "y": "削減某事用 cut back on。"}}, {"w": "sign off on", "p": "phr.", "z": "簽核；批准", "ex": "The director has to sign off on the budget.", "ez": "預算需要由處長簽核。", "c": "sign off on a plan", "t": "片語動詞", "ipa": "/saɪn ɔːf ɑːn/", "fam": "sign-off n. 核准", "gr": "sign off on + 計畫 / 預算", "hk": "在文件上簽名（sign）讓它放行（off）", "q": {"s": "The CEO must ___ the final design before production.", "o": ["sign off on", "sign up for", "sign in", "sign out of"], "a": 0, "y": "簽核用 sign off on；sign up for 是報名。"}}, {"w": "turn down", "p": "phr.", "z": "拒絕；調低", "ex": "She turned down the job offer.", "ez": "她拒絕了這份工作邀約。", "c": "turn down an offer", "t": "片語動詞", "ipa": "/tɜːrn daʊn/", "fam": "turn down 拒絕 / 調小聲", "gr": "turn down + 邀請 / 提議", "hk": "把對方的提議轉（turn）下去（down）", "q": {"s": "She ___ the offer because the salary was too low.", "o": ["turned down", "turned up", "turned in", "turned over"], "a": 0, "y": "拒絕用 turn down；turn in 是繳交。"}}, {"w": "criteria", "p": "n.", "z": "標準（複數）", "ex": "Only applicants who meet the criteria will be contacted.", "ez": "只有符合條件的應徵者會接到通知。", "c": "meet the criteria", "t": "搭配詞", "n": "單數是 criterion", "ipa": "/kraɪˈtɪriə/", "fam": "criterion n.（單數）→ criteria n.（複數）", "gr": "meet / satisfy the criteria；criteria for + 名詞", "hk": "critic 評論家：評論家評分用的標準", "q": {"s": "Applicants must meet all of the following ___.", "o": ["criterion", "criteria", "critical", "critic"], "a": 1, "y": "all of the following 後接複數名詞 criteria。"}}, {"w": "tight", "p": "adj.", "z": "緊迫的；拮据的", "ex": "We are working on a tight schedule.", "ez": "我們的時程很緊。", "c": "tight deadline", "t": "搭配詞", "ipa": "/taɪt/", "fam": "tight adj. → tighten v. 收緊 → tightly adv.", "gr": "tight + schedule / budget / deadline", "hk": "腰帶繫得很緊，沒有空間", "q": {"s": "Due to the ___ budget, we cannot hire more staff this year.", "o": ["tight", "tightly", "tighten", "tightness"], "a": 0, "y": "the + ___ + 名詞，放形容詞。"}}, {"w": "rigorous", "p": "adj.", "z": "嚴格的；縝密的", "ex": "All products undergo rigorous testing.", "ez": "所有產品都經過嚴格測試。", "c": "rigorous testing", "t": "搭配詞", "ipa": "/ˈrɪɡərəs/", "fam": "rigor n. 嚴格 → rigorous adj. → rigorously adv.", "gr": "rigorous + testing / training / standards", "hk": "rig 硬：規定硬到一點都不能鬆", "q": {"s": "All candidates must pass a ___ selection process.", "o": ["rigor", "rigorous", "rigorously", "rigidity"], "a": 1, "y": "a + ___ + 名詞，放形容詞。"}}, {"w": "undergo", "p": "v.", "z": "經歷；接受", "ex": "The building will undergo renovation next year.", "ez": "這棟大樓明年將進行整修。", "c": "undergo training", "t": "搭配詞", "ipa": "/ˌʌndərˈɡoʊ/", "fam": "undergo v.（underwent, undergone）", "gr": "undergo + 檢查 / 整修 / 訓練（不用被動）", "hk": "under 在下面 + go 走：從考驗下面走過", "q": {"s": "The software is currently ___ extensive testing.", "o": ["undergo", "undergoing", "underwent", "undergone"], "a": 1, "y": "is currently + V-ing 現在進行式。"}}, {"w": "unanimous", "p": "adj.", "z": "一致同意的", "ex": "The board reached a unanimous decision.", "ez": "董事會做出了一致的決定。", "c": "a unanimous decision", "t": "搭配詞", "ipa": "/juˈnænəməs/", "fam": "unanimous adj. → unanimously adv. 全體一致地", "gr": "a unanimous decision / vote；be unanimously approved", "hk": "un(i) 一 + anim 心：大家一條心", "q": {"s": "The proposal was ___ approved by the board.", "o": ["unanimous", "unanimously", "unanimity", "unanimousness"], "a": 1, "y": "修飾過去分詞 approved 要用副詞。"}}]}];
+const BASE_RAW=`applicant|n.|應徵者|job applicant
+application|n.|申請；應用程式|submit an application
+apply|v.|申請|apply for a position
+candidate|n.|候選人|qualified candidate
+qualified|adj.|有資格的|be qualified for
+qualification|n.|資格|meet the qualifications
+résumé|n.|履歷|submit a résumé
+interview|n./v.|面試|job interview
+hire|v.|僱用|hire new staff
+recruit|v.|招募|recruit employees
+position|n.|職位|fill a position
+vacancy|n.|職缺|job vacancy
+opening|n.|職缺；開幕|job opening
+experience|n.|經驗|years of experience
+employee|n.|員工|full-time employee
+employer|n.|雇主|potential employer
+staff|n.|員工（總稱）|staff meeting
+personnel|n.|人事；全體員工|personnel department
+colleague|n.|同事|work with colleagues
+supervisor|n.|主管|immediate supervisor
+manager|n.|經理|branch manager
+executive|n.|高階主管|chief executive officer
+department|n.|部門|accounting department
+division|n.|部門；分部|sales division
+headquarters|n.|總部|corporate headquarters
+branch|n.|分公司|branch office
+promote|v.|升遷；促銷|be promoted to manager
+promotion|n.|升遷；促銷活動|get a promotion
+transfer|v./n.|調職；轉帳|transfer to another branch
+retire|v.|退休|retire from the company
+resign|v.|辭職|resign from a position
+replace|v.|取代；更換|replace A with B
+responsible|adj.|負責的|be responsible for
+responsibility|n.|職責|take responsibility for
+duty|n.|職責|job duties
+assign|v.|指派|assign a task to
+assignment|n.|任務|complete an assignment
+task|n.|工作；任務|perform a task
+workload|n.|工作量|heavy workload
+deadline|n.|截止期限|meet the deadline
+overtime|n./adv.|加班|work overtime
+shift|n.|輪班|night shift
+salary|n.|薪水|annual salary
+wage|n.|工資（時薪）|minimum wage
+benefit|n.|福利；好處|employee benefits
+bonus|n.|獎金|year-end bonus
+raise|n.|加薪|get a raise
+evaluation|n.|評估|performance evaluation
+performance|n.|表現；表演|job performance
+training|n.|訓練|training session
+workshop|n.|研習會|attend a workshop
+seminar|n.|研討會|sales seminar
+orientation|n.|新人訓練|new employee orientation
+meeting|n.|會議|hold a meeting
+conference|n.|大型會議|conference room
+agenda|n.|議程|on the agenda
+schedule|n./v.|行程；安排|be scheduled for Monday
+reschedule|v.|重新安排時間|reschedule the meeting
+postpone|v.|延期|postpone until next week
+cancel|v.|取消|cancel an appointment
+attend|v.|出席|attend a meeting
+attendance|n.|出席；出席人數|attendance record
+participant|n.|參加者|workshop participants
+participate|v.|參加|participate in
+presentation|n.|簡報|give a presentation
+proposal|n.|提案|submit a proposal
+propose|v.|提議|propose a new plan
+discuss|v.|討論|discuss the issue
+discussion|n.|討論|under discussion
+opinion|n.|意見|in my opinion
+suggestion|n.|建議|make a suggestion
+recommend|v.|推薦；建議|recommend a hotel
+approve|v.|批准|approve the budget
+approval|n.|批准|get approval from
+decision|n.|決定|make a decision
+minutes|n.|會議記錄|take the minutes
+memo|n.|備忘錄；內部通知|send a memo
+notify|v.|通知|notify A of B
+inform|v.|通知|inform A of B
+announce|v.|宣布|announce the results
+announcement|n.|公告|make an announcement
+correspondence|n.|信件往來|business correspondence
+contact|v./n.|聯絡|contact information
+respond|v.|回應|respond to an e-mail
+response|n.|回應|in response to
+inquiry|n.|詢問|make an inquiry
+reply|v./n.|回覆|reply to a message
+forward|v.|轉寄|forward an e-mail to
+attach|v.|附上|attach a file
+attachment|n.|附件|open the attachment
+extension|n.|分機；延期|extension number
+receptionist|n.|接待人員|front desk receptionist
+office supplies|n.|辦公用品|order office supplies
+photocopy|v./n.|影印|make a photocopy
+equipment|n.|設備（不可數）|office equipment
+facility|n.|設施|sports facility
+cubicle|n.|辦公隔間|work in a cubicle
+policy|n.|政策|company policy
+regulation|n.|規定|safety regulation
+procedure|n.|程序|follow the procedure
+budget|n.|預算|within budget
+expense|n.|費用|travel expense
+cost|n./v.|成本；花費|reduce costs
+revenue|n.|營收|annual revenue
+profit|n.|利潤|make a profit
+profitable|adj.|有獲利的|a profitable business
+loss|n.|虧損|suffer a loss
+income|n.|收入|net income
+financial|adj.|財務的|financial statement
+finance|n.|財務|finance department
+account|n.|帳戶|bank account
+accounting|n.|會計|accounting firm
+accountant|n.|會計師|hire an accountant
+invoice|n.|請款單；發票|issue an invoice
+receipt|n.|收據|keep the receipt
+payment|n.|付款|make a payment
+pay|v.|支付|pay for the order
+balance|n.|餘額|account balance
+deposit|n./v.|存款；訂金|make a deposit
+withdraw|v.|提款；撤回|withdraw money
+loan|n.|貸款|apply for a loan
+interest|n.|利息；興趣|interest rate
+tax|n.|稅|sales tax
+refund|n./v.|退款|full refund
+reimburse|v.|報銷|be reimbursed for
+reimbursement|n.|報銷款|request reimbursement
+audit|n./v.|審計；查帳|annual audit
+fiscal|adj.|會計年度的|fiscal year
+quarter|n.|季|the first quarter
+quarterly|adj.|每季的|quarterly report
+annual|adj.|年度的|annual meeting
+estimate|n./v.|估計；估價|cost estimate
+forecast|n./v.|預測|sales forecast
+increase|n./v.|增加|an increase in sales
+decrease|n./v.|減少|a decrease in costs
+decline|n./v.|下降；婉拒|decline an offer
+growth|n.|成長|rapid growth
+figure|n.|數字|sales figures
+investment|n.|投資|investment in
+investor|n.|投資人|attract investors
+stock|n.|股票；庫存|in stock
+shareholder|n.|股東|shareholder meeting
+merger|n.|合併|a merger between
+acquire|v.|收購；取得|acquire a company
+acquisition|n.|收購|mergers and acquisitions
+asset|n.|資產|company assets
+debt|n.|債務|pay off debt
+economy|n.|經濟|the global economy
+economic|adj.|經濟的|economic growth
+currency|n.|貨幣|foreign currency
+sales|n.|銷售（額）|sales department
+customer|n.|顧客|customer service
+client|n.|客戶|meet with a client
+consumer|n.|消費者|consumer survey
+purchase|n./v.|購買|make a purchase
+price|n.|價格|price list
+discount|n.|折扣|offer a 20% discount
+voucher|n.|禮券；憑證|gift voucher
+coupon|n.|優惠券|use a coupon
+affordable|adj.|負擔得起的|affordable prices
+reasonable|adj.|合理的|at a reasonable price
+competitive|adj.|有競爭力的|competitive salary
+competitor|n.|競爭對手|main competitor
+competition|n.|競爭；比賽|fierce competition
+market|n./v.|市場；行銷|market share
+marketing|n.|行銷|marketing strategy
+advertise|v.|打廣告|advertise a product
+advertisement|n.|廣告|place an advertisement
+campaign|n.|（宣傳）活動|advertising campaign
+brand|n.|品牌|brand image
+launch|n./v.|推出|launch a new product
+release|n./v.|發行；發布|press release
+survey|n.|調查|conduct a survey
+feedback|n.|意見回饋|customer feedback
+satisfaction|n.|滿意|customer satisfaction
+satisfied|adj.|感到滿意的|be satisfied with
+complaint|n.|抱怨；客訴|file a complaint
+complain|v.|抱怨|complain about
+demand|n./v.|需求；要求|meet demand
+supply|n./v.|供應|supply and demand
+strategy|n.|策略|business strategy
+target|n./v.|目標；鎖定|target audience
+commercial|n./adj.|電視廣告；商業的|commercial use
+trend|n.|趨勢|market trend
+analysis|n.|分析|market analysis
+analyze|v.|分析|analyze the data
+representative|n.|代表；業務員|sales representative
+negotiate|v.|協商|negotiate a contract
+negotiation|n.|協商|under negotiation
+contract|n.|合約|sign a contract
+agreement|n.|協議|reach an agreement
+terms|n.|條件；條款|terms and conditions
+deal|n.|交易|close a deal
+commission|n.|佣金|earn a commission
+quota|n.|配額；業績目標|meet the sales quota
+retail|n./adj.|零售|retail store
+retailer|n.|零售商|online retailer
+wholesale|n./adj.|批發|wholesale price
+membership|n.|會員資格|membership fee
+loyal|adj.|忠誠的|loyal customers
+order|n./v.|訂單；訂購|place an order
+supplier|n.|供應商|a reliable supplier
+vendor|n.|廠商；攤販|approved vendor
+inventory|n.|庫存；存貨清單|take inventory
+warehouse|n.|倉庫|in the warehouse
+shipment|n.|運送的貨物|the shipment arrived
+ship|v.|運送|ship the order
+shipping|n.|運送；運費|shipping fee
+deliver|v.|遞送|deliver to your door
+delivery|n.|遞送|free delivery
+package|n.|包裹|receive a package
+parcel|n.|包裹|send a parcel
+courier|n.|快遞（員）|courier service
+freight|n.|貨運|freight charges
+cargo|n.|貨物|cargo ship
+logistics|n.|物流|logistics company
+distribute|v.|分發；配送|distribute flyers
+distribution|n.|配送|distribution center
+track|v.|追蹤|track an order
+tracking number|n.|追蹤號碼|enter the tracking number
+dispatch|v.|發送；派遣|dispatch the goods
+delay|n./v.|延誤|a delay in delivery
+estimated|adj.|預估的|estimated delivery date
+arrive|v.|抵達|arrive at the airport
+quantity|n.|數量|in large quantity
+bulk|n.|大量|buy in bulk
+quote|n./v.|報價；引用|get a quote
+quotation|n.|報價單|request a quotation
+specification|n.|規格|product specification
+sample|n.|樣品|free sample
+catalog|n.|型錄|product catalog
+item|n.|品項|out-of-stock item
+merchandise|n.|商品（不可數）|return merchandise
+goods|n.|貨品|damaged goods
+product|n.|產品|product line
+produce|v.|生產|produce cars
+production|n.|生產|production line
+manufacture|v.|製造|manufacture parts
+manufacturer|n.|製造商|car manufacturer
+factory|n.|工廠|factory worker
+plant|n.|工廠；植物|manufacturing plant
+assemble|v.|組裝；集合|assemble the parts
+assembly line|n.|裝配線|work on the assembly line
+component|n.|零件；成分|electronic component
+material|n.|材料|raw material
+machinery|n.|機械（不可數）|heavy machinery
+device|n.|裝置|mobile device
+operate|v.|操作；營運|operate a machine
+operation|n.|營運；操作|in operation
+maintenance|n.|維修保養|routine maintenance
+repair|n./v.|修理|under repair
+inspect|v.|檢查|inspect the equipment
+inspection|n.|檢查|safety inspection
+quality|n.|品質|quality control
+defective|adj.|有瑕疵的|defective product
+damage|n./v.|損壞|damage to the goods
+malfunction|n./v.|故障|equipment malfunction
+efficient|adj.|有效率的|an efficient system
+efficiency|n.|效率|improve efficiency
+productivity|n.|生產力|increase productivity
+capacity|n.|容量；產能|at full capacity
+output|n.|產量|daily output
+install|v.|安裝|install software
+installation|n.|安裝|installation fee
+upgrade|n./v.|升級|upgrade the system
+replacement|n.|替換品；接替者|replacement part
+warranty|n.|保固|under warranty
+guarantee|n./v.|保證|money-back guarantee
+return|n./v.|退貨；歸還|return policy
+exchange|n./v.|交換；換貨|exchange A for B
+available|adj.|可取得的；有空的|be available for
+availability|n.|供應情況；空檔|check availability
+shortage|n.|短缺|a shortage of staff
+surplus|n.|過剩|a surplus of goods
+storage|n.|儲存|storage space
+label|n./v.|標籤；貼標|shipping label
+packaging|n.|包裝|eco-friendly packaging
+container|n.|容器；貨櫃|shipping container
+urgent|adj.|緊急的|urgent request
+express|adj.|快速的|express delivery
+confirm|v.|確認|confirm an order
+confirmation|n.|確認|order confirmation
+process|n./v.|流程；處理|process an order
+handle|v.|處理|handle complaints
+fulfill|v.|履行；完成|fulfill an order
+request|n./v.|要求|upon request
+require|v.|需要；要求|be required to
+requirement|n.|必要條件|meet the requirements
+standard|n.|標準|safety standard
+comply|v.|遵守|comply with the rules
+compliance|n.|遵守|in compliance with
+safety|n.|安全|safety gear
+hazard|n.|危險|safety hazard
+protective|adj.|防護的|protective clothing
+technician|n.|技術人員|repair technician
+engineer|n.|工程師|software engineer
+technical|adj.|技術的|technical support
+automate|v.|自動化|automate the process
+innovation|n.|創新|technological innovation
+prototype|n.|原型；樣品|develop a prototype
+itinerary|n.|行程表|travel itinerary
+reservation|n.|預約|make a reservation
+reserve|v.|預訂；保留|reserve a table
+book|v.|預訂|book a flight
+booking|n.|預訂|confirm a booking
+flight|n.|班機|connecting flight
+departure|n.|出發|departure time
+depart|v.|出發|depart from Gate 5
+arrival|n.|抵達|arrival time
+boarding pass|n.|登機證|show your boarding pass
+board|v.|登（機、車、船）|board the plane
+gate|n.|登機門|proceed to the gate
+passenger|n.|乘客|all passengers
+luggage|n.|行李（不可數）|pieces of luggage
+baggage|n.|行李|baggage claim
+carry-on|n./adj.|隨身行李|carry-on bag
+aisle|n.|走道|aisle seat
+destination|n.|目的地|travel destination
+round-trip|adj.|來回的|round-trip ticket
+one-way|adj.|單程的|one-way ticket
+fare|n.|車資；票價|bus fare
+commute|n./v.|通勤|daily commute
+commuter|n.|通勤者|commuter train
+transportation|n.|交通運輸|public transportation
+vehicle|n.|車輛|park your vehicle
+traffic|n.|交通|traffic jam
+directions|n.|路線指引|give directions
+accommodation|n.|住宿|hotel accommodation
+check in|v.|辦理入住；報到|check in at the front desk
+check out|v.|退房|check out by noon
+lobby|n.|大廳|hotel lobby
+amenities|n.|設施；便利設備|hotel amenities
+suite|n.|套房|executive suite
+complimentary|adj.|免費招待的|complimentary breakfast
+travel agency|n.|旅行社|contact a travel agency
+tourist|n.|遊客|tourist attraction
+sightseeing|n.|觀光|go sightseeing
+excursion|n.|短程旅遊|a day excursion
+passport|n.|護照|renew a passport
+customs|n.|海關|go through customs
+overseas|adj./adv.|海外的|overseas branch
+abroad|adv.|在國外|study abroad
+accompany|v.|陪同|accompany a client
+business trip|n.|出差|go on a business trip
+cuisine|n.|料理|local cuisine
+appetizer|n.|開胃菜|order an appetizer
+beverage|n.|飲料|food and beverage
+refreshments|n.|點心飲料|light refreshments
+cater|v.|承辦餐飲|cater an event
+catering|n.|外燴服務|catering company
+chef|n.|主廚|head chef
+diner|n.|用餐者|a diner at the restaurant
+banquet|n.|宴會|banquet hall
+dietary|adj.|飲食的|dietary restrictions
+vegetarian|n./adj.|素食（者）|vegetarian dishes
+ingredient|n.|食材；成分|fresh ingredients
+recipe|n.|食譜|a new recipe
+serve|v.|供應；服務|serve dinner
+tip|n.|小費；訣竅|leave a tip
+event|n.|活動|host an event
+venue|n.|場地|event venue
+host|n./v.|主辦；主持人|host a conference
+organize|v.|籌辦|organize a party
+organizer|n.|主辦者|event organizer
+exhibition|n.|展覽|art exhibition
+exhibit|n./v.|展示；展品|on exhibit
+trade show|n.|商展|attend a trade show
+fair|n.|博覽會|job fair
+ceremony|n.|典禮|awards ceremony
+award|n./v.|獎；頒獎|win an award
+celebrate|v.|慶祝|celebrate the opening
+anniversary|n.|週年紀念|10th anniversary
+reception|n.|招待會；接待處|welcome reception
+invitation|n.|邀請|accept an invitation
+invite|v.|邀請|invite guests
+RSVP|v.|回覆是否出席|RSVP by Friday
+register|v.|報名；登記|register for a class
+registration|n.|報名|registration fee
+admission|n.|入場（費）|free admission
+ticket|n.|票|buy a ticket
+audience|n.|觀眾；聽眾|a large audience
+speaker|n.|演講者；喇叭|guest speaker
+keynote|n.|主題演講|keynote speech
+perform|v.|表演；執行|perform well
+entertainment|n.|娛樂|live entertainment
+concert|n.|音樂會|outdoor concert
+museum|n.|博物館|history museum
+gallery|n.|美術館；畫廊|art gallery
+tour|n./v.|導覽；參觀|guided tour
+guide|n./v.|導遊；指南|tour guide
+brochure|n.|小冊子|travel brochure
+souvenir|n.|紀念品|souvenir shop
+outdoor|adj.|戶外的|outdoor activities
+due to|prep.|由於|due to bad weather
+refundable|adj.|可退款的|fully refundable
+non-refundable|adj.|不可退款的|non-refundable deposit
+upcoming|adj.|即將到來的|upcoming event
+local|adj.|當地的|local residents
+resident|n.|居民|city resident
+volunteer|n./v.|志工；自願|volunteer for
+additional|adj.|額外的|additional information
+adequate|adj.|足夠的；適當的|adequate space
+appropriate|adj.|適當的|appropriate clothing
+essential|adj.|必要的|essential skills
+eligible|adj.|有資格的|be eligible for a discount
+exclusive|adj.|獨家的；專屬的|exclusive offer
+extensive|adj.|廣泛的|extensive experience
+flexible|adj.|有彈性的|flexible working hours
+frequent|adj.|頻繁的|frequent flyer
+mandatory|adj.|強制的|mandatory training
+optional|adj.|選擇性的|attendance is optional
+outstanding|adj.|傑出的；未付清的|outstanding balance
+previous|adj.|先前的|previous experience
+prior|adj.|之前的|prior to the meeting
+potential|adj./n.|潛在的；潛力|potential customers
+relevant|adj.|相關的|relevant experience
+reliable|adj.|可靠的|reliable service
+sufficient|adj.|足夠的|sufficient funds
+temporary|adj.|暫時的|temporary position
+permanent|adj.|永久的|permanent employee
+valid|adj.|有效的|valid until May 1
+accurate|adj.|準確的|accurate information
+convenient|adj.|方便的|convenient location
+considerable|adj.|相當多的|considerable amount of
+confidential|adj.|機密的|confidential documents
+comprehensive|adj.|全面的|comprehensive report
+current|adj.|目前的|current address
+enclosed|adj.|隨函附上的|please find enclosed
+entire|adj.|整個的|the entire staff
+initial|adj.|最初的|initial stage
+numerous|adj.|許多的|numerous complaints
+various|adj.|各種的|various options
+subsequent|adj.|隨後的|subsequent meetings
+exceptional|adj.|卓越的；例外的|exceptional service
+impressive|adj.|令人印象深刻的|impressive results
+informative|adj.|資訊豐富的|informative session
+aware|adj.|察覺的|be aware of
+capable|adj.|有能力的|be capable of
+familiar|adj.|熟悉的|be familiar with
+likely|adj.|可能的|be likely to
+approximately|adv.|大約|approximately 50 people
+immediately|adv.|立刻|effective immediately
+promptly|adv.|迅速地；準時地|promptly at 9 a.m.
+recently|adv.|最近|recently hired
+currently|adv.|目前|currently unavailable
+previously|adv.|先前|as previously mentioned
+shortly|adv.|不久|shortly after
+temporarily|adv.|暫時地|temporarily closed
+accordingly|adv.|相應地；因此|adjust accordingly
+consequently|adv.|結果；因此|consequently, sales fell
+however|adv.|然而|however, the price rose
+therefore|adv.|因此|therefore, we must act
+moreover|adv.|此外|moreover, it is cheaper
+nevertheless|adv.|儘管如此|nevertheless, we continued
+otherwise|adv.|否則；另外|unless otherwise noted
+instead|adv.|反而；改為|use e-mail instead
+frequently|adv.|經常|frequently asked questions
+regularly|adv.|定期地|be updated regularly
+significantly|adv.|顯著地|significantly higher
+substantially|adv.|大幅地|substantially reduced
+slightly|adv.|稍微|slightly lower
+nearly|adv.|幾乎|nearly 100 orders
+especially|adv.|尤其|especially popular
+separately|adv.|分開地|sold separately
+directly|adv.|直接地|contact me directly
+account for|phr.|說明；佔（比例）|account for 30% of sales
+be in charge of|phr.|負責|be in charge of marketing
+carry out|phr.|執行|carry out a plan
+deal with|phr.|處理|deal with complaints
+fill out|phr.|填寫|fill out a form
+figure out|phr.|弄清楚|figure out the problem
+look forward to|phr.|期待（+ V-ing）|look forward to meeting you
+make sure|phr.|確定|make sure that it works
+set up|phr.|設立；架設|set up a meeting
+take over|phr.|接管|take over the project
+turn in|phr.|繳交|turn in a report
+run out of|phr.|用完|run out of paper
+sign up for|phr.|報名|sign up for a class
+pick up|phr.|接人；拿取|pick up a client
+drop off|phr.|放下；送去|drop off the documents
+put off|phr.|延後|put off the meeting
+call off|phr.|取消|call off the event
+hand out|phr.|分發|hand out flyers
+go over|phr.|仔細檢查|go over the report
+come up with|phr.|想出|come up with an idea
+in advance|phr.|事先|book in advance
+in addition to|phr.|除了…之外還|in addition to salary
+as of|phr.|自…起|as of next Monday
+on behalf of|phr.|代表|on behalf of the company
+according to|phr.|根據|according to the report
+regardless of|phr.|不論|regardless of age
+in terms of|phr.|就…而言|in terms of cost
+instead of|phr.|而不是|instead of driving
+as soon as possible|phr.|盡快|reply as soon as possible
+at no extra charge|phr.|不另外收費|delivered at no extra charge
+be entitled to|phr.|有權享有|be entitled to a refund
+be subject to|phr.|受…約束；可能會|be subject to change
+be expected to|phr.|預計會|be expected to arrive
+take place|phr.|舉行；發生|take place on Friday
+keep track of|phr.|記錄；掌握|keep track of expenses
+accept|v.|接受|accept an offer
+achieve|v.|達成|achieve a goal
+add|v.|增加|add to the list
+admit|v.|承認|admit a mistake
+advise|v.|建議；勸告|advise customers to wait
+afford|v.|負擔得起|can't afford a car
+allow|v.|允許|allow employees to leave
+appear|v.|出現；似乎|appear on the screen
+arrange|v.|安排|arrange a meeting
+avoid|v.|避免|avoid delays
+build|v.|建造|build a new office
+calculate|v.|計算|calculate the cost
+change|v./n.|改變|change the plan
+charge|n./v.|費用；收費；充電|free of charge
+check|v./n.|檢查；支票|check the schedule
+choose|v.|選擇|choose a date
+claim|n./v.|索取；聲稱|file a claim
+collect|v.|收集|collect samples
+compare|v.|比較|compare prices
+complete|v./adj.|完成；完整的|complete the form
+concern|n./v.|擔心；關於|raise a concern
+consider|v.|考慮|consider the options
+contain|v.|包含|contain information
+continue|v.|繼續|continue to grow
+contribute|v.|貢獻|contribute to
+control|n./v.|控制|under control
+create|v.|創造|create jobs
+describe|v.|描述|describe the problem
+design|n./v.|設計|design a website
+develop|v.|發展；開發|develop a product
+encourage|v.|鼓勵|encourage staff to join
+ensure|v.|確保|ensure quality
+establish|v.|建立|establish a company
+expand|v.|擴展|expand the business
+expect|v.|預期|expect to finish
+explain|v.|解釋|explain the rules
+extend|v.|延長|extend the deadline
+focus|v./n.|專注|focus on
+follow|v.|遵循；跟隨|follow the instructions
+gather|v.|聚集；收集|gather information
+improve|v.|改善|improve service
+include|v.|包含|include tax
+indicate|v.|指出；顯示|indicate that
+introduce|v.|介紹；引進|introduce a new system
+involve|v.|涉及|be involved in
+join|v.|加入|join the team
+lead|v.|帶領|lead a team
+limit|n./v.|限制|time limit
+locate|v.|位於；找出|be located in
+maintain|v.|維持|maintain quality
+manage|v.|管理；設法|manage a store
+measure|n./v.|措施；測量|safety measure
+mention|v.|提到|as mentioned above
+move|v.|搬；移動|move to a new office
+note|v./n.|注意；筆記|please note that
+obtain|v.|獲得|obtain permission
+occur|v.|發生|occur frequently
+offer|v./n.|提供|offer a service
+own|v./adj.|擁有|own a business
+plan|n./v.|計畫|plan ahead
+prefer|v.|偏好|prefer A to B
+prepare|v.|準備|prepare a report
+present|v./adj.|呈現；出席的|present the results
+prevent|v.|防止|prevent accidents
+print|v.|列印|print a document
+proceed|v.|前往；繼續進行|proceed to the gate
+provide|v.|提供|provide A with B
+receive|v.|收到|receive an e-mail
+reduce|v.|減少|reduce waste
+refer|v.|參考；提到|refer to the manual
+reflect|v.|反映|reflect the changes
+regard|v.|視為|be regarded as
+remain|v.|保持；剩下|remain open
+remind|v.|提醒|remind A of B
+remove|v.|移除|remove the cover
+rent|v./n.|租|rent a car
+report|n./v.|報告|submit a report
+represent|v.|代表|represent the company
+reach|v.|達到；聯絡上|reach a goal
+recognize|v.|認出；表彰|be recognized for
+record|n./v.|紀錄|keep a record
+relocate|v.|搬遷|relocate to Tokyo
+rely|v.|依賴|rely on
+renew|v.|更新；續約|renew a contract
+repeat|v.|重複|repeat the question
+resolve|v.|解決|resolve a problem
+restore|v.|恢復|restore power
+review|v./n.|檢查；評論|review the document
+revise|v.|修改|revise a draft
+save|v.|節省；儲存|save time
+search|v./n.|搜尋|search for
+select|v.|挑選|select a supplier
+sell|v.|賣|sell out
+send|v.|寄送|send an invitation
+share|v./n.|分享；股份|share ideas
+sign|v./n.|簽名；標誌|sign the form
+solve|v.|解決|solve a problem
+spend|v.|花費|spend time on
+state|v./n.|陳述；州|state clearly
+store|n./v.|商店；儲存|store data
+submit|v.|提交|submit a form
+succeed|v.|成功|succeed in
+suggest|v.|建議|suggest a change
+support|n./v.|支持|customer support
+suppose|v.|假定|be supposed to
+update|v./n.|更新|update the website
+vary|v.|變化|vary in size
+visit|v./n.|拜訪|visit a client
+adjust|v.|調整|adjust the schedule
+advance|n./v.|前進；進步|advance notice
+affect|v.|影響|affect sales
+allocate|v.|分配|allocate funds
+anticipate|v.|預期|anticipate demand
+appoint|v.|任命|be appointed as
+appreciate|v.|感激|appreciate your help
+arise|v.|出現；發生|if problems arise
+assist|v.|協助|assist customers
+assume|v.|假設；承擔|assume responsibility
+attract|v.|吸引|attract customers
+authorize|v.|授權|authorize a payment
+belong|v.|屬於|belong to
+cause|v./n.|導致；原因|cause a delay
+coordinate|v.|協調|coordinate the event
+cover|v.|涵蓋；支付|cover the cost
+delete|v.|刪除|delete a file
+demonstrate|v.|示範|demonstrate a product
+determine|v.|決定；查明|determine the cause
+display|n./v.|展示|on display
+earn|v.|賺|earn money
+eliminate|v.|消除|eliminate waste
+emphasize|v.|強調|emphasize the importance
+enable|v.|使能夠|enable users to log in
+enhance|v.|提升|enhance quality
+enter|v.|進入；輸入|enter the password
+evaluate|v.|評估|evaluate the results
+exceed|v.|超過|exceed expectations
+expire|v.|到期|expire next month
+explore|v.|探索|explore options
+feature|n./v.|特色；以…為特色|new features
+finalize|v.|定案|finalize the details
+generate|v.|產生|generate revenue
+grant|n./v.|補助金；給予|research grant
+identify|v.|辨認|identify the problem
+implement|v.|實施|implement a plan
+insist|v.|堅持|insist on
+intend|v.|打算|intend to stay
+issue|n./v.|議題；發行|address the issue
+lack|n./v.|缺乏|lack of
+last|v.|持續|last for two hours
+mark|v./n.|標記|mark the date
+modify|v.|修改|modify the design
+monitor|v./n.|監控；螢幕|monitor progress
+object|v./n.|反對；物體|object to
+oversee|v.|監督|oversee the project
+permit|n./v.|許可證；允許|parking permit
+persuade|v.|說服|persuade A to buy
+place|v./n.|放置；地方|place an ad
+predict|v.|預測|predict the future
+refuse|v.|拒絕|refuse to pay
+reject|v.|拒絕；退回|reject a proposal
+retain|v.|保留|retain customers
+reveal|v.|透露|reveal the results
+seek|v.|尋求|seek advice
+specify|v.|指定|specify the date
+stay|v./n.|停留|stay at a hotel
+summarize|v.|總結|summarize the report
+supervise|v.|監督|supervise staff
+switch|v./n.|切換；開關|switch to
+transform|v.|轉變|transform the industry
+verify|v.|核實|verify the information
+waive|v.|免除|waive the fee
+ability|n.|能力|the ability to lead
+access|n./v.|存取；使用權|have access to
+accident|n.|意外|car accident
+action|n.|行動|take action
+activity|n.|活動|daily activity
+address|n./v.|地址；處理|e-mail address
+advantage|n.|優勢|take advantage of
+advice|n.|建議（不可數）|give advice
+amount|n.|數量；金額|a large amount of
+area|n.|區域|parking area
+article|n.|文章；物品|newspaper article
+aspect|n.|方面|every aspect of
+attempt|n./v.|嘗試|attempt to fix
+attention|n.|注意|pay attention to
+background|n.|背景|educational background
+basis|n.|基礎|on a daily basis
+behavior|n.|行為|customer behavior
+bill|n.|帳單|pay the bill
+career|n.|職業生涯|career goals
+case|n.|案例；箱|in case of
+category|n.|類別|product category
+challenge|n.|挑戰|face a challenge
+chance|n.|機會|a chance to win
+charity|n.|慈善|charity event
+community|n.|社區|local community
+condition|n.|條件；狀況|in good condition
+confidence|n.|信心|confidence in
+connection|n.|連結；關聯|internet connection
+consideration|n.|考量|take into consideration
+content|n.|內容|online content
+copy|n./v.|副本；複製|make a copy
+course|n.|課程|training course
+data|n.|資料|data analysis
+detail|n.|細節|in detail
+difference|n.|差異|make a difference
+difficulty|n.|困難|have difficulty in
+director|n.|主任；導演|marketing director
+document|n.|文件|sign a document
+draft|n./v.|草稿|first draft
+effect|n.|效果；影響|have an effect on
+effort|n.|努力|make an effort
+element|n.|要素|key element
+emergency|n.|緊急情況|in case of emergency
+energy|n.|能源；精力|save energy
+environment|n.|環境|work environment
+error|n.|錯誤|error message
+expert|n.|專家|an expert in
+factor|n.|因素|a key factor
+fee|n.|費用|entrance fee
+file|n./v.|檔案；提出|save the file
+form|n.|表格|application form
+fund|n.|資金|raise funds
+goal|n.|目標|set a goal
+government|n.|政府|local government
+industry|n.|產業|the tourism industry
+information|n.|資訊（不可數）|more information
+instruction|n.|指示；說明|follow the instruction
+insurance|n.|保險|health insurance
+knowledge|n.|知識|knowledge of
+lease|n./v.|租約|sign a lease
+license|n.|執照|driver's license
+location|n.|地點|a convenient location
+majority|n.|大多數|the majority of
+manual|n./adj.|手冊；手動的|user manual
+method|n.|方法|payment method
+notice|n./v.|通知；注意到|until further notice
+occasion|n.|場合|special occasion
+option|n.|選項|have the option to
+organization|n.|組織|non-profit organization
+owner|n.|擁有者|store owner
+permission|n.|許可|get permission
+period|n.|期間|for a period of
+priority|n.|優先事項|top priority
+profession|n.|職業|the medical profession
+professional|adj./n.|專業的；專業人士|professional advice
+program|n.|計畫；節目|training program
+progress|n.|進展|make progress
+project|n.|專案|complete a project
+property|n.|房地產；財產|rental property
+purpose|n.|目的|for the purpose of
+range|n.|範圍|a wide range of
+rate|n.|比率；費率|exchange rate
+reason|n.|理由|for this reason
+reference|n.|推薦信；參考|letter of reference
+region|n.|地區|in the region
+relationship|n.|關係|business relationship
+reputation|n.|名聲|good reputation
+research|n./v.|研究|conduct research
+resource|n.|資源|human resources
+result|n.|結果|as a result
+role|n.|角色|play a role in
+route|n.|路線|bus route
+rule|n.|規則|break the rule
+section|n.|部分；區|the sports section
+sector|n.|部門；領域|the private sector
+security|n.|安全；保全|security guard
+series|n.|系列|a series of
+service|n.|服務|room service
+situation|n.|情況|the current situation
+skill|n.|技能|communication skills
+solution|n.|解決方法|find a solution
+source|n.|來源|a source of income
+space|n.|空間|office space
+status|n.|狀態|order status
+step|n.|步驟|take steps
+structure|n.|結構|company structure
+subject|n.|主題；科目|subject line
+success|n.|成功|a great success
+system|n.|系統|computer system
+technique|n.|技巧|sales technique
+technology|n.|科技|new technology
+tenant|n.|房客|tenant of the building
+topic|n.|主題|the main topic
+total|n./adj.|總數；總的|in total
+transaction|n.|交易|online transaction
+value|n.|價值|market value
+variety|n.|多樣|a variety of
+version|n.|版本|the latest version
+view|n./v.|看法；景色|point of view
+website|n.|網站|visit our website
+appointment|n.|約會；預約|make an appointment
+apartment|n.|公寓|rent an apartment
+cash|n.|現金|pay in cash
+clerk|n.|店員；職員|sales clerk
+construction|n.|建設|under construction
+elevator|n.|電梯|take the elevator
+entrance|n.|入口|main entrance
+exit|n.|出口|emergency exit
+floor|n.|樓層|on the third floor
+furniture|n.|家具（不可數）|office furniture
+hallway|n.|走廊|down the hallway
+ladder|n.|梯子|climb a ladder
+lawn|n.|草坪|mow the lawn
+pharmacy|n.|藥局|go to the pharmacy
+platform|n.|月台；平台|on the platform
+pedestrian|n.|行人|pedestrian crossing
+plumber|n.|水電工|call a plumber
+railing|n.|欄杆|lean against the railing
+shelf|n.|架子|on the top shelf
+stairs|n.|樓梯|go up the stairs
+sidewalk|n.|人行道|walk along the sidewalk
+fountain|n.|噴泉|near the fountain
+wheelbarrow|n.|手推車|push a wheelbarrow
+cart|n.|推車|push a cart
+crate|n.|條板箱|stack the crates
+drawer|n.|抽屜|open a drawer
+printer|n.|印表機|the printer is jammed
+projector|n.|投影機|set up the projector
+accessible|adj.|可到達的；可使用的|wheelchair accessible
+active|adj.|積極的|active member
+actual|adj.|實際的|the actual cost
+advanced|adj.|先進的；進階的|advanced technology
+alternative|adj./n.|替代的；替代方案|alternative plan
+apparent|adj.|明顯的|for no apparent reason
+attractive|adj.|吸引人的|attractive price
+automatic|adj.|自動的|automatic payment
+basic|adj.|基本的|basic skills
+brief|adj.|簡短的|a brief meeting
+careful|adj.|小心的|be careful with
+certain|adj.|確定的；某些|be certain that
+common|adj.|常見的|a common problem
+complex|adj.|複雜的|a complex system
+complicated|adj.|複雜的|a complicated process
+crowded|adj.|擁擠的|a crowded train
+delighted|adj.|高興的|be delighted to
+dependable|adj.|可信賴的|dependable staff
+detailed|adj.|詳細的|detailed information
+domestic|adj.|國內的|domestic flights
+eager|adj.|渴望的|be eager to learn
+economical|adj.|節省的|an economical car
+effective|adj.|有效的；生效的|an effective method
+electronic|adj.|電子的|electronic devices
+enthusiastic|adj.|熱情的|enthusiastic about
+equal|adj.|相等的|equal opportunity
+excellent|adj.|優秀的|excellent service
+existing|adj.|現有的|existing customers
+expensive|adj.|昂貴的|expensive equipment
+experienced|adj.|有經驗的|experienced staff
+external|adj.|外部的|external auditor
+final|adj.|最後的|final decision
+formal|adj.|正式的|formal dress
+former|adj.|以前的|former manager
+general|adj.|一般的；總的|general manager
+helpful|adj.|有幫助的|helpful advice
+historic|adj.|歷史性的|historic building
+ideal|adj.|理想的|an ideal location
+independent|adj.|獨立的|independent contractor
+individual|adj./n.|個別的；個人|individual needs
+internal|adj.|內部的|internal memo
+international|adj.|國際的|international market
+latest|adj.|最新的|the latest news
+legal|adj.|合法的；法律的|legal advice
+limited|adj.|有限的|limited time offer
+major|adj.|主要的|a major client
+minor|adj.|次要的|minor changes
+necessary|adj.|必要的|if necessary
+official|adj./n.|正式的；官員|official website
+original|adj.|原始的|original receipt
+particular|adj.|特定的|in particular
+physical|adj.|身體的；實體的|physical store
+pleasant|adj.|令人愉快的|a pleasant stay
+popular|adj.|受歡迎的|a popular product
+positive|adj.|正面的|positive feedback
+possible|adj.|可能的|if possible
+practical|adj.|實用的|practical skills
+precise|adj.|精確的|precise measurements
+primary|adj.|主要的|primary goal
+private|adj.|私人的|private room
+public|adj./n.|公共的|open to the public
+punctual|adj.|準時的|be punctual
+recent|adj.|最近的|recent changes
+regular|adj.|定期的；一般的|regular customers
+remote|adj.|遠端的；偏遠的|remote work
+renowned|adj.|有名的|renowned chef
+satisfactory|adj.|令人滿意的|satisfactory results
+secure|adj./v.|安全的；獲得|secure a loan
+senior|adj.|資深的|senior manager
+serious|adj.|嚴重的；認真的|a serious problem
+several|adj.|幾個|several times
+similar|adj.|相似的|similar to
+specific|adj.|具體的|specific instructions
+spacious|adj.|寬敞的|a spacious room
+stable|adj.|穩定的|stable income
+strict|adj.|嚴格的|strict rules
+successful|adj.|成功的|a successful launch
+suitable|adj.|合適的|suitable for
+typical|adj.|典型的|a typical day
+unable|adj.|不能的|be unable to attend
+unique|adj.|獨特的|unique design
+usual|adj.|平常的|as usual
+vacant|adj.|空的|a vacant seat
+valuable|adj.|有價值的|valuable experience
+whole|adj.|全部的|the whole team
+willing|adj.|願意的|be willing to help
+worth|adj.|值得的|be worth visiting
+actually|adv.|實際上|actually works
+almost|adv.|幾乎|almost finished
+already|adv.|已經|have already left
+although|conj.|雖然|although it rained
+because of|prep.|因為|because of the rain
+besides|prep./adv.|除了…之外還|besides that
+beyond|prep.|超出|beyond expectations
+briefly|adv.|簡短地|briefly explain
+carefully|adv.|小心地|read carefully
+clearly|adv.|清楚地|clearly marked
+completely|adv.|完全地|completely free
+despite|prep.|儘管|despite the rain
+during|prep.|在…期間|during the meeting
+easily|adv.|容易地|easily found
+entirely|adv.|完全地|entirely new
+eventually|adv.|最後|eventually agreed
+exactly|adv.|確切地|exactly the same
+finally|adv.|最終|finally arrived
+fully|adv.|完全地|fully booked
+further|adj./adv.|進一步的|further details
+generally|adv.|一般地|generally speaking
+gradually|adv.|逐漸地|gradually increase
+highly|adv.|高度地|highly recommended
+mainly|adv.|主要地|mainly because
+merely|adv.|僅僅|merely a suggestion
+newly|adv.|新近地|newly opened
+originally|adv.|原本|originally scheduled
+particularly|adv.|特別地|particularly useful
+quickly|adv.|快速地|respond quickly
+rarely|adv.|很少|rarely used
+relatively|adv.|相對地|relatively low
+since|conj./prep.|自從；因為|since last year
+simply|adv.|簡單地；只是|simply click here
+still|adv.|仍然|still waiting
+throughout|prep.|遍及|throughout the year
+unless|conj.|除非|unless it rains
+until|prep./conj.|直到|until Friday
+upon|prep.|一…就|upon arrival
+whether|conj.|是否|whether or not
+while|conj.|當…時；然而|while waiting
+within|prep.|在…之內|within 24 hours
+without|prep.|沒有|without notice
+yet|adv./conj.|尚未；然而|not yet
+along|prep.|沿著|along the river
+among|prep.|在…之中|among the staff
+across|prep.|橫越|across the street
+behind|prep.|在…後面|behind the desk
+beside|prep.|在…旁邊|beside the window
+toward|prep.|朝向|toward the exit
+via|prep.|經由|via e-mail
+per|prep.|每|per hour
+plus|prep.|加上|plus tax
+except|prep.|除了|except Sundays
+though|conj.|雖然；不過|even though
+unlike|prep.|不像|unlike other stores
+whereas|conj.|然而|whereas others disagree
+once|conj./adv.|一旦；一次|once a week
+nor|conj.|也不|neither A nor B
+either|conj./adj.|任一|either A or B
+be about to|phr.|即將|be about to leave
+be based on|phr.|根據|be based on data
+find out|phr.|查明|find out the reason
+get in touch with|phr.|與…聯絡|get in touch with us
+in person|phr.|親自|apply in person
+in time|phr.|及時|in time for dinner
+on time|phr.|準時|arrive on time
+out of order|phr.|故障|the copier is out of order
+point out|phr.|指出|point out a mistake
+look into|phr.|調查|look into the matter
+look for|phr.|尋找|look for a job
+make up for|phr.|彌補|make up for the delay
+on sale|phr.|特價中|be on sale
+out of stock|phr.|缺貨|be out of stock
+put together|phr.|組合；整理|put together a report
+show up|phr.|出現|show up late
+stand out|phr.|突出|stand out from others
+take part in|phr.|參加|take part in a contest
+think over|phr.|仔細考慮|think over the offer
+work on|phr.|處理；從事|work on a project
+lay off|phr.|裁員|lay off workers
+look over|phr.|瀏覽；檢查|look over the contract
+get rid of|phr.|擺脫|get rid of old files
+catch up on|phr.|趕上進度|catch up on work
+in place|phr.|就位；實施中|put rules in place
+at least|phr.|至少|at least two years
+at the latest|phr.|最晚|by Friday at the latest
+for free|phr.|免費|get it for free
+on duty|phr.|值班|be on duty tonight
+up to|phr.|多達；取決於|up to 50% off
+a number of|phr.|一些|a number of complaints
+plenty of|phr.|大量|plenty of time
+so far|phr.|目前為止|so far so good
+in fact|phr.|事實上|in fact it works
+as well as|phr.|以及|as well as
+supervision|n.|監督|under strict supervision
+incident|n.|事件|a minor incident
+overnight|adj.|隔夜的|an overnight shipment
+inspector|n.|檢查員|a safety inspector
+innovative|adj.|創新的|an innovative idea
+sophisticated|adj.|精密的|a sophisticated system
+state-of-the-art|adj.|最先進的|state-of-the-art technology
+superior|adj.|優質的|a superior product
+convey|v.|運送|convey goods
+trial|n.|試用|a trial version
+demonstration|n.|示範|a product demonstration
+resistance|n.|抵抗力|water resistance
+load|v.|裝載|load the truck
+adjustment|n.|調整|make an adjustment
+caution|n.|謹慎|exercise caution
+recall|v.|召回|recall defective items
+failure|n.|故障|a power failure
+function|v./n.|運作；活動、集會|function properly
+durable|adj.|耐用的|a durable product
+fragile|adj.|易碎的|fragile items
+examine|v.|檢查|examine the batch
+phase|n.|階段|the initial phase
+serial|adj.|序列的|a serial number
+streamline|v.|使有效率化|streamline the process
+precaution|n.|預防措施|take precautions
+closely|adv.|嚴密地|closely monitor
+minimize|v.|最小化|minimize costs
+citizen|n.|公民|a law-abiding citizen
+impose|v.|強制實行|impose a tax
+forum|n.|論壇|an online forum
+foundation|n.|基金會|a non-profit foundation
+gathering|n.|聚會|a social gathering
+entry|n.|入口|entry point
+conflict|n.|衝突|a scheduling conflict
+equally|adv.|同樣地|equally important
+lecture|n.|演講|attend a lecture
+conventional|adj.|傳統的|conventional methods
+publicity|n.|宣傳|negative publicity
+shelter|n.|避難所|a temporary shelter
+voluntary|adj.|自發的|voluntary work
+periodical|n.|期刊|a scientific periodical
+publish|v.|刊登；公布|publish the results
+legislation|n.|立法|enact legislation
+constitute|v.|組成|constitute a majority
+institution|n.|機構|a financial institution
+suburban|adj.|郊區的|a suburban area
+rare|adj.|稀有的|a rare opportunity
+session|n.|會議|a training session
+party|n.|參與方|a third party
+authorities|n.|當局|local authorities
+advocate|n.|支持者|a strong advocate of reform
+enforce|v.|強制實施|enforce a policy
+welfare|n.|福利|public welfare
+reform|n.|改革|education reform
+diploma|n.|文憑|earn a diploma
+delegate|v.|委派|delegate responsibilities
+oppose|v.|反對|strongly oppose the initiative
+generation|n.|世代|the younger generation
+tendency|n.|趨勢；傾向|have a tendency to delay decisions
+diversity|n.|多樣性|cultural diversity
+recognition|n.|認可|gain recognition
+authentic|adj.|真正的|authentic cuisine
+absorb|v.|吸收|absorb information
+perspective|n.|觀點|a new perspective
+steady|adj.|穩定的|steady growth
+statistics|n.|統計|official statistics
+indicator|n.|指標|economic indicators
+election|n.|選舉|hold an election
+occupation|n.|職業|a demanding occupation
+expertise|n.|專業知識|expertise in marketing
+employment|n.|就業；雇用|employment opportunities
+engage|v.|參與|engage in discussions
+internship|n.|實習|internship program
+aptitude|n.|才能|show an aptitude for sales
+recommendation|n.|推薦|letter of recommendation
+screen|v.|篩選|screen résumés
+earnings|n.|收入|monthly earnings
+compensation|n.|薪資|compensation package
+incentives|n.|獎勵；誘因|offer incentives
+retirement|n.|退休|early retirement
+pension|n.|退休金|receive a pension
+reward|n.|獎勵|a monetary reward
+conduct|v.|進行|conduct a survey
+documentation|n.|文件|provide documentation
+objective|n.|目標|achieve an objective
+outcome|n.|結果|a positive outcome
+achievement|n.|成就|a remarkable achievement
+commitment|n.|承諾|a strong commitment
+motivate|v.|激勵|motivate employees
+adopt|v.|採取|adopt a strategy
+intensive|adj.|密集的|intensive training
+statement|n.|聲明|issue a statement
+compromise|n.|妥協|make a compromise
+collaborate|v.|合作|collaborate closely with colleagues
+strike|n.|罷工|on strike
+probationary|adj.|試用的|a probationary period
+appraisal|n.|評估；考核|performance appraisal
+resignation|n.|辭職|submit a resignation
+tenure|n.|任職期間|length of tenure
+remuneration|n.|薪酬|competitive remuneration
+initiative|n.|倡議；新措施|launch an initiative
+endorse|v.|支持；背書|endorse a proposal
+bid|n.|投標|submit a bid
+fluctuation|n.|起伏波動|price fluctuation
+soaring|adj.|飆漲的|soaring prices
+investigate|v.|調查|investigate thoroughly
+observe|v.|遵守|observe the rules
+expectation|n.|期望|meet expectations
+communication|n.|溝通|effective communication
+reaction|n.|反應|the initial reaction
+reduction|n.|減少|cost reduction
+installment|n.|分期付款|monthly installments
+clearance|n.|清倉|clearance sale
+president|n.|總裁|corporate vice president
+head|n.|主管|department heads
+consultant|n.|顧問|financial consultant
+assistant|n.|助理|an administrative assistant
+subsidiary|n.|子公司|a wholly owned subsidiary
+administrative|adj.|行政的|administrative tasks
+dedicate|v.|投入；奉獻|dedicate time to a project
+contribution|n.|貢獻|make a contribution
+managerial|adj.|管理的|managerial skills
+assess|v.|評估|assess performance
+compete|v.|競爭|compete in the market
+cooperation|n.|合作|enhance cooperation
+customized|adj.|客製化的|customized service
+concentrate|v.|專注|concentrate on tasks
+remarkable|adj.|卓越的|a remarkable achievement
+strategic|adj.|策略的|strategic partnership
+strengthen|v.|加強|strengthen the team
+consumption|n.|消耗|energy consumption
+impact|n.|影響|significant impact
+downsize|v.|縮減|downsize the workforce
+corporation|n.|公司|multinational corporation
+consequence|n.|後果|serious consequences
+dependent|adj.|依賴的|dependent on resources
+excessive|adj.|過度的|excessive workload
+significance|n.|意義；重要性|cultural significance
+prospective|adj.|潛在的|prospective clients
+consistent|adj.|一致的|consistent performance
+fundamental|adj.|基本的|fundamental skills
+management|n.|管理|time management
+expenditure|n.|支出；開銷|reduce expenditures
+lucrative|adj.|獲利豐厚的|a lucrative contract
+diversify|v.|使多元化|diversify revenue streams
+proof|n.|證明|proof of purchase
+bound|adj.|開往的|bound for Tokyo
+interval|n.|間隔|at regular intervals
+belongings|n.|個人財物|personal belongings
+resort|n.|渡假勝地|a beach resort
+agency|n.|代理處|a travel agency
+garage|n.|車庫|parking garage
+detour|n.|繞道|make a detour
+congestion|n.|堵塞|traffic congestion
+boarding|n.|登機|boarding pass
+terminal|n.|航廈；終點站|airport terminal
+shuttle|n.|接駁車|a complimentary shuttle
+cancellation|n.|取消|cancellation policy
+amenity|n.|便利設施|hotel amenities
+attraction|n.|景點|a popular tourist attraction
+landmark|n.|地標|a historic landmark
+embark|v.|登船；上機|embark on a cruise
+disembark|v.|下船；下機|disembark from the aircraft
+lodging|n.|住宿|lodging options
+scenic|adj.|風景優美的|a scenic route
+occupancy|n.|入住率|occupancy rate
+hospitality|n.|旅宿服務業|hospitality industry
+accommodate|v.|容納|accommodate additional guests
+proximity|n.|鄰近|proximity to the airport
+auction|n.|拍賣會|hold an auction
+coverage|n.|保險項目；範圍|insurance coverage
+premium|n.|保費|pay a premium
+pharmaceutical|adj.|製藥的|pharmaceutical company
+consultation|n.|諮詢|medical consultation
+infection|n.|感染|prevent infection
+vital|adj.|重要的|play a vital role
+specialist|n.|專家|IT specialist
+necessity|n.|必要品|the necessities of life
+renovate|v.|整修|renovate an old building
+subscribe|v.|訂閱|subscribe to a service
+metropolitan|adj.|大都會的|metropolitan area
+interior|adj.|室內的|interior design
+appliance|n.|家電用品|kitchen appliance
+residential|adj.|居住的|residential area
+surroundings|n.|環境|beautiful surroundings
+commemorate|v.|紀念|commemorate an anniversary
+preparation|n.|準備|preparation time
+open house|n.|開放日|hold an open house
+back order|n.|待補貨訂單|on back order
+unveil|v.|揭幕；公布|unveil a new sculpture
+gear|n.|裝備|safety gear
+means|n.|方法|means of transportation
+furnishings|n.|家具|office furnishings
+patio|n.|戶外露臺|patio area
+directory|n.|通訊錄|employee directory
+disposal|n.|處置；處理|at your disposal
+auditorium|n.|禮堂|a spacious auditorium
+rehearsal|n.|彩排|attend a rehearsal
+curator|n.|館長|a museum curator
+restoration|n.|修復|artwork restoration
+sculpture|n.|雕塑|a bronze sculpture
+preferred|adj.|偏好的|preferred method
+favorable|adj.|有利的|favorable conditions
+atmosphere|n.|氣氛|relaxing atmosphere
+applaud|v.|鼓掌喝采|applaud the performance
+fitness|n.|體能|fitness center
+moderate|adj.|中等的|moderate exercise
+routine|adj.|例行的|a routine physical checkup
+urban|adj.|都市的|urban lifestyle
+rural|adj.|農村的|rural area
+recover|v.|復原|recover from illness
+organic|adj.|有機的|organic ingredients`;
+const BASE_GROUPS=[[0, 100, "辦公室・人事・會議"], [100, 200, "財務・銷售・行銷"], [200, 300, "採購・物流・製造"], [300, 400, "出差・旅遊・活動"], [400, 500, "形容詞・副詞・片語"], [500, 1000, "基礎必備"], [1000, 1212, "圖片單字補充"]];
+const GQ=[
+["詞性","The new policy will be ___ effective next Monday.",["official","officially","officiate","officials"],1,"空格修飾形容詞 effective，要用副詞。"],
+["詞性","Please submit your ___ by Friday.",["apply","applicable","application","applied"],2,"所有格 your 後面要接名詞。"],
+["詞性","Ms. Lee gave a very ___ presentation.",["inform","information","informative","informatively"],2,"冠詞 + ___ + 名詞，空格放形容詞。"],
+["詞性","The team has worked ___ to meet the deadline.",["diligent","diligence","diligently","more diligent"],2,"修飾動詞 worked 要用副詞。"],
+["詞性","Our clients can buy these items at a ___ discount.",["substantial","substance","substantially","substantiate"],0,"a + ___ + 名詞 discount，放形容詞。"],
+["詞性","The company has always remained ___ in the market.",["compete","competitive","competitively","competition"],1,"remain、become、stay、seem 後面接形容詞當主詞補語。"],
+["詞性","We will keep your information ___.",["confidence","confidentially","confidential","confide"],2,"keep + 受詞 + 形容詞（受詞補語）。"],
+["詞性","Our company conducts a ___ evaluation every year.",["perform","performance","performed","performer"],1,"performance evaluation 是複合名詞，名詞修飾名詞。"],
+["詞性","The firm introduced the ___ improved version of its product.",["great","greater","greatly","greatness"],2,"修飾分詞 improved 要用副詞。"],
+["詞性","You must ___ in the training course by May 1.",["enroll","enrolling","enrolled","enrollment"],0,"助動詞 must 後面接原形動詞。"],
+["時態","The firm ___ high-quality service for the past five years.",["maintains","has maintained","maintained","will maintain"],1,"for the past + 時間段 → 現在完成式。"],
+["時態","By the end of next month, we ___ the new system.",["install","installed","will have installed","have installed"],2,"by + 未來時間 → 未來完成式。"],
+["時態","Mr. Kim ___ the Tokyo office last week.",["visits","has visited","visited","will visit"],2,"last week → 過去簡單式。"],
+["時態","As soon as the shipment ___, we will notify you.",["arrives","will arrive","arrived","arriving"],0,"時間副詞子句用現在式代替未來式。"],
+["時態","Ms. Park ___ the report right now, so she can't take your call.",["writes","is writing","wrote","has written"],1,"right now → 現在進行式。"],
+["時態","In ten years, AI ___ how we live and work.",["revolutionized","has revolutionized","will revolutionize","revolutionizing"],2,"in + 時間段（從現在起算）→ 未來式。"],
+["主被動","Plans for the new station will be ___ on Tuesday.",["reveal","revealing","revealed","reveals"],2,"空格後沒有受詞，計畫是「被公布」→ 被動。"],
+["主被動","The new station will be ___ the city's transport system.",["transform","transforming","transformed","transforms"],1,"空格後直接接名詞（受詞）→ 主動進行。"],
+["主被動","All applications must ___ by 5 p.m.",["submit","be submitted","submitting","have submitting"],1,"申請書是「被提交」→ 被動 be + p.p.。"],
+["主被動","The hotel is ___ near the central station.",["locate","locating","located","location"],2,"be located 位於（被動慣用）。"],
+["不定詞動名詞","The company is considering ___ its operations overseas.",["expand","to expand","expanding","expanded"],2,"consider + V-ing。"],
+["不定詞動名詞","Employees should strive ___ their time management skills.",["improve","to improve","improving","improved"],1,"strive + to V。"],
+["不定詞動名詞","We look forward to ___ you at the conference.",["see","seeing","seen","be seeing"],1,"look forward to 的 to 是介系詞，接 V-ing。"],
+["不定詞動名詞","The supplier failed ___ the goods on time.",["deliver","delivering","to deliver","delivered"],2,"fail + to V。"],
+["不定詞動名詞","Would you mind ___ the window?",["close","to close","closing","closed"],2,"mind + V-ing。"],
+["不定詞動名詞","Employees have the right ___ paid leave every year.",["take","taking","to take","taken"],2,"the right to V（名詞後接不定詞）。"],
+["不定詞動名詞","The team is dedicated to ___ customer satisfaction.",["improve","improving","improved","be improved"],1,"be dedicated to + V-ing（to 是介系詞）。"],
+["分詞","The ___ applicants will be contacted for an interview.",["qualify","qualifying","qualified","qualification"],2,"qualified applicants 符合資格的應徵者（過去分詞當形容詞）。"],
+["分詞","Working overtime every day is a ___ task.",["challenge","challenging","challenged","challenges"],1,"a challenging task 有挑戰性的任務（令人…用 V-ing）。"],
+["分詞","Please read the ___ file before the meeting.",["attach","attaching","attached","attachment"],2,"the attached file 附上的檔案（被附上 → p.p.）。"],
+["分詞","___ near the airport, the hotel is popular with travelers.",["Locating","Located","Locate","Location"],1,"飯店是「被設置」在機場附近 → 過去分詞構句。"],
+["分詞","The ___ equipment needs to be replaced.",["exist","existing","existed","existence"],1,"the existing equipment 現有的設備。"],
+["關係代名詞","___ who wish to take the course need to register first.",["Anyone","Those","Whoever","They"],1,"Those who + 複數動詞 wish。"],
+["關係代名詞","Anyone who ___ to attend must register online.",["wish","wishes","wishing","have wished"],1,"Anyone 是單數 → wishes。"],
+["關係代名詞","The manager ___ office is on the 5th floor is out today.",["who","whom","whose","which"],2,"空格後接名詞 office，表所有 → whose。"],
+["關係代名詞","The report, ___ was published yesterday, shows strong growth.",["that","which","who","what"],1,"逗號後不能用 that，物用 which。"],
+["連接詞介系詞","___ the heavy traffic, she arrived on time.",["Although","Despite","Because","Even though"],1,"後接名詞片語 → 介系詞 despite。"],
+["連接詞介系詞","___ it rained, the event was held outdoors.",["Despite","In spite of","Although","Because of"],2,"後接完整子句 → 連接詞 although。"],
+["連接詞介系詞","The proposal was rejected ___ insufficient details.",["because","on account of","although","in that"],1,"後接名詞片語 → on account of（因為）。"],
+["連接詞介系詞","The proposal was rejected ___ it lacked details.",["due to","because of","in that","despite"],2,"後接子句 → 連接詞 in that（因為）。"],
+["連接詞介系詞","Please remain seated ___ the presentation.",["while","during","when","until that"],1,"後接名詞 → during。"],
+["連接詞介系詞","You cannot enter the building ___ you have an ID badge.",["unless","without","except","despite"],0,"後接子句、意思是「除非」→ unless。"],
+["代名詞","Mr. Davis plans to conduct the interviews ___.",["him","his","himself","he"],2,"強調主詞本身 → 反身代名詞 himself。"],
+["代名詞","Mrs. Perry finished the task by ___.",["she","her","hers","herself"],3,"by oneself 獨自。"],
+["代名詞","The clients brought ___ own laptops.",["they","them","their","theirs"],2,"所有格 + own + 名詞。"],
+["比較","This model is ___ cheaper than the old one.",["very","much","more","most"],1,"加強比較級用 much / far / even，不用 very。"],
+["比較","Please reply as ___ as possible.",["soon","sooner","soonest","more soon"],0,"as + 原級 + as。"],
+["比較","This is the ___ popular item in our store.",["more","most","much","very"],1,"the + 最高級。"],
+["假設倒裝","___ you have any questions, please contact us.",["If","Should","Had","Were"],1,"Should you have = If you should have（倒裝）。"],
+["假設倒裝","If we ___ more staff, we would finish faster.",["have","had","will have","having"],1,"與現在事實相反：if + 過去式，主句 would + V。"],
+["假設倒裝","Not only ___ sales rise, but profits also grew.",["did","do","does","has"],0,"Not only 放句首要倒裝，過去式用 did。"],
+["數量詞","We need ___ information before we decide.",["many","a few","more","several"],2,"information 不可數，不能用 many / a few / several。"],
+["數量詞","Every ___ must wear a badge.",["employee","employees","employment","employing"],0,"every + 單數名詞。"],
+["數量詞","A number of complaints ___ received last week.",["was","were","has been","is"],1,"a number of + 複數名詞 → 複數動詞。"],
+["對等連接詞","Either the manager ___ her assistant will attend.",["and","or","nor","but"],1,"either A or B。"],
+["對等連接詞","The job requires both experience ___ creativity.",["or","and","nor","also"],1,"both A and B。"],
+["對等連接詞","Neither the printer ___ the scanner is working.",["or","and","nor","but"],2,"neither A nor B。"],
+["介系詞片語","The hotel is ___ walking distance of the convention center.",["within","between","among","along"],0,"within walking distance of 步行可到。"],
+["介系詞片語","Tickets will be distributed ___ a first-come, first-served basis.",["in","at","on","by"],2,"on a … basis 以…方式。"],
+["介系詞片語","The project is slightly ___ schedule due to delays.",["behind","after","under","over"],0,"behind schedule 進度落後。"],
+["介系詞片語","The new shopping mall is currently ___ construction.",["in","on","under","at"],2,"under construction 施工中。"],
+["介系詞片語","Please submit the report ___ Friday.",["until","by","on to","since"],1,"by + 截止時間；until 表示持續到。"],
+["分詞慣用語","She is ___ with the company's internal policies.",["acquaint","acquainted","acquainting","acquaintance"],1,"be acquainted with 熟悉。"],
+["分詞慣用語","The lab is equipped ___ state-of-the-art technology.",["by","for","with","of"],2,"be equipped with 配備。"],
+["分詞慣用語","The committee is composed ___ experts from various fields.",["in","by","of","with"],2,"be composed of 由…組成。"],
+["分詞慣用語","The success is attributed ___ the team's hard work.",["for","to","by","with"],1,"be attributed to 歸功於。"],
+["主詞動詞一致","The list of new products ___ on the website.",["are","is","were","be"],1,"主詞是 the list（單數），of 片語不算主詞。"]
+];
+
+const GOAL=2650, END=new Date(2027,0,31,23,59,59);
+const IV=[0,10*6e4,864e5,3*864e5,7*864e5,16*864e5];
+const SPK='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+const TAGC={"正式商務":"t1","易混淆":"t2","片語動詞":"t3","搭配詞":"t4"};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+const reW=w=>new RegExp("\\b"+w.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+")+"[a-z]*\\b","i");
+const LK="toeicReviewV1";
+
+const BASE=BASE_RAW.trim().split("\n").map((l,i)=>{const[w,p,z,c]=l.split("|");const g=BASE_GROUPS.find(g=>i>=g[0]&&i<g[1]);return{k:"b"+i,ch:"b"+Math.floor(i/100),w,p,z,c,t:g[2],src:"base:"+g[2]}});
+let BATCHES=[],WORDS=BASE.slice(),BYK=new Map(WORDS.map(w=>[w.k,w]));
+let bLoaded=false,ST={},PEND={},EXIST=new Set(),chain={},db=null,ready=false,mode="connecting";
+try{const v=JSON.parse(localStorage.getItem(LK)||"null");if(v){ST=v.st||{};BATCHES=v.b||[]}}catch(e){}
+function mergeBatches(list){for(const b of list){if(!b||!b.date||!Array.isArray(b.words))continue;const i=BATCHES.findIndex(x=>x.date===b.date);if(i<0)BATCHES.push(b);else BATCHES[i]=b}}
+if(LOCAL)mergeBatches(BUILTIN);
+const saveLocal=()=>{try{localStorage.setItem(LK,JSON.stringify({st:ST,b:BATCHES}))}catch(e){}};
+
+function rebuild(){
+  const daily=[];
+  BATCHES.slice().sort((a,b)=>a.date<b.date?-1:1).forEach(b=>{const dc=String(b.date).replace(/-/g,"");(b.words||[]).forEach((x,j)=>daily.push({...x,k:"d"+dc+"_"+String(j).padStart(2,"0"),ch:"d"+dc,src:b.date,daily:1}))});
+  WORDS=daily.concat(BASE);BYK=new Map(WORDS.map(w=>[w.k,w]));
+}
+const stOf=k=>(ST[k]&&ST[k].s)||"";
+const LD="toeicLocalDays";
+function localDay(){
+  let m={};try{m=JSON.parse(localStorage.getItem(LD)||"{}")}catch(e){}
+  const t=today();
+  if(!m[t]||!m[t].length){const used=new Set(Object.values(m).flat());m[t]=WORDS.filter(w=>stOf(w.k)!=="ok"&&!used.has(w.k)).slice(0,50).map(w=>w.k);try{localStorage.setItem(LD,JSON.stringify(m))}catch(e){}}
+  return{date:t,keys:m[t],local:1};
+}
+const latestBatch=()=>{const t=today();const s=BATCHES.slice().sort((a,b)=>a.date<b.date?1:-1);if(LOCAL)return s.find(b=>b.date===t)||localDay();return s.find(b=>b.date===t)||s.find(b=>b.date<t)||s[0]||null};
+const batchWords=b=>b?(b.keys?b.keys.map(k=>BYK.get(k)).filter(Boolean):WORDS.filter(w=>w.src===b.date)):[];
+function related(w){
+  const stem=w.w.toLowerCase().split(" ")[0].replace(/(ation|ment|ive|ity|ing|ed|er|or|al|ly|ance|ence|able|ible|ize|y|e|s)$/,"");
+  if(stem.length<4)return[];
+  return WORDS.filter(x=>x.k!==w.k&&x.w.toLowerCase().startsWith(stem)&&!x.w.includes(" ")).slice(0,4);
+}
+
+function setStatus(k,patch){
+  const w=BYK.get(k);if(!w)return;
+  ST[k]={l:0,d:0,wr:0,s:"",...ST[k],...patch};
+  saveLocal();patchRow(k);renderStats();renderTonightProg();try{gameAfterStatus()}catch(e){}
+  if(mode!=="db")return;
+  PEND[k]=ST[k];
+  const ch=w.ch,val=ST[k];
+  chain[ch]=(chain[ch]||Promise.resolve()).then(async()=>{
+    const ref=db.doc("st/"+ch);
+    try{
+      if(EXIST.has(ch))await ref.update({m:{[k]:val}});
+      else{const s=await ref.get();if(s.exists){EXIST.add(ch);await ref.update({m:{[k]:val}})}else{await ref.set({m:{[k]:val}});EXIST.add(ch)}}
+      if(PEND[k]===val)delete PEND[k];
+    }catch(e){$("sync").textContent="同步失敗，已先存在這台裝置（"+(e&&e.code||"")+"）"}
+  });
+}
+const toggle=(k,s)=>setStatus(k,{s:stOf(k)===s?"":s});
+function speak(t){try{const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.88;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+
+/* ---------- word card ---------- */
+const COVER=new Set(),REVEALED=new Set();
+const hl=(ex,w)=>esc(ex).replace(reW(w),m=>"<mark>"+m+"</mark>");
+function detail(w){
+  const rel=w.daily?[]:related(w);
+  return `<div class="zh">${esc(w.z)}</div>
+  ${w.ex?`<div class="exb"><div class="ex">${hl(w.ex,w.w)}</div><div class="ez">${esc(w.ez)}</div></div>`:""}
+  <div class="ks">
+   ${w.hk?`<div class="k"><span>記憶法</span><span>${esc(w.hk)}</span></div>`:""}
+   ${w.gr?`<div class="k"><span>文法</span><span>${esc(w.gr)}</span></div>`:""}
+   ${w.fam?`<div class="k"><span>字家族</span><span>${esc(w.fam)}</span></div>`:""}
+   ${w.c?`<div class="k"><span>搭配</span><span class="en">${esc(w.c)}</span></div>`:""}
+   ${w.n?`<div class="k warn"><span>注意</span><span>${esc(w.n)}</span></div>`:""}
+   ${rel.length?`<div class="k"><span>相關字</span><span>${rel.map(x=>`<span class="en">${esc(x.w)}</span> ${esc(x.z)}`).join("・")}</span></div>`:""}
+  </div>`;
+}
+const head=w=>`<div class="wl"><b>${esc(w.w)}</b><div class="meta">${w.ipa?`<span class="ipa">${esc(w.ipa)}</span>`:""}<span>${esc(w.p)}</span>${w.t?`<span class="tag ${TAGC[w.t]||""}">${esc(w.t)}</span>`:""}</div></div>`;
+function card(w){
+  const s=stOf(w.k),c=COVER.has(w.k),cov=c&&!REVEALED.has(w.k);
+  return `<div class="wd ${s}" data-k="${w.k}">
+  <div class="wt">${head(w)}<button class="ib" data-say aria-label="發音">${SPK}</button><button class="sb ${c?"on":""}" data-self>自測</button></div>
+  ${cov?`<div class="cover"><button data-reveal>先想中文意思，想好了再翻開</button></div>`:detail(w)}
+  ${c&&REVEALED.has(w.k)?`<div class="judge"><button class="bok" data-judge="ok">答對了 → 已學會</button><button class="bre" data-judge="re">答錯了 → 需複習</button></div>`:""}
+  <div class="chk"><label class="ok ${s==="ok"?"on":""}"><input type="checkbox" data-s="ok" ${s==="ok"?"checked":""}>已學會</label><label class="re ${s==="re"?"on":""}"><input type="checkbox" data-s="re" ${s==="re"?"checked":""}>需複習</label></div>
+</div>`;
+}
+function patchRow(k){document.querySelectorAll(`.wd[data-k="${k}"]`).forEach(el=>{const t=document.createElement("div");t.innerHTML=card(BYK.get(k));el.replaceWith(t.firstElementChild)})}
+
+/* ---------- stats ---------- */
+function renderStats(){
+  let ok=0,re=0;for(const w of WORDS){const s=stOf(w.k);if(s==="ok")ok++;else if(s==="re")re++}
+  const days=Math.max(1,Math.ceil((END-new Date())/864e5)),pct=Math.min(100,ok/GOAL*100);
+  $("gOk").textContent=ok.toLocaleString();$("gRe").textContent=re;$("gDays").textContent=days;
+  $("gPace").textContent=Math.max(0,Math.ceil((GOAL-ok)/days));
+  $("gPct").textContent=(pct<10?pct.toFixed(1):Math.round(pct))+"%";$("gArc").setAttribute("stroke-dasharray",pct+" 100");
+}
+
+/* ---------- today ---------- */
+let tm="learn",L={i:0,step:0,ans:null};
+function renderToday(){
+  const b=latestBatch(),ws=batchWords(b);
+  document.querySelectorAll("[data-tm]").forEach(x=>x.classList.toggle("on",x.dataset.tm===tm));
+  if(!b){$("tdSub").textContent="";$("tdBox").innerHTML=`<div class="empty">今天的新單字會在早上 8:00 送達。</div>`;return}
+  const isT=b.date===today();
+  $("tdTitle").textContent=isT?"今日 50 字":"最近一批 50 字";
+  let n=0;ws.forEach(w=>{if(stOf(w.k))n++});
+  $("tdSub").textContent=b.date+"・已標記 "+n+" / "+ws.length+(isT?"":"・今天的新字 8:00 送達");
+  if(tm==="list"){$("tdBox").innerHTML=`<div class="tools"><button class="chip" data-cover>全部遮住自測</button></div>`+ws.map(card).join("");return}
+  if(L.i>=ws.length)L.i=0;
+  const w=ws[L.i],q=w.q;
+  let body="";
+  if(L.step===0){
+    body=`<p class="lq">先聽發音，猜猜看這個字的意思。想好了再翻開。</p><div class="acts one"><button class="bin" data-ls="1">翻開意思和用法</button></div>`;
+  }else if(L.step===1){
+    body=detail(w)+`<div class="acts one"><button class="bin" data-ls="${q?2:3}">${q?"做一題多益情境題檢查自己":"我看完了"}</button></div>`;
+  }else if(L.step===2&&q){
+    body=`<p class="lq">多益 Part 5 情境題：選出最適合的答案</p><div class="qs">${esc(q.s)}</div>
+    <div class="opts">${q.o.map((o,i)=>`<button class="opt en ${L.ans!==null?(i===q.a?"good":L.ans===i?"bad":""):""}" data-la="${i}">${esc(o)}</button>`).join("")}</div>
+    ${L.ans!==null?`<div class="why"><b>${L.ans===q.a?"答對了！":"正確答案："+esc(q.o[q.a])}</b> ${esc(q.y)}</div><div class="acts one"><button class="bin" data-ls="3">下一步：標記這個字</button></div>`:""}`;
+  }else{
+    body=`<p class="lq">這個字你掌握了嗎？</p><div class="zh" style="margin-top:0">${esc(w.z)}</div>${w.c?`<div class="ez en">${esc(w.c)}</div>`:""}<div class="acts"><button class="bre" data-lm="re">還不熟 → 需複習</button><button class="bok" data-lm="ok">會了 → 已學會</button></div>`;
+  }
+  $("tdBox").innerHTML=`<div class="learn"><div class="lh">
+    <div class="lp">${ws.map((x,i)=>`<i class="${i===L.i?"n":stOf(x.k)?"d":""}"></i>`).join("")}</div>
+    <div class="lw">${esc(w.w)}</div>
+    <div class="lm">${w.ipa?`<span class="ipa">${esc(w.ipa)}</span>`:""}<span>${esc(w.p)}</span>${w.t?`<span>${esc(w.t)}</span>`:""}<span>${L.i+1} / ${ws.length}</span>${stOf(w.k)?`<span>${stOf(w.k)==="ok"?"已學會":"需複習"}</span>`:""}</div>
+    <button class="lsay" data-lsay aria-label="發音">${SPK}</button></div>
+    <div class="lb">${body}</div></div>
+    <div class="lnav"><button data-lnav="-1">← 上一個</button><button data-lnav="1">跳過 →</button></div>`;
+}
+function learnGo(d){const ws=batchWords(latestBatch());if(!ws.length)return;L={i:(L.i+d+ws.length)%ws.length,step:0,ans:null};renderToday();speak(ws[L.i].w);const y=$("v-today").getBoundingClientRect().top+scrollY-60;if(scrollY>y)scrollTo({top:y})}
+
+/* ---------- tonight ---------- */
+let tnFilter="all";
+function renderTonightProg(){
+  const b=latestBatch(),ws=batchWords(b),n=ws.length||50;
+  let ok=0,re=0;ws.forEach(w=>{const s=stOf(w.k);if(s==="ok")ok++;else if(s==="re")re++});
+  $("tnCount").textContent=(ok+re)+" / "+ws.length;
+  $("tnOk").style.width=ok/n*100+"%";$("tnRe").style.width=re/n*100+"%";
+  $("tnDetail").textContent=`已學會 ${ok}・需複習 ${re}・還沒勾 ${ws.length-ok-re}`+(ws.length&&ok+re===ws.length?"　今晚複習完成！":"");
+  $("tnSub").textContent=b?b.date+" 這一批・晚上 11:00 複習用":"";
+}
+function renderTonight(){
+  const b=latestBatch();let ws=batchWords(b);
+  renderTonightProg();
+  if(tnFilter!=="all")ws=ws.filter(w=>tnFilter==="none"?!stOf(w.k):stOf(w.k)===tnFilter);
+  $("tnList").innerHTML=ws.length?ws.map(card).join(""):`<div class="empty">${b?"這個篩選目前沒有單字。":"今天的單字還沒送達。"}</div>`;
+}
+
+/* ---------- bank ---------- */
+let bkN=30;
+function renderSrcOptions(){
+  const c=$("bkSrc").value||"all";
+  const ds=BATCHES.map(b=>b.date).sort().reverse();
+  const gs=[...new Set(BASE.map(w=>w.t))];
+  $("bkSrc").innerHTML=`<option value="all">全部來源</option><option value="daily">每日新字（全部）</option>`+ds.map(d=>`<option value="${esc(d)}">${esc(d)} 這批</option>`).join("")+gs.map(g=>`<option value="base:${esc(g)}">${esc(g)}</option>`).join("");
+  $("bkSrc").value=[...$("bkSrc").options].some(o=>o.value===c)?c:"all";
+}
+function bankList(){
+  const st=$("bkSt").value,src=$("bkSrc").value,q=$("bkQ").value.trim().toLowerCase();
+  return WORDS.filter(w=>{
+    const s=stOf(w.k);
+    if(st==="none"?s:st!=="all"&&s!==st)return false;
+    if(src==="daily"?!w.daily:src!=="all"&&w.src!==src)return false;
+    if(q&&!(w.w.toLowerCase().includes(q)||w.z.includes(q)))return false;
+    return true});
+}
+function renderBank(){
+  const l=bankList();
+  $("bkSub").textContent=`共 ${WORDS.length.toLocaleString()} 字・符合 ${l.length} 字`;
+  $("bkList").innerHTML=l.length?l.slice(0,bkN).map(card).join(""):`<div class="empty">沒有符合的單字。</div>`;
+  $("bkMore").classList.toggle("hide",l.length<=bkN);
+}
+
+/* ---------- practice ---------- */
+let pm="ctx",P=null;
+function scopeWords(){
+  const sc=$("pScope").value;
+  if(sc==="re")return WORDS.filter(w=>stOf(w.k)==="re");
+  if(sc==="today")return batchWords(latestBatch());
+  if(sc==="daily")return WORDS.filter(w=>w.daily);
+  if(sc==="notok")return WORDS.filter(w=>stOf(w.k)!=="ok");
+  return WORDS.slice();
+}
+function startPractice(){
+  const ws=scopeWords();
+  if(pm==="listen"||pm==="read"){
+    let pool=pm==="read"?ws.filter(w=>w.ex):ws;
+    if(!pool.length){P={q:[]};RQ=null;renderPractice();return}
+    const items=shuf(pool.slice()).slice(0,10).map(w=>pm==="read"?itRead(w):itListen(w));
+    $("pInfo").textContent=pm==="read"?"閱讀：讀英文句子，選出正確的中文意思。":"聽力：戴上耳機，先聽再選。可以按「慢速」再聽一次。";
+    P={q:items,rq:1};runQuiz("pBox",items,{doneText:"再來一輪",onDone:startPractice});return;
+  }
+  if(pm==="ctx"){
+    const q=shuf(ws.filter(w=>w.q)).slice(0,10);
+    $("pInfo").textContent=q.length?`本輪 ${q.length} 題多益情境題：看句子選對的字、詞性或搭配。答錯的字會標成需複習。`:"";
+    P={q,i:0,right:0,ans:null,wrong:[]};
+  }else if(pm==="srs"){
+    const now=Date.now();
+    const due=ws.filter(w=>ST[w.k]&&ST[w.k].l>0&&ST[w.k].d<=now).sort((a,b)=>ST[a.k].d-ST[b.k].d);
+    const fresh=ws.filter(w=>!ST[w.k]||!ST[w.k].l);
+    const q=due.slice(0,20).concat(fresh.slice(0,Math.max(0,20-due.length)));
+    $("pInfo").textContent=`到期待複習 ${due.length} 字，本輪 ${q.length} 字。記得的字隔 1、3、7、16 天再出現，忘記的 10 分鐘後再考；連續記得 4 次會自動標成已學會。`;
+    P={q,i:0,flip:false};
+  }else if(pm==="quiz"){
+    const q=shuf(ws.slice()).slice(0,10);
+    $("pInfo").textContent=`本輪 ${q.length} 題，答錯的字會自動標成需複習。`;
+    P={q,i:0,right:0,wrong:[]};
+  }else{
+    const q=shuf(ws.slice()).slice(0,30);
+    $("pInfo").textContent=`本輪 ${q.length} 張，先想意思再點卡片翻面。`;
+    P={q,i:0,flip:false};
+  }
+  renderPractice();
+}
+function quizItem(w){
+  const pool=shuf(WORDS.filter(x=>x.k!==w.k&&x.z!==w.z));
+  const same=pool.filter(x=>x.p.split("/")[0]===w.p.split("/")[0]);
+  const ds=(same.length>=3?same:pool).slice(0,3);
+  if(w.ex&&reW(w.w).test(w.ex)&&Math.random()<.5)return{type:"cloze",q:w.ex.replace(reW(w.w),"_____"),h:w.ez,opts:shuf([w,...ds]).map(x=>({k:x.k,t:x.w}))};
+  return{type:"e2z",q:w.w,h:w.p,opts:shuf([w,...ds]).map(x=>({k:x.k,t:x.z}))};
+}
+function renderPractice(){
+  const box=$("pBox");
+  if(P&&P.rq&&RQ){drawQuiz();return}
+  if(!P||!P.q.length){box.innerHTML=`<div class="empty">${pm==="read"?"閱讀題需要有例句的每日新字，請把範圍換成「今日這批」或「所有每日新字」。":pm==="ctx"?"情境題只有每日新字才有，請把範圍換成「今日這批」或「所有每日新字」。":$("pScope").value==="re"?"目前沒有需複習的單字，換個範圍試試。":"這個範圍沒有單字。"}</div>`;return}
+  if(P.i>=P.q.length){
+    const sc=pm==="ctx"||pm==="quiz";
+    box.innerHTML=`<div class="res">${sc?`<b>${P.right} / ${P.q.length}</b>答對題數`:`<b>${P.q.length}</b>本輪完成`}</div>${sc&&P.wrong.length?`<h3>答錯的字</h3>`+P.wrong.map(card).join(""):""}<button class="bok" style="width:100%;margin-top:12px;min-height:52px" data-again>再來一輪</button>`;return}
+  const w=P.q[P.i];
+  if(pm==="ctx"){
+    const q=w.q;
+    box.innerHTML=`<div class="qn"><span>${P.i+1} / ${P.q.length}</span><span>情境題</span></div><div class="qs">${esc(q.s)}</div>
+    <div class="opts">${q.o.map((o,i)=>`<button class="opt en ${P.ans!==null?(i===q.a?"good":P.ans===i?"bad":""):""}" data-ca="${i}">${esc(o)}</button>`).join("")}</div>
+    ${P.ans!==null?`<div class="why"><b>${P.ans===q.a?"答對了！":"正確答案："+esc(q.o[q.a])}</b> ${esc(q.y)}</div>`+card(w)+`<button class="bin" style="width:100%;min-height:52px" data-next>下一題</button>`:""}`;
+    return;
+  }
+  if(pm==="quiz"){
+    if(!P.cur||P.cur.w!==w)P.cur={w,...quizItem(w),ans:null};
+    const c=P.cur;
+    box.innerHTML=`<div class="qn"><span>${P.i+1} / ${P.q.length}</span><span>${c.type==="cloze"?"例句填空":"選出中文意思"}</span></div>
+    <div class="qs">${c.type==="e2z"?`<b style="font-size:26px" class="en">${esc(c.q)}</b> <span style="color:var(--mute)">${esc(c.h)}</span>`:`${esc(c.q)}<div class="ez">${esc(c.h)}</div>`}</div>
+    <div class="opts">${c.opts.map((o,i)=>`<button class="opt ${c.type==="cloze"?"en":""} ${c.ans!==null?(o.k===w.k?"good":c.ans===i?"bad":""):""}" data-qa="${i}">${esc(o.t)}</button>`).join("")}</div>
+    ${c.ans!==null?`<div style="margin-top:10px">${card(w)}</div><button class="bin" style="width:100%;min-height:52px" data-next>下一題</button>`:""}`;
+    return;
+  }
+  box.innerHTML=`<div class="qn"><span>${P.i+1} / ${P.q.length}</span><span>${stOf(w.k)==="re"?"需複習":stOf(w.k)==="ok"?"已學會":"未標記"}</span></div>
+  <div class="card3" data-flip><div class="w">${esc(w.w)}</div><div class="p">${w.ipa?esc(w.ipa)+"・":""}${esc(w.p)}</div>${P.flip?`<div class="z">${esc(w.z)}</div>${w.ex?`<div class="e">${esc(w.ex)}</div><div class="ee">${esc(w.ez)}</div>`:w.c?`<div class="e">${esc(w.c)}</div>`:""}${w.hk?`<div class="ee" style="margin-top:8px">記憶法：${esc(w.hk)}</div>`:""}`:`<div class="hint">先想中文意思，再點卡片翻面</div>`}</div>
+  ${pm==="srs"?`<div class="row2"><button class="bre" data-srs="0">忘了</button><button class="bok" data-srs="1">記得</button></div>`:`<div class="row3"><button class="bre" data-fc="re">需複習</button><button class="bgh" data-fc="skip">下一張</button><button class="bok" data-fc="ok">已學會</button></div>`}`;
+}
+
+/* ---------- grammar ---------- */
+let G=null,gTopic="全部";
+function renderGTopics(){const ts=["全部",...new Set(GQ.map(q=>q[0]))];$("gTopics").innerHTML=ts.map(t=>`<button class="chip ${t===gTopic?"on":""}" data-gt="${esc(t)}">${esc(t)}</button>`).join("")}
+function startGrammar(){const pool=GQ.filter(q=>gTopic==="全部"||q[0]===gTopic);const Pp=partner();G={q:shuf(pool.slice()).slice(0,10),i:0,right:0,ans:null,wrong:[],rm:[],hints:Pp&&Pp.D.r==="I"&&Pp.o.st>=1?Pp.o.st:0};renderGrammar()}
+function renderGrammar(){
+  const box=$("gBox");
+  if(!G){box.innerHTML=`<button class="bin" style="width:100%;min-height:56px;font-size:18px" data-gstart>開始測驗（${esc(gTopic)}）</button><p class="sync" style="margin-top:10px">題庫共 ${GQ.length} 題，涵蓋詞性、時態、主被動、不定詞與動名詞、分詞、關係代名詞、連接詞與介系詞、代名詞、比較、假設與倒裝、數量詞、對等連接詞、介系詞片語、分詞慣用語。每天新字的情境題在「練習 → 情境題」。</p>`;return}
+  if(G.i>=G.q.length){
+    let best=0;try{best=+localStorage.getItem("toeicGBest")||0;if(G.right>best)localStorage.setItem("toeicGBest",G.right)}catch(e){}
+    box.innerHTML=`<div class="res"><b>${G.right} / ${G.q.length}</b>答對題數・最佳紀錄 ${Math.max(best,G.right)}</div>${G.wrong.length?`<h3>錯題整理</h3>`+G.wrong.map(q=>`<div class="why"><div class="en">${esc(q[1].replace("___",q[2][q[3]]))}</div><div>${esc(q[0])}：${esc(q[4])}</div></div>`).join(""):""}<button class="bin" style="width:100%;margin-top:12px;min-height:52px" data-gstart>再測一輪</button>`;return}
+  const q=G.q[G.i];
+  box.innerHTML=`<div class="qn"><span>${G.i+1} / ${G.q.length}</span><span>${esc(q[0])}</span></div><div class="qs">${esc(q[1])}</div>
+  ${G.hints>0&&G.ans===null?`<div class="qtools"><button class="skillb ice" data-gice>冰霜提示（本輪剩 ${G.hints} 次）</button></div>`:""}
+  <div class="opts">${q[2].map((o,i)=>`<button class="opt en ${G.ans!==null?(i===q[3]?"good":G.ans===i?"bad":""):""}" data-ga="${i}" ${G.rm.includes(i)&&G.ans===null?"disabled style='opacity:.3'":""}>${esc(o)}</button>`).join("")}</div>
+  ${G.ans!==null?`<div class="why"><b>${G.ans===q[3]?"答對了！":"正確答案："+esc(q[2][q[3]])}</b> ${esc(q[4])}</div><button class="bin" style="width:100%;min-height:52px" data-gnext>下一題</button>`:""}`;
+}
+
+/* ---------- routing ---------- */
+const VIEWS=["dragon","dex","today","tonight","bank","practice","grammar"];
+const cur=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:"dragon"};
+function render(){
+  const v=cur();
+  VIEWS.forEach(x=>$("v-"+x).classList.toggle("hide",x!==v));
+  document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v||(v==="dex"&&b.dataset.v==="dragon")));
+  renderStats();
+  if(v==="dragon")renderDragon();else if(v==="dex")renderDex();else if(v==="today")renderToday();else if(v==="tonight")renderTonight();else if(v==="bank"){renderSrcOptions();renderBank()}
+  else if(v==="practice"){if(!P)startPractice();else renderPractice()}else{renderGTopics();renderGrammar()}
+}
+addEventListener("hashchange",render);
+
+document.addEventListener("click",e=>{
+  const t=e.target;
+  const nb=t.closest("#nav button");if(nb){location.hash=nb.dataset.v;return}
+  if(dragonClick(t))return;
+  const wd=t.closest(".wd[data-k]");
+  if(wd){
+    const k=wd.dataset.k;
+    if(t.closest("[data-say]")){speak(BYK.get(k).w);return}
+    if(t.closest("[data-self]")){if(COVER.has(k)){COVER.delete(k);REVEALED.delete(k)}else{COVER.add(k);REVEALED.delete(k)}patchRow(k);return}
+    if(t.closest("[data-reveal]")){REVEALED.add(k);patchRow(k);speak(BYK.get(k).w);return}
+    const j=t.closest("[data-judge]");if(j){COVER.delete(k);REVEALED.delete(k);setStatus(k,{s:j.dataset.judge});return}
+    const cb=t.closest("input[data-s]");if(cb){e.preventDefault();toggle(k,cb.dataset.s);return}
+    return;
+  }
+  const cv=t.closest("[data-cover]");
+  if(cv){const ks=[...document.querySelectorAll("#v-"+cur()+" .wd[data-k]")].map(x=>x.dataset.k);const all=ks.length&&ks.every(k=>COVER.has(k));ks.forEach(k=>{if(all)COVER.delete(k);else COVER.add(k);REVEALED.delete(k)});render();document.querySelectorAll("[data-cover]").forEach(b=>b.textContent=all?"全部遮住自測":"全部顯示答案");return}
+  const tmb=t.closest("[data-tm]");if(tmb){tm=tmb.dataset.tm;renderToday();return}
+  if(t.closest("[data-lsay]")){const w=batchWords(latestBatch())[L.i];if(w)speak(w.w);return}
+  const ls=t.closest("[data-ls]");if(ls){L.step=+ls.dataset.ls;L.ans=null;renderToday();return}
+  const la=t.closest("[data-la]");if(la&&L.ans===null){L.ans=+la.dataset.la;const w=batchWords(latestBatch())[L.i];if(L.ans!==w.q.a)setStatus(w.k,{s:"re",wr:((ST[w.k]||{}).wr||0)+1});else feed("p5","c:"+w.k,5);renderToday();return}
+  const lm=t.closest("[data-lm]");if(lm){const w=batchWords(latestBatch())[L.i];setStatus(w.k,{s:lm.dataset.lm});learnGo(1);return}
+  const ln=t.closest("[data-lnav]");if(ln){learnGo(+ln.dataset.lnav);return}
+  const tf=t.closest("[data-tf]");if(tf){tnFilter=tf.dataset.tf;document.querySelectorAll("[data-tf]").forEach(b=>b.classList.toggle("on",b===tf));renderTonight();return}
+  if(t.closest("#bkMore")){bkN+=30;renderBank();return}
+  const pmb=t.closest("[data-pm]");if(pmb){pm=pmb.dataset.pm;document.querySelectorAll("[data-pm]").forEach(b=>b.classList.toggle("on",b===pmb));startPractice();return}
+  if(t.closest("[data-again]")){startPractice();return}
+  if(t.closest("[data-flip]")){P.flip=!P.flip;if(P.flip)speak(P.q[P.i].w);renderPractice();return}
+  const fc=t.closest("[data-fc]");if(fc){const w=P.q[P.i];if(fc.dataset.fc!=="skip")setStatus(w.k,{s:fc.dataset.fc});P.i++;P.flip=false;renderPractice();return}
+  const sr=t.closest("[data-srs]");if(sr){const w=P.q[P.i],o=ST[w.k]||{l:0},now=Date.now();
+    if(sr.dataset.srs==="1"){const l=Math.min(5,(o.l||0)+1);feed("v","s:"+w.k,2);setStatus(w.k,{l,d:now+IV[l],...(l>=4?{s:"ok"}:{})})}
+    else{setStatus(w.k,{l:1,d:now+IV[1],s:"re",wr:(o.wr||0)+1});P.q.push(w)}
+    P.i++;P.flip=false;renderPractice();return}
+  const ca=t.closest("[data-ca]");if(ca&&P.ans===null){const w=P.q[P.i];P.ans=+ca.dataset.ca;if(P.ans===w.q.a){P.right++;feed("p5","c:"+w.k,5)}else{P.wrong.push(w);setStatus(w.k,{s:"re",wr:((ST[w.k]||{}).wr||0)+1})}speak(w.w);renderPractice();return}
+  const qa=t.closest("[data-qa]");if(qa&&P.cur&&P.cur.ans===null){const i=+qa.dataset.qa,w=P.q[P.i],ok=P.cur.opts[i].k===w.k,o=ST[w.k]||{l:0},now=Date.now();P.cur.ans=i;
+    if(ok){P.right++;feed("v","v:"+w.k,o.l>0?2:3);const l=Math.min(5,(o.l||0)+1);setStatus(w.k,{l,d:now+IV[l]})}else{P.wrong.push(w);setStatus(w.k,{l:1,d:now+IV[1],s:"re",wr:(o.wr||0)+1})}comboHit("v",ok);
+    speak(w.w);renderPractice();return}
+  if(t.closest("[data-next]")){P.i++;P.cur=null;P.ans=null;renderPractice();return}
+  const gt=t.closest("[data-gt]");if(gt){gTopic=gt.dataset.gt;G=null;renderGTopics();renderGrammar();return}
+  if(t.closest("[data-gstart]")){startGrammar();return}
+  const ga=t.closest("[data-ga]");if(ga&&G.ans===null){G.ans=+ga.dataset.ga;const q=G.q[G.i];if(G.ans===q[3]){G.right++;feed("g","g:"+GQ.indexOf(q),5)}else G.wrong.push(q);renderGrammar();return}
+  if(t.closest("[data-gnext]")){G.i++;G.ans=null;G.rm=[];renderGrammar();return}
+  if(t.closest("[data-gice]")){const q=G.q[G.i];const wr=[0,1,2,3].filter(j=>j!==q[3]&&!G.rm.includes(j));if(wr.length>1){G.rm.push(wr[Math.floor(Math.random()*wr.length)]);G.hints--}renderGrammar();return}
+});
+$("bkSt").onchange=()=>{bkN=30;renderBank()};$("bkSrc").onchange=()=>{bkN=30;renderBank()};
+let qT;$("bkQ").oninput=()=>{clearTimeout(qT);qT=setTimeout(()=>{bkN=30;renderBank()},200)};
+$("pScope").onchange=startPractice;
+
+/* ================= 龍族學院 TOEIC Dragon Academy ================= */
+const RACE={
+ F:{n:"火焰龍族",en:"Vocabulary",d:"商務單字",feed:"單字題",fx:"flame",col:"#ff6a3d",skill:"單字題連續答對 5 題，額外獲得養分（幼龍 +2、成長期起 +3）"},
+ I:{n:"冰霜龍族",en:"Grammar",d:"文法與 Part 5",feed:"文法與情境題",fx:"snow",col:"#5fd4ff",skill:"文法測驗每輪可用冰霜提示刪去一個錯誤選項（幼龍 1 次，每升一階多 1 次）"},
+ T:{n:"雷電龍族",en:"Listening",d:"聽力",feed:"聽力題",fx:"bolt",col:"#ffd84a",skill:"聽力題連續答對 3 題，額外 +3 養分"},
+ J:{n:"翡翠龍族",en:"Reading",d:"閱讀",feed:"閱讀題",fx:"leaf",col:"#46e08a",skill:"閱讀題答對額外 +1 養分，並可使用關鍵字提示"},
+ S:{n:"星空龍族",en:"Mastery",d:"綜合能力",feed:"所有題型",fx:"star",col:"#b08cff",skill:"所有題型的養分 ×1.2"}
+};
+const RAR={N:{n:"普通",c:"#9aa6c4"},R:{n:"稀有",c:"#4fa8ff"},SR:{n:"史詩",c:"#b77bff"},SSR:{n:"傳說",c:"#ffb83f"},UR:{n:"神話",c:"#ff5c86"}};
+const STAGE=["龍蛋","幼龍","成長期","成年龍","覺醒龍"];
+const TH=[0,100,300,600,1000];
+const DRAW=`F01|炭焰龍|Cinderling|N|餘燼|餘燼連擊|誕生於辦公室壁爐的小火龍，每學會一個新字，尾巴的火苗就旺一點。|v:30
+F02|紅印龍|Sealflare|N|火漆|火漆烙印|替古代商會蓋火漆印的信使龍，只認得拼寫正確的單字。|learned:30
+F03|燭芯龍|Wickling|N|燭火|燭光專注|陪人在加班深夜讀書的小龍，燭光照亮每一張單字卡。|topic:辦公室・人事・會議:40
+F04|帳簿焰龍|Ledgerblaze|R|金焰|結算之焰|守護商會帳本的龍，鱗片上刻著一行行收支數字。|topic:財務・銷售・行銷:50
+F05|熔金龍|Goldmelt|R|熔金|熔金加成|能把礦石熔成金幣的商人之龍，最愛 revenue 和 profit 這類字。|learned:200
+F06|烽火貨運龍|Beaconfreight|R|烽火|烽火傳訊|沿著古老商道點燃烽火，替貨運隊指引方向。|topic:採購・物流・製造:60
+F07|鍛鐵總裁龍|Forgelord|SR|鍛鐵|千錘百鍊|統領鍛造工坊的龍，說話只用最精準的正式商務用語。|v:800
+F08|熾翼行銷龍|Blazewing Herald|SR|熾焰|熾翼宣傳|揮動熾熱雙翼，就能讓整座城市看見新產品發表。|learned:600
+F09|熔岩契約龍|Magma Covenant|SSR|熔岩|熔岩契約|以熔岩封印每一份合約，違約者會被灼熱的條款纏身。|learned:1200
+F10|鳳焰帝龍|Phoenix Sovereign|SSR|鳳焰|浴火重生|浴火重生的龍帝，傳說學會兩千字的人才能讓牠展翅。|learned:2000
+I01|霜晶龍|Frostling|N|霜晶|冰霜提示|由第一片完美冰晶孕育而生，能看穿句子的結構。|g:10
+I02|雪片詞性龍|Flakeform|N|雪片|雪片辨形|每片鱗都是不同形狀的雪花，就像名詞、動詞、形容詞各有樣子。|g:20
+I03|冰柱時態龍|Iciclock|N|冰柱|時之冰柱|冰柱一滴一滴往下長，記錄著過去、現在與未來。|g:50
+I04|寒霧介系龍|Mistlink|R|寒霧|霧中指引|在霧中連結萬物的龍，at、on、in 是牠的三條霧路。|g:100
+I05|霜語連接龍|Frostbridge|R|霜橋|冰橋連結|能用冰搭起橋，把兩個句子穩穩連在一起。|g:160
+I06|稜晶分詞龍|Prismwing|R|稜晶|稜鏡折射|翅膀像稜鏡，能把一個動詞折射成 V-ing 和 p.p.。|days:7
+I07|極光句型龍|Aurorasyntax|SR|極光|極光秩序|在極光下排列星星的龍，任何句型在牠眼中都有規律。|g:300
+I08|冰河倒裝龍|Glacier Inverso|SR|冰河|冰河倒轉|能讓冰河倒流的古龍，最擅長 Should you… 這類倒裝句。|tasks:40
+I09|永凍賢者龍|Permafrost Sage|SSR|永凍|永凍之律|沉睡在永凍層的賢者，記得每一條文法規則。|g:500
+I10|白銀冰后龍|Silver Frost Empress|SSR|白銀|冰后裁決|冰原的女王，只有文法幾乎零失誤的人才能見到她。|g:800
+T01|雷鳴龍|Rumbleling|N|雷鳴|雷鳴連鎖|耳朵特別大的小雷龍，再小的聲音也聽得見。|l:10
+T02|靜電龍|Staticub|N|靜電|靜電感應|一聽到英文就全身起靜電，越聽越有精神。|l:20
+T03|迴聲龍|Echowyrm|N|迴聲|迴聲複誦|住在山谷裡，會把聽到的句子一字不差地唸回來。|l:50
+T04|雷鼓龍|Drumthunder|R|雷鼓|雷鼓節奏|用胸口的雷鼓打出英文的節奏與重音。|l:100
+T05|電弧龍|Arcline|R|電弧|電弧反應|能在問句和回答之間拉出電弧，瞬間找到正確回應。|l:160
+T06|風暴廣播龍|Stormcaster|R|風暴|風暴廣播|在機場和車站上空盤旋，播報每一則廣播。|days:10
+T07|霹靂對話龍|Thunderchat|SR|霹靂|霹靂對話|能同時聽懂三個人的對話，Part 3 是牠的主場。|l:300
+T08|雷光速聽龍|Flashhear|SR|雷光|光速聽解|聽力比光還快，再快的語速都跟得上。|l:450
+T09|雷神號角龍|Thunderhorn|SSR|雷神|雷神號角|吹響號角就能召喚雷雨，聲音傳遍整片大陸。|l:700
+T10|天雷審判龍|Heavenstrike|UR|天雷|天雷審判|傳說中的雷之神龍，只有聽力達到頂尖的人才能喚醒。|l:1000
+J01|翡翠芽龍|Jadesprout|N|新芽|森林之眼|從翡翠種子發芽的小龍，喜歡在字裡行間曬太陽。|r:10
+J02|葉信龍|Leafmail|N|葉信|葉脈速讀|用樹葉寫 email 的郵差龍，每封信都準時送達。|r:20
+J03|苔紋公告龍|Mossnotice|N|青苔|苔紋公告|背上的苔紋會浮現最新公告，是城鎮的布告欄。|r:50
+J04|藤蔓廣告龍|Vineposter|R|藤蔓|藤蔓聚焦|由藤蔓纏成的招牌龍，一眼就能抓到廣告重點。|r:100
+J05|古卷龍|Scrollwood|R|古卷|古卷翻閱|守護森林圖書館的龍，翻書的速度比風還快。|r:160
+J06|森語龍|Forestspeak|R|森語|森林低語|聽得懂樹木交談，能從長文章裡找出真正的意思。|tasks:20
+J07|碧玉書院龍|Jade Scholar|SR|碧玉|書院解讀|主持碧玉書院的院長，Part 7 的長篇閱讀難不倒牠。|r:300
+J08|千年樹靈龍|Elderbark|SR|樹靈|年輪記憶|與千年古樹共生，枝幹上刻滿了故事。|r:450
+J09|翠晶賢者龍|Emerald Oracle|SSR|翠晶|翠晶預見|透過翠晶預見文章的結論，總能一眼找到答案。|r:700
+J10|世界樹守護龍|Yggdrasil Warden|SSR|世界樹|世界樹庇護|守護世界樹的巨龍，只有培育過許多成年龍的人才能遇見。|adult:5
+S01|星塵龍|Stardustling|N|星塵|星辰共鳴|由星塵聚成的小龍，什麼題型都想試試看。|days:2
+S02|流星龍|Meteorkit|N|流星|流星許願|每天劃過夜空一次，提醒你今天也要學習。|days:3
+S03|月牙龍|Crescentail|N|月牙|月光守護|尾巴是一彎月牙，完成任務時會發出銀光。|tasks:10
+S04|星座龍|Constella|R|星座|星座連線|鱗片排成星座圖，象徵各種能力連成一線。|adult:1
+S05|銀河龍|Milkyway|R|銀河|銀河流轉|身上流動著銀河，每多學習一天就多一顆星。|days:14
+S06|極光星龍|Aurorastar|R|極光|極光閃耀|出現在北方天空的星龍，象徵學會的字越來越多。|learned:900
+S07|星環龍|Ringstar|SR|星環|星環守護|環繞著星環的龍，代表聽、讀與字彙融會貫通。|adult:3
+S08|彗星龍|Cometblade|SR|彗星|彗星衝擊|拖著長長彗尾的戰鬥之龍，第一次擊敗 BOSS 時現身。|boss:1
+S09|虛空星神龍|Void Astral|UR|虛空|虛空星輝|統治虛空的星神，只追隨擊敗五大 BOSS 的勇者。|boss:5
+S10|創世龍|Genesis|UR|創世|創世之光|一切龍族的起源，收集其他 49 隻龍之後才會甦醒。|collect:49`;
+const HUE={F:[14,355,28,42,48,20,8,32,2,38],I:[195,210,185,200,222,175,232,190,205,215],T:[52,265,45,282,58,250,48,272,55,292],J:[112,136,95,150,126,162,142,100,156,122],S:[246,266,230,286,256,302,240,276,250,312]};
+const SAT=[72,64,78,66,74,60,80,68,76,64],LIG=[50,44,56,42,52,46,48,40,54,46],ACC=[40,180,30,150,60,200,90,120,20,160];
+const RK=["F","I","T","J","S"];
+const DRAGONS=DRAW.trim().split("\n").map(l=>{
+  const[id,name,en,rar,attr,skill,story,un]=l.split("|");
+  const r=id[0],k=+id.slice(1)-1,ri=RK.indexOf(r),h=HUE[r][k],s=SAT[k],L=LIG[k],ac=(h+ACC[k])%360;
+  const c={m:`hsl(${h},${s}%,${L}%)`,d:`hsl(${h},${s}%,${Math.max(14,L-20)}%)`,l:`hsl(${h},${s}%,${Math.min(80,L+16)}%)`,b:`hsl(${(h+18)%360},${s-22}%,${Math.min(86,L+30)}%)`,a:`hsl(${ac},95%,62%)`};
+  const g={body:(k+ri)%5,horn:(k*2+ri)%6,wing:(k*3+ri+1)%5,tail:(k+2*ri)%5,pat:(k*7+ri)%5,spk:(k+ri*3)%4,eye:(k+ri)%3};
+  if((rar==="SSR"||rar==="UR")&&!g.wing)g.wing=4;
+  const p=un.split(":");const u=p[0]==="topic"?{t:"topic",g:p[1],n:+p[2]}:{t:p[0],n:+p[1]};
+  return{id,name,en,r,rar,attr,skill,story,u,c,g,starter:k===0};
+});
+const DBY=Object.fromEntries(DRAGONS.map(d=>[d.id,d]));
+
+/* ---------- 繪製 ---------- */
+let UID=0;
+function rnd(seed){let s=seed>>>0||1;return()=>(s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296}
+const seedOf=id=>[...id].reduce((a,ch)=>(a*31+ch.charCodeAt(0))>>>0,7);
+const starPts=(cx,cy,R,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R;return(cx+q*Math.cos(a)).toFixed(1)+","+(cy+q*Math.sin(a)).toFixed(1)}).join(" ");
+function particle(fx,c,R){
+  if(fx==="flame")return`<path d="M0,4 C-4,0 -3,-6 0,-11 C2,-7 5,-4 3,0 C2.5,3 1.5,4 0,4Z" fill="${c.a}"/>`;
+  if(fx==="snow")return`<path d="M-5,0 L5,0 M-2.5,-4.3 L2.5,4.3 M-2.5,4.3 L2.5,-4.3" stroke="#dff6ff" stroke-width="1.4" stroke-linecap="round"/>`;
+  if(fx==="bolt")return`<path d="M1,-8 L-3,0 L1,0 L-2,8 L5,-2 L1,-2 L4,-8Z" fill="${c.a}"/>`;
+  if(fx==="leaf")return`<ellipse rx="5" ry="2.3" fill="${c.a}" transform="rotate(${Math.round(R()*360)})"/>`;
+  return`<path d="M0,-6 L1.5,-1.5 L6,0 L1.5,1.5 L0,6 L-1.5,1.5 L-6,0 L-1.5,-1.5Z" fill="#fff4c4"/>`;
+}
+function auraSVG(D,stage,u){
+  const R=rnd(seedOf(D.id)+11),fx=RACE[D.r].fx;
+  let n={N:0,R:2,SR:4,SSR:6,UR:8}[D.rar]+(stage===4?6:0);if(stage>0&&stage<3)n=Math.floor(n/2);
+  let s="";for(let i=0;i<n;i++){const x=18+R()*164,y=16+R()*150,sc=(.8+R()*.8).toFixed(2);s+=`<g class="pt" style="animation-delay:${(R()*3).toFixed(2)}s" transform="translate(${x.toFixed(1)},${y.toFixed(1)}) scale(${sc})">${particle(fx,D.c,R)}</g>`}
+  return s;
+}
+function defsSVG(D,u){const c=D.c;return`<defs>
+<radialGradient id="${u}bg" cx="42%" cy="28%" r="78%"><stop offset="0" stop-color="${c.l}"/><stop offset=".45" stop-color="${c.m}"/><stop offset="1" stop-color="${c.d}"/></radialGradient>
+<radialGradient id="${u}hl" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="${c.a}" stop-opacity=".45"/><stop offset="1" stop-color="${c.a}" stop-opacity="0"/></radialGradient>
+<filter id="${u}gl" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<filter id="${u}s"><feFlood flood-color="#26304d"/><feComposite in2="SourceAlpha" operator="in"/></filter></defs>`}
+function eggSVG(D,u,crack){
+  const c=D.c,g=D.g,R=rnd(seedOf(D.id)+3);let p="";
+  if(g.pat===0)p=`<path d="M50,100 L65,92 L80,104 L95,92 L110,104 L125,92 L140,104 L155,96" stroke="${c.a}" stroke-width="5" fill="none" opacity=".75"/><path d="M50,134 L65,126 L80,138 L95,126 L110,138 L125,126 L140,138 L155,130" stroke="${c.d}" stroke-width="4" fill="none" opacity=".7"/>`;
+  else if(g.pat===1){for(let i=0;i<11;i++)p+=`<circle cx="${(62+R()*76).toFixed(1)}" cy="${(64+R()*96).toFixed(1)}" r="${(3+R()*6).toFixed(1)}" fill="${i%3?c.a:c.d}" opacity=".6"/>`}
+  else if(g.pat===2)p=`<path d="M100,114 m-26,0 a26,26 0 1,1 52,0 a17,17 0 1,1 -34,0 a8,8 0 1,1 16,0" stroke="${c.a}" stroke-width="4" fill="none" opacity=".75"/>`;
+  else if(g.pat===3){const gl=["M-4,-5 L4,5 M-4,5 L4,-5","M0,-6 L0,6 M-5,0 L5,0","M-5,4 L0,-5 L5,4Z"];for(let i=0;i<7;i++){const a=i/7*Math.PI*2;p+=`<path transform="translate(${(100+30*Math.cos(a)).toFixed(1)},${(116+38*Math.sin(a)).toFixed(1)})" d="${gl[i%3]}" stroke="${c.a}" stroke-width="1.8" fill="none" filter="url(#${u}gl)"/>`}}
+  else{for(let y=70;y<170;y+=11)for(let x=56;x<150;x+=12)p+=`<path d="M${x+(y%22?6:0)-5},${y} a5,5 0 0 0 10,0" stroke="${c.d}" stroke-opacity=".45" fill="none"/>`}
+  let ck="";
+  if(crack>=1)ck+=`<path d="M84,74 L92,84 L86,92 L96,102" stroke="#0a0e1a" stroke-width="2.2" fill="none" stroke-linejoin="round"/>`;
+  if(crack>=2)ck+=`<path d="M118,96 L110,106 L118,114 L108,124" stroke="#0a0e1a" stroke-width="2.2" fill="none" stroke-linejoin="round"/>`;
+  if(crack>=3)ck+=`<path d="M70,120 L80,126 L76,136 L88,140" stroke="#0a0e1a" stroke-width="2.2" fill="none"/><path d="M92,84 L104,80" stroke="${c.a}" stroke-width="2" filter="url(#${u}gl)"/>`;
+  return`<ellipse cx="100" cy="172" rx="42" ry="7" fill="#000" opacity=".35"/>
+  <clipPath id="${u}ec"><ellipse cx="100" cy="112" rx="44" ry="57"/></clipPath>
+  <g class="wob"><ellipse cx="100" cy="112" rx="44" ry="57" fill="url(#${u}bg)" stroke="${c.d}" stroke-width="2"/>
+  <g clip-path="url(#${u}ec)">${p}</g>${ck}
+  <ellipse cx="84" cy="84" rx="10" ry="16" fill="#fff" opacity=".22" transform="rotate(-20 84 84)"/></g>`;
+}
+function wingSVG(t,c,u,back){
+  const f=back?c.d:c.m,st=c.d,op=back?' opacity=".92"':"";
+  if(t===1)return`<path d="M0,0 C-6,-30 -20,-55 -34,-74 L-30,-50 L-50,-64 L-43,-38 L-64,-46 L-51,-21 L-68,-18 C-42,-4 -18,3 0,0Z" fill="${f}" stroke="${st}" stroke-width="1.5"${op}/><path d="M0,0 L-34,-74 M0,0 L-50,-64 M0,0 L-64,-46 M0,0 L-68,-18" stroke="${st}" stroke-width="2" fill="none"${op}/>`;
+  if(t===2){let s="";for(let i=0;i<6;i++)s+=`<ellipse cx="-30" cy="0" rx="33" ry="7.5" transform="rotate(${18+i*17})" fill="${i%2?c.l:f}" stroke="${st}" stroke-width="1"${op}/>`;return s}
+  if(t===3)return[["-18,-74","-6,-30"],["-46,-62","-14,-24"],["-66,-34","-18,-10"],["-64,-8","-14,-2"]].map(([p,q])=>`<path d="M0,0 L${p} L${q}Z" fill="${back?c.d:c.a}" fill-opacity=".78" stroke="${c.l}" stroke-width="1"${op}/>`).join("");
+  if(t===4)return`<path d="M0,0 C-6,-30 -20,-55 -34,-74 C-36,-52 -50,-60 -64,-46 C-56,-32 -66,-24 -68,-18 C-42,-4 -18,3 0,0Z" fill="${c.a}" fill-opacity="${back?.16:.3}" stroke="${c.a}" stroke-width="2" filter="url(#${u}gl)"/>`;
+  return"";
+}
+function tipSVG(t,c,u){
+  if(t===0)return`<path d="M0,6 L-10,-6 L0,-22 L10,-6Z" fill="${c.d}" stroke="${c.a}" stroke-width="1.2"/>`;
+  if(t===1)return`<path d="M0,6 C-12,-2 -8,-16 0,-30 C3,-20 12,-12 8,-1 C6,4 3,6 0,6Z" fill="${c.a}" filter="url(#${u}gl)"/>`;
+  if(t===2)return`<path d="M-6,4 L-5,-16 L0,-28 L5,-16 L6,4Z" fill="${c.a}" fill-opacity=".85" stroke="${c.l}"/><path d="M5,0 L14,-12 L9,2Z" fill="${c.a}" fill-opacity=".7"/>`;
+  if(t===3)return`<path d="M0,6 C-13,-6 -9,-22 0,-30 C9,-22 13,-6 0,6Z" fill="${c.a}"/><path d="M0,4 L0,-26" stroke="${c.d}" stroke-width="1.2"/>`;
+  return`<polygon points="${starPts(0,-11,11,4.5)}" fill="${c.a}" filter="url(#${u}gl)"/>`;
+}
+function hornSVG(t,c,u,hx,hy){
+  const f=`fill="${c.l}" stroke="${c.d}" stroke-width="1"`;
+  if(t===0)return`<path d="M0,0 L-5,-16 L5,-2Z" ${f}/><path d="M9,1 L6,-13 L14,0Z" ${f}/>`;
+  if(t===1)return`<path d="M2,0 C-8,-8 -22,-12 -36,-6 C-22,-16 -8,-16 6,-6Z" ${f}/><path d="M10,0 C2,-8 -10,-14 -22,-12 C-10,-18 2,-14 12,-4Z" ${f}/>`;
+  if(t===2)return`<path d="M0,0 L-6,-17 L-15,-24 M-6,-17 L-3,-28 M-3,-8 L5,-15 M8,1 L6,-12 L12,-20" stroke="${c.l}" stroke-width="3" stroke-linecap="round" fill="none"/>`;
+  if(t===3)return`<circle cx="0" cy="2" r="3" fill="${c.d}"/><circle cx="8" cy="3" r="2.6" fill="${c.d}"/>`;
+  if(t===4)return`<path d="M0,0 C-12,-6 -18,6 -11,12 C-6,16 0,10 -4,6" stroke="${c.l}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
+  return`<path d="M-6,0 L-8,-16 L-2,-4Z M0,0 L1,-22 L5,-2Z M6,1 L11,-15 L10,2Z" fill="${c.a}" fill-opacity=".92" stroke="${c.l}" stroke-width=".8" filter="url(#${u}gl)"/>`;
+}
+function dragonBody(D,stage,u){
+  const c=D.c,g=D.g,R=rnd(seedOf(D.id));
+  const[cx,cy,rx,ry]=[[100,140,42,31],[98,142,36,24],[94,148,42,19],[100,136,34,27],[100,138,45,33]][g.body];
+  const[hx,hy]=[[cx+40,cy-62],[cx+46,cy-74],[cx+56,cy-42],[cx+40,cy-58],[cx+36,cy-58]][g.body];
+  const NW=[20,15,17,18,24][g.body],SC=[0,.72,.87,1,1.04][stage],HS=[0,1.38,1.12,1,1][stage],WSC=[0,.45,.78,1,1.08][stage];
+  let o="";
+  if(stage===4||D.rar==="UR")o+=`<circle cx="100" cy="104" r="80" fill="url(#${u}hl)"/>`;
+  if(stage===4)o+=`<ellipse cx="100" cy="178" rx="70" ry="9" fill="none" stroke="${c.a}" stroke-opacity=".6" stroke-width="2" filter="url(#${u}gl)"/>`;
+  o+=`<ellipse cx="100" cy="179" rx="62" ry="7" fill="#000" opacity=".35"/>`;
+  o+=`<g transform="translate(100,178) scale(${SC}) translate(-100,-178)">`;
+  const W=[cx+rx*.12,cy-ry*.72];
+  if(g.wing)o+=`<g transform="translate(${W[0]-12},${W[1]+2}) scale(${(WSC*.9).toFixed(2)}) rotate(-18)">${wingSVG(g.wing,c,u,1)}</g>`;
+  const S=[cx-rx+8,cy+10],long=g.body===2,E=long?[S[0]-66,S[1]-36]:[S[0]-48,S[1]-30];
+  const tp=long?`M${S} C${S[0]-40},${S[1]+30} ${S[0]-78},${S[1]+12} ${E}`:`M${S} C${S[0]-30},${S[1]+22} ${S[0]-58},${S[1]+6} ${E}`;
+  o+=`<path d="${tp}" stroke="${c.d}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="${tp}" stroke="${c.m}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+  o+=`<g transform="translate(${E}) rotate(-12)">${tipSVG(g.tail,c,u)}</g>`;
+  o+=`<ellipse cx="${cx-rx*.45}" cy="${cy+ry*.55}" rx="13" ry="${(ry*.6).toFixed(1)}" fill="${c.m}" stroke="${c.d}" stroke-width="1.5"/><ellipse cx="${cx-rx*.45+5}" cy="${cy+ry+5}" rx="12" ry="5" fill="${c.d}"/>`;
+  o+=`<clipPath id="${u}bc"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath>`;
+  o+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${u}bg)" stroke="${c.d}" stroke-width="1.5"/>`;
+  let p="";
+  if(g.pat===0){for(let i=0;i<6;i++)p+=`<path d="M${cx-rx+i*rx*.38},${cy-ry} l${-ry*.5},${ry*2}" stroke="${c.d}" stroke-width="5" stroke-opacity=".45"/>`}
+  else if(g.pat===1){for(let i=0;i<9;i++)p+=`<circle cx="${(cx+(R()*2-1)*rx*.8).toFixed(1)}" cy="${(cy-ry*.2+(R()*2-1)*ry*.6).toFixed(1)}" r="${(2+R()*4).toFixed(1)}" fill="${c.a}" opacity=".55"/>`}
+  else if(g.pat===2){const gl=["M0,-4 L0,4 M-3,0 L3,0","M-3,-3 L3,3 M-3,3 L3,-3","M-3,3 L0,-4 L3,3"];for(let i=0;i<6;i++)p+=`<path transform="translate(${(cx+(R()*2-1)*rx*.7).toFixed(1)},${(cy-ry*.3+(R()*2-1)*ry*.5).toFixed(1)})" d="${gl[i%3]}" stroke="${c.a}" stroke-width="1.6" fill="none"/>`;p=`<g filter="url(#${u}gl)">${p}</g>`}
+  else if(g.pat===3){for(let y=cy-ry;y<cy+ry;y+=7)for(let x=cx-rx;x<cx+rx;x+=9)p+=`<path d="M${x+((y-cy+ry)%14?4.5:0)-4},${y} a4,4 0 0 0 8,0" stroke="${c.d}" stroke-opacity=".35" fill="none"/>`}
+  else p=`<ellipse cx="${cx-rx*.2}" cy="${cy-ry*.9}" rx="${rx*.9}" ry="${ry*.45}" fill="none" stroke="${c.a}" stroke-width="5" stroke-opacity=".4"/><ellipse cx="${cx-rx*.3}" cy="${cy-ry*.45}" rx="${rx*.95}" ry="${ry*.4}" fill="none" stroke="${c.a}" stroke-width="3" stroke-opacity=".3"/>`;
+  o+=`<g clip-path="url(#${u}bc)" ${stage===4?`filter="url(#${u}gl)"`:""}>${p}</g>`;
+  o+=`<ellipse cx="${cx+rx*.28}" cy="${cy+ry*.3}" rx="${rx*.5}" ry="${ry*.6}" fill="${c.b}" opacity=".9"/>`;
+  for(let i=1;i<4;i++)o+=`<path d="M${cx+rx*.28-rx*.42},${cy+ry*.3-ry*.55+i*ry*.28} q${rx*.42},${ry*.12} ${rx*.84},0" stroke="${c.d}" stroke-opacity=".25" fill="none"/>`;
+  if(g.body===4)for(let i=0;i<3;i++){const a=Math.PI*(1.22+i*.18),x=cx+rx*.9*Math.cos(a),y=cy+ry*.9*Math.sin(a);o+=`<path d="M${(x-9).toFixed(1)},${y.toFixed(1)} a9,7 0 0 1 18,0Z" fill="${c.d}"/>`}
+  if(g.spk&&stage>=2)for(let i=0;i<5;i++){const a=Math.PI*(1.15+i*.13),x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a),nx=Math.cos(a),ny=Math.sin(a),tx=-ny,ty=nx;
+    const b1=`${(x+tx*4).toFixed(1)},${(y+ty*4).toFixed(1)}`,b2=`${(x-tx*4).toFixed(1)},${(y-ty*4).toFixed(1)}`,tip=`${(x+nx*11).toFixed(1)},${(y+ny*11).toFixed(1)}`;
+    o+=g.spk===1?`<path d="M${b1} L${tip} L${b2}Z" fill="${c.d}"/>`:g.spk===2?`<path d="M${b1} Q${tip} ${b2}Z" fill="${c.a}" fill-opacity=".8"/>`:`<path d="M${b1} L${tip} L${b2}Z" fill="${c.a}" fill-opacity=".85" stroke="${c.l}" stroke-width=".6"/>`}
+  if(g.wing)o+=`<g transform="translate(${W[0]},${W[1]}) scale(${WSC}) rotate(-6)">${wingSVG(g.wing,c,u,0)}</g>`;
+  const N0=[cx+rx*.5,cy-ry*.55],H=[hx-6,hy+8],Q=[N0[0]+14,(N0[1]+H[1])/2+6];
+  o+=`<path d="M${N0} Q${Q} ${H}" stroke="${c.d}" stroke-width="${NW+3}" stroke-linecap="round" fill="none"/><path d="M${N0} Q${Q} ${H}" stroke="${c.m}" stroke-width="${NW}" stroke-linecap="round" fill="none"/><path d="M${N0[0]+4},${N0[1]+3} Q${Q[0]+4},${Q[1]+3} ${H[0]+4},${H[1]+4}" stroke="${c.b}" stroke-width="${(NW*.38).toFixed(1)}" stroke-linecap="round" fill="none" opacity=".75"/>`;
+  if(g.body!==3)o+=`<path d="M${cx+rx*.45},${cy+ry*.2} L${cx+rx*.5},${cy+ry+3}" stroke="${c.d}" stroke-width="12" stroke-linecap="round"/><path d="M${cx+rx*.45},${cy+ry*.2} L${cx+rx*.5},${cy+ry+3}" stroke="${c.m}" stroke-width="8" stroke-linecap="round"/><ellipse cx="${cx+rx*.5+4}" cy="${cy+ry+6}" rx="10" ry="4.5" fill="${c.d}"/>`;
+  let hd=`<path d="M${hx-12},${hy-4} L${hx-27},${hy-13} L${hx-14},${hy+4}Z" fill="${c.d}"/>`;
+  hd+=`<g transform="translate(${hx-6},${hy-11}) scale(${stage===1?.45:stage===2?.75:1})">${hornSVG(g.horn,c,u)}</g>`;
+  hd+=`<ellipse cx="${hx}" cy="${hy}" rx="19" ry="15" fill="url(#${u}bg)" stroke="${c.d}" stroke-width="1.5"/><ellipse cx="${hx+15}" cy="${hy+5}" rx="14" ry="9" fill="${c.m}" stroke="${c.d}" stroke-width="1.5"/>`;
+  if(g.horn===3)hd+=`<path d="M${hx+18},${hy-2} L${hx+24},${hy-18} L${hx+27},${hy-1}Z" fill="${c.l}" stroke="${c.d}" stroke-width="1"/>`;
+  hd+=`<path d="M${hx+4},${hy+9} Q${hx+18},${hy+13} ${hx+28},${hy+7}" stroke="${c.d}" stroke-width="1.6" fill="none"/><circle cx="${hx+25}" cy="${hy+1}" r="1.6" fill="${c.d}"/>`;
+  hd+=`<path d="M${hx-3},${hy-9} Q${hx+5},${hy-13} ${hx+12},${hy-7}" stroke="${c.d}" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
+  const ex=hx+4,ey=hy-3,gw=stage===4?` filter="url(#${u}gl)"`:"";
+  hd+=g.eye===0?`<circle cx="${ex}" cy="${ey}" r="4.6" fill="#fff"${gw}/><circle cx="${ex+1}" cy="${ey}" r="2.5" fill="#141018"/><circle cx="${ex+2}" cy="${ey-1.2}" r=".9" fill="#fff"/>`
+     :g.eye===1?`<circle cx="${ex}" cy="${ey}" r="4.6" fill="${c.a}"${gw}/><ellipse cx="${ex+.5}" cy="${ey}" rx="1.1" ry="3.8" fill="#141018"/>`
+     :`<circle cx="${ex}" cy="${ey}" r="4.6" fill="${c.a}" filter="url(#${u}gl)"/><circle cx="${ex}" cy="${ey}" r="1.6" fill="#fff"/>`;
+  o+=`<g transform="translate(${hx},${hy}) scale(${HS}) translate(${-hx},${-hy})">${hd}</g></g>`;
+  return o;
+}
+function dragonSVG(D,stage,opt={}){
+  const u="g"+(++UID),sil=!!opt.sil;
+  const inner=stage===0?eggSVG(D,u,opt.crack||0):dragonBody(D,stage,u);
+  const aura=sil?"":auraSVG(D,stage,u);
+  const glow=!sil&&(D.rar==="SR"||D.rar==="SSR"||D.rar==="UR")?` style="filter:drop-shadow(0 0 ${D.rar==="SR"?6:10}px ${D.c.a.replace("62%)","62%,.45)").replace("hsl","hsla")})"`:"";
+  return`<svg viewBox="0 0 200 200" class="dsvg${opt.cls?" "+opt.cls:""}" role="img" aria-label="${esc(sil?"未知的龍":D.name+" "+STAGE[stage])}"${glow}>${defsSVG(D,u)}<g ${sil?`filter="url(#${u}s)"`:""} class="${opt.anim===false?"":"bob"}">${inner}</g>${aura}</svg>`;
+}
+
+/* ---------- 狀態 ---------- */
+const GK="toeicDragonV1";
+const defGame=()=>({own:{},partner:null,c:{v:0,g:0,l:0,r:0,p5:0,tasks:0,boss:0},days:[],led:{d:"",k:[]},dt:{d:"",v:0,gp:0,cl:[0,0,0]}});
+let GAME=defGame(),gReady=false,gTimer=null,gLast="",EVQ=[],comboV=0,comboL=0;
+try{const v=JSON.parse(localStorage.getItem(GK)||"null");if(v)GAME={...defGame(),...v,c:{...defGame().c,...(v.c||{})}}}catch(e){}
+function saveGame(){
+  try{localStorage.setItem(GK,JSON.stringify(GAME))}catch(e){}
+  if(mode!=="db"||!gReady)return;
+  clearTimeout(gTimer);gTimer=setTimeout(async()=>{const s=JSON.stringify(GAME);if(s===gLast)return;gLast=s;try{await db.doc("game/state").set(JSON.parse(s))}catch(e){toast("龍族進度同步失敗，已先存在這台裝置")}},700);
+}
+function rollDaily(){const t=today();if(GAME.led.d!==t)GAME.led={d:t,k:[]};if(GAME.dt.d!==t)GAME.dt={d:t,v:0,gp:0,cl:[0,0,0]}}
+const partner=()=>{const id=GAME.partner,o=id&&GAME.own[id];return o?{id,o,D:DBY[id]}:null};
+const learnedCount=()=>WORDS.reduce((a,w)=>a+(stOf(w.k)==="ok"),0);
+function uVal(u){
+  const c=GAME.c;
+  switch(u.t){case"v":return c.v;case"g":return c.g+c.p5;case"l":return c.l;case"r":return c.r;case"learned":return learnedCount();
+    case"topic":return WORDS.reduce((a,w)=>a+(w.t===u.g&&!w.daily&&stOf(w.k)==="ok"),0);case"tasks":return c.tasks;case"days":return GAME.days.length;
+    case"adult":return Object.values(GAME.own).filter(o=>o.st>=3).length;case"boss":return c.boss;case"collect":return Object.keys(GAME.own).length}
+  return 0;
+}
+function uText(u){
+  return{v:`單字題答對 ${u.n} 次`,g:`文法或情境題答對 ${u.n} 次`,l:`聽力題答對 ${u.n} 次`,r:`閱讀題答對 ${u.n} 次`,learned:`已學會 ${u.n} 個單字`,topic:`「${u.g}」已學會 ${u.n} 個字`,tasks:`完成 ${u.n} 個每日任務`,days:`累積學習 ${u.n} 天`,adult:`培育 ${u.n} 隻成年龍`,boss:`擊敗 BOSS ${u.n} 次（BOSS 戰即將開放）`,collect:`收集其他 ${u.n} 隻龍`}[u.t];
+}
+function addNut(a,why){
+  const P=partner();if(!P||a<=0)return;
+  P.o.n+=a;
+  while(P.o.st<3&&P.o.n>=TH[P.o.st+1]){P.o.st++;P.o.h.push([today(),"進化為"+STAGE[P.o.st]]);EVQ.push({id:P.id,st:P.o.st})}
+  gainToast(a,why);
+}
+function feed(kind,key,base){
+  rollDaily();
+  if(GAME.led.k.includes(key))return 0;
+  GAME.led.k.push(key);
+  GAME.c[kind]=(GAME.c[kind]||0)+1;
+  if(!GAME.days.includes(today()))GAME.days.push(today());
+  if(kind==="v")GAME.dt.v++;if(kind==="g"||kind==="p5")GAME.dt.gp++;
+  const P=partner();let amt=base;
+  if(P){const r=P.D.r,match=(r==="F"&&kind==="v")||(r==="I"&&(kind==="g"||kind==="p5"))||(r==="T"&&kind==="l")||(r==="J"&&kind==="r");
+    if(match)amt*=2;if(r==="S")amt=Math.round(amt*1.2);if(P.o.st>=1&&r==="J"&&kind==="r")amt+=1;
+    addNut(amt,match?RACE[r].n+"加成":"");}
+  checkTasks();checkUnlocks();saveGame();showEvents();
+  return amt;
+}
+function comboHit(kind,ok){
+  const P=partner();
+  if(kind==="v"){comboV=ok?comboV+1:0;if(ok&&P&&P.D.r==="F"&&P.o.st>=1&&comboV%5===0){addNut(P.o.st>=2?3:2,P.D.skill);saveGame();showEvents()}}
+  if(kind==="l"){comboL=ok?comboL+1:0;if(ok&&P&&P.D.r==="T"&&P.o.st>=1&&comboL%3===0){addNut(3,P.D.skill);saveGame();showEvents()}}
+}
+const TASKS=[{n:"答對 10 題單字題",f:()=>GAME.dt.v,goal:10},{n:"答對 5 題文法或情境題",f:()=>GAME.dt.gp,goal:5},{n:"今天這批單字勾選 30 個",f:()=>batchWords(latestBatch()).filter(w=>stOf(w.k)).length,goal:30}];
+function checkTasks(){
+  rollDaily();let ch=false;
+  TASKS.forEach((t,i)=>{if(!GAME.dt.cl[i]&&t.f()>=t.goal){GAME.dt.cl[i]=1;GAME.c.tasks++;ch=true;
+    if(!GAME.days.includes(today()))GAME.days.push(today());
+    toast("完成每日任務：「"+t.n+"」+15 養分");addNut(15)}});
+  return ch;
+}
+function checkUnlocks(){
+  if(!Object.keys(GAME.own).length)return false;let ch=false;
+  for(const D of DRAGONS){if(GAME.own[D.id])continue;
+    if(D.u.t==="collect"?Object.keys(GAME.own).length>=D.u.n:uVal(D.u)>=D.u.n){GAME.own[D.id]={n:0,st:0,got:today(),h:[[today(),"獲得龍蛋："+uText(D.u)]]};EVQ.push({id:D.id,st:-1});ch=true}}
+  return ch;
+}
+function gameAfterStatus(){if(!Object.keys(GAME.own).length)return;const a=checkTasks(),b=checkUnlocks();if(a||b){saveGame();showEvents()}}
+
+/* ---------- 回饋 ---------- */
+function toast(t){const el=document.createElement("div");el.className="toast";el.textContent=t;$("toasts").appendChild(el);setTimeout(()=>el.remove(),3200)}
+function gainToast(a,why){const P=partner();if(!P)return;const el=document.createElement("div");el.className="gain";el.innerHTML=`<b>+${a}</b> 養分${why?`<span>${esc(why)}</span>`:""}`;el.style.setProperty("--rc",RACE[P.D.r].col);$("toasts").appendChild(el);setTimeout(()=>el.remove(),1800)}
+function showEvents(){
+  if(!EVQ.length||$("modal").classList.contains("open"))return;
+  const e=EVQ.shift(),D=DBY[e.id];
+  if(e.st===-1){openModal(`<div class="evo"><p class="kick">獲得新龍蛋</p>${dragonSVG(D,0)}<h3>${esc(RAR[D.rar].n)}・${esc(RACE[D.r].n)}的龍蛋</h3><p>${esc(uText(D.u))}，你得到了一顆新的龍蛋！到「孵化室」把牠設為培育中的龍，就能開始孵化。</p><button class="bin" data-close>收下龍蛋</button></div>`);return}
+  const sk=e.st===1?`<p class="sk">解鎖專屬技能：<b>${esc(D.skill)}</b><br>${esc(RACE[D.r].skill)}</p>`:"";
+  openModal(`<div class="evo"><p class="kick">${e.st===1?"孵化成功":e.st===4?"覺醒":"進化"}</p><div class="hx"><div class="hx-old">${dragonSVG(D,e.st-1,{anim:false})}</div><div class="hx-flash"></div><div class="hx-new">${dragonSVG(D,e.st)}</div></div><h3>${esc(D.name)}${e.st===1?"孵化了！":"成為"+STAGE[e.st]+"！"}</h3>${sk}<button class="bin" data-close>太棒了</button></div>`);
+}
+function openModal(h){$("mBody").innerHTML=h;$("modal").classList.add("open")}
+function closeModal(){$("modal").classList.remove("open");setTimeout(showEvents,250)}
+
+/* ---------- 題目產生 ---------- */
+function distract(w,key,n=3){const pool=shuf(WORDS.filter(x=>x.k!==w.k&&x[key]&&x[key]!==w[key]));const same=pool.filter(x=>x.p.split("/")[0]===w.p.split("/")[0]);const out=[],seen=new Set([w[key]]);for(const x of same.concat(pool)){if(!seen.has(x[key])){seen.add(x[key]);out.push(x)}if(out.length===n)break}return out}
+function itVocab(w){const o=shuf([w,...distract(w,"z")]);return{tag:"單字",kind:"v",key:"v:"+w.k,base:ST[w.k]&&ST[w.k].l>0?2:3,q:`<b class="qw">${esc(w.w)}</b> <span class="mute">${esc(w.p)}</span>`,say:w.w,opts:o.map(x=>({t:x.z,ok:x.k===w.k})),w}}
+function itGram(q){const i=GQ.indexOf(q);return{tag:"文法・"+q[0],kind:"g",key:"g:"+i,base:5,q:`<span class="en">${esc(q[1])}</span>`,opts:q[2].map((o,j)=>({t:o,ok:j===q[3],en:1})),why:q[4],gram:1}}
+function itP5(w){const q=w.q;return{tag:"情境題",kind:"p5",key:"c:"+w.k,base:5,q:`<span class="en">${esc(q.s)}</span>`,opts:q.o.map((o,j)=>({t:o,ok:j===q.a,en:1})),why:q.y,w,gram:1}}
+function itListen(w){
+  if(w.ex&&Math.random()<.5){const o=shuf([w,...distract(w,"ez")]);return{tag:"聽力・句子",kind:"l",key:"l:"+w.k,base:5,q:`<span class="mute">播放句子，選出正確的中文意思</span>`,say:w.ex,hide:1,opts:o.map(x=>({t:x.ez,ok:x.k===w.k})),w,after:`<div class="ex">${esc(w.ex)}</div>`}}
+  const lw=w.w.toLowerCase();let ds=shuf(WORDS.filter(x=>x.k!==w.k&&x.w.toLowerCase()!==lw&&(x.w[0]===w.w[0]||Math.abs(x.w.length-w.w.length)<2))).slice(0,3);
+  const o=shuf([w,...ds]);return{tag:"聽力・單字",kind:"l",key:"l:"+w.k,base:5,q:`<span class="mute">播放發音，選出你聽到的單字</span>`,say:w.w,hide:1,opts:o.map(x=>({t:x.w,ok:x.k===w.k,en:1})),w};
+}
+function itRead(w){const o=shuf([w,...distract(w,"ez")]);return{tag:"閱讀",kind:"r",key:"r:"+w.k,base:5,q:`<span class="en">${esc(w.ex)}</span>`,opts:o.map(x=>({t:x.ez,ok:x.k===w.k})),w,hint:`關鍵字：${w.w}（${w.p}）${w.z}`}}
+function pickWords(n,need){let pool=WORDS.filter(w=>stOf(w.k)!=="ok"&&(!need||w[need]));if(pool.length<n)pool=WORDS.filter(w=>!need||w[need]);return shuf(pool.slice()).slice(0,n)}
+function itemsFor(race,n){
+  const out=[];const dw=WORDS.filter(w=>w.daily);
+  const g=()=>({F:()=>itVocab(pickWords(1)[0]),I:()=>Math.random()<.6||!dw.length?itGram(GQ[Math.floor(Math.random()*GQ.length)]):itP5(pickWords(1,"q")[0]),T:()=>itListen(pickWords(1)[0]),J:()=>dw.length?itRead(pickWords(1,"ex")[0]):itVocab(pickWords(1)[0])}[race]||(()=>itemsFor(RK[Math.floor(Math.random()*4)],1)[0]))();
+  const seen=new Set();let guard=0;while(out.length<n&&guard++<n*6){const it=g();if(it&&!seen.has(it.key)){seen.add(it.key);out.push(it)}}
+  return out;
+}
+
+/* ---------- 通用答題器 ---------- */
+let RQ=null;
+function runQuiz(box,items,opt={}){RQ={box,items,i:0,ans:null,right:0,gain:0,opt,rm:[],hintShown:false,hints:opt.hints||0};drawQuiz();if(items[0]&&items[0].say)setTimeout(()=>speak(items[0].say),300)}
+function drawQuiz(){
+  const R=RQ;if(!R)return;const box=$(R.box);if(!box)return;
+  if(R.i>=R.items.length){const pass=R.opt.need?R.right>=R.opt.need:true;
+    box.innerHTML=`<div class="res"><b>${R.right} / ${R.items.length}</b>${R.opt.need?(pass?"試煉通過！":"還差一點，答對 "+R.opt.need+" 題就能通過"):"答對題數"}<div class="mute" style="margin-top:6px">本輪獲得養分 +${R.gain}</div></div><button class="bin wide" data-qdone>${R.opt.doneText||"完成"}</button>`;
+    if(R.opt.onEnd)R.opt.onEnd(R.right,pass);return}
+  const it=R.items[R.i],P=partner();
+  const canHint=it.hint&&P&&P.D.r==="J"&&P.o.st>=1&&!R.hintShown&&R.ans===null;
+  const canIce=it.gram&&P&&P.D.r==="I"&&P.o.st>=1&&R.hints>0&&R.ans===null;
+  box.innerHTML=`<div class="qn"><span>${R.i+1} / ${R.items.length}</span><span>${esc(it.tag)}</span></div>
+  <div class="qs">${it.q}${it.say?`<div class="qplay"><button class="bgh" data-qsay>${SPK} 播放</button><button class="bgh" data-qslow>慢速</button></div>`:""}</div>
+  ${canHint||canIce||R.hintShown?`<div class="qtools">${canIce?`<button class="skillb ice" data-qice>冰霜提示（剩 ${R.hints} 次）</button>`:""}${canHint?`<button class="skillb jade" data-qhint>森林之眼：關鍵字提示</button>`:""}${R.hintShown?`<span class="hintx">${esc(it.hint)}</span>`:""}</div>`:""}
+  <div class="opts">${it.opts.map((o,j)=>`<button class="opt ${o.en?"en":""} ${R.ans!==null?(o.ok?"good":R.ans===j?"bad":""):""}" data-qo="${j}" ${R.rm.includes(j)?"disabled style='opacity:.3'":""}>${esc(o.t)}</button>`).join("")}</div>
+  ${R.ans!==null?`<div class="why"><b>${it.opts[R.ans].ok?"答對了！":"正確答案："+esc(it.opts.find(o=>o.ok).t)}</b> ${esc(it.why||"")}${it.after||""}${it.w?`<div class="mini"><b class="en">${esc(it.w.w)}</b> ${it.w.ipa?`<span class="ipa">${esc(it.w.ipa)}</span>`:""} ${esc(it.w.p)} ${esc(it.w.z)}</div>`:""}</div><button class="bin wide" data-qnext>${R.i+1<R.items.length?"下一題":"看結果"}</button>`:""}`;
+}
+function quizClick(t){
+  const R=RQ;if(!R)return false;const it=R.items[R.i];
+  if(t.closest("[data-qsay]")){speak(it.say);return true}
+  if(t.closest("[data-qslow]")){try{const u=new SpeechSynthesisUtterance(it.say);u.lang="en-US";u.rate=.6;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}return true}
+  if(t.closest("[data-qhint]")){R.hintShown=true;drawQuiz();return true}
+  if(t.closest("[data-qice]")){const wr=it.opts.map((o,j)=>j).filter(j=>!it.opts[j].ok&&!R.rm.includes(j));if(wr.length>1){R.rm.push(wr[Math.floor(Math.random()*wr.length)]);R.hints--}drawQuiz();return true}
+  const qo=t.closest("[data-qo]");
+  if(qo&&R.ans===null){R.ans=+qo.dataset.qo;const ok=it.opts[R.ans].ok;
+    if(ok){R.right++;R.gain+=feed(it.kind,it.key,it.base)||0;if(it.w){const o=ST[it.w.k]||{l:0},l=Math.min(5,(o.l||0)+1);setStatus(it.w.k,{l,d:Date.now()+IV[l]})}}
+    else if(it.w){const o=ST[it.w.k]||{};setStatus(it.w.k,{l:1,d:Date.now()+IV[1],s:"re",wr:(o.wr||0)+1})}
+    comboHit(it.kind,ok);if(it.w&&it.kind!=="l")speak(it.w.w);drawQuiz();return true}
+  if(t.closest("[data-qnext]")){R.i++;R.ans=null;R.rm=[];R.hintShown=false;drawQuiz();const n=R.items[R.i];if(n&&n.say)setTimeout(()=>speak(n.say),250);return true}
+  if(t.closest("[data-qdone]")){const f=R.opt.onDone;RQ=null;if(f)f();return true}
+  return false;
+}
+
+/* ---------- 龍族首頁 ---------- */
+let dSub="home";
+function nextOf(o){return o.st<3?TH[o.st+1]:1000}
+function renderDragon(){
+  const box=$("dBox");
+  if(!Object.keys(GAME.own).length){
+    const st=DRAGONS.filter(d=>d.starter);
+    box.innerHTML=`<div class="dhero intro"><p class="kick">TOEIC Dragon Academy</p><h2 class="ftitle">選擇你的第一顆龍蛋</h2><p class="mute">學英文就是培育你的龍。每答對一題都會變成養分；龍蛋吃飽就會孵化，最後成長為覺醒龍。每一族主要吃不同的題型，選你最想加強的那一族。</p></div>
+    <div class="starters">${st.map(D=>`<button class="starter" data-pick="${D.id}" style="--rc:${RACE[D.r].col}">${dragonSVG(D,0)}<b>${esc(RACE[D.r].n)}</b><span>${esc(RACE[D.r].en)}・主要吃${esc(RACE[D.r].feed)}</span></button>`).join("")}</div>`;
+    return}
+  checkUnlocks();
+  if(dSub==="quiz"){box.innerHTML=`<div class="dquiz" id="dq"></div>`;drawQuiz();return}
+  const P=partner();rollDaily();
+  const owned=Object.keys(GAME.own);
+  let hero="";
+  if(P){const o=P.o,D=P.D,nx=nextOf(o),prev=TH[o.st]||0,pct=o.st>=3?Math.min(100,o.n/1000*100):Math.min(100,(o.n-prev)/(nx-prev)*100);
+    const need=Math.max(0,nx-o.n);
+    const goal=o.st===0?`再獲得 ${need} 點養分即可孵化`:o.st<3?`再獲得 ${need} 點養分進化為${STAGE[o.st+1]}`:o.st===3?(o.n>=1000?"養分已滿！完成覺醒試煉即可覺醒":`再獲得 ${need} 點養分可挑戰覺醒試煉`):"已達最終型態";
+    const nextName=o.st<4?(o.st===0?D.name.replace(/龍$/,"")+"幼龍":D.name+"・"+STAGE[o.st+1]):"";
+    hero=`<div class="dhero" style="--rc:${RACE[D.r].col}">
+      <div class="dtop"><span class="rbadge" style="--c:${RAR[D.rar].c}">${D.rar}</span><span class="race">${esc(RACE[D.r].n)}・${esc(RACE[D.r].en)}</span></div>
+      <div class="dart">${dragonSVG(D,o.st,{crack:o.st===0?Math.min(3,Math.floor(o.n/34)):0})}</div>
+      <h2 class="ftitle">${esc(D.name)}<small>${esc(STAGE[o.st])}・${esc(D.en)}</small></h2>
+      <div class="nbar"><i style="width:${pct.toFixed(1)}%"></i></div>
+      <div class="nrow"><span>目前養分 <b>${o.n}</b>${o.st<4?` / ${nx}`:""}</span><span>${esc(goal)}</span></div>
+      ${o.st<4?`<div class="nextg"><span>下一個成長目標</span><b>${esc(STAGE[o.st+1])}</b>${o.st===0?`<em>孵化後解鎖專屬技能：${esc(D.skill)}</em>`:o.st===3?"<em>覺醒後全身發光，外觀與技能全面強化</em>":""}</div>`:""}
+      <div class="dacts"><button class="bin" data-feed>快速餵養・10 題</button>${o.st===3&&o.n>=1000?`<button class="bok" data-trial>挑戰覺醒試煉</button>`:`<button class="bgh" data-go="practice">去練習區</button>`}</div>
+      <p class="mute small">主要靠「${esc(RACE[D.r].feed)}」培育：這類題目養分 ×2${D.r==="S"?"（星空龍族所有題型 ×1.2）":""}。${o.st>=1?"技能「"+esc(D.skill)+"」："+esc(RACE[D.r].skill):""}</p>
+    </div>`}
+  else hero=`<div class="dhero"><h2 class="ftitle">選一隻龍來培育</h2><p class="mute">從下方的孵化室選擇。</p></div>`;
+  const tasks=TASKS.map((t,i)=>{const v=Math.min(t.goal,t.f()),d=GAME.dt.cl[i];return`<div class="task ${d?"done":""}"><span class="tk">${d?"✓":""}</span><div><b>${esc(t.n)}</b><div class="tbar"><i style="width:${v/t.goal*100}%"></i></div></div><span class="tn">${d?"+15":v+"/"+t.goal}</span></div>`}).join("");
+  const near=DRAGONS.filter(D=>!GAME.own[D.id]).map(D=>({D,p:Math.min(1,uVal(D.u)/D.u.n)})).sort((a,b)=>b.p-a.p).slice(0,3);
+  box.innerHTML=hero+`
+  <div class="panel"><div class="ph"><h3>今日任務</h3><span class="mute">每完成一項 +15 養分</span></div>${tasks}</div>
+  <div class="panel"><div class="ph"><h3>孵化室</h3><span class="mute">已擁有 ${owned.length} / 50</span></div>
+    <div class="nest">${owned.map(id=>{const D=DBY[id],o=GAME.own[id];return`<button class="nestc ${id===GAME.partner?"on":""}" data-partner="${id}" style="--rc:${RACE[D.r].col}">${dragonSVG(D,o.st,{anim:false})}<b>${esc(D.name)}</b><span>${esc(STAGE[o.st])}・${o.n}</span></button>`}).join("")}</div>
+    <p class="mute small">點一下就能切換培育中的龍，養分只會給培育中的那一隻。</p></div>
+  <div class="panel"><div class="ph"><h3>即將獲得的龍蛋</h3><button class="link" data-go="dex">查看圖鑑</button></div>
+    ${near.map(({D,p})=>`<div class="near"><div class="nicon">${dragonSVG(D,0,{sil:true,anim:false})}</div><div><b>${esc(RACE[D.r].n)}・<span style="color:${RAR[D.rar].c}">${RAR[D.rar].n}</span></b><div class="mute small">${esc(uText(D.u))}</div><div class="tbar"><i style="width:${p*100}%"></i></div></div><span class="tn">${Math.min(uVal(D.u),D.u.n)}/${D.u.n}</span></div>`).join("")}</div>
+  <div class="panel boss"><div class="ph"><h3>BOSS 戰</h3><span class="lock">即將開放</span></div><p class="mute">炎獄巨龍、冰霜巨獸、雷霆魔王、深淵古樹、虛空龍神正在甦醒中。先把你的龍培育起來吧。</p></div>
+  <div class="panel"><div class="ph"><h3>備份與匯入</h3></div>
+    <div class="dacts" style="margin:0"><button class="bgh" data-backup>匯出完整備份</button>${LOCAL?`<button class="bgh" data-imp>匯入備份或單字包</button>`:`<span></span>`}</div>
+    <textarea id="bkTxt" class="hide" rows="4"></textarea>
+    ${LOCAL?`<button class="bin wide hide" id="impGo" data-impgo>確認匯入</button><p class="mute small">備份包含單字進度、龍族進度和所有單字批次。單字包是 {"date":"YYYY-MM-DD","words":[…]} 格式的 JSON，可以一次貼多包。</p>`:`<p class="mute small">匯出的備份可以匯入離線版，把進度帶過去。</p>`}</div>`;
+}
+
+/* ---------- 圖鑑 ---------- */
+let DX={race:"all",rar:"all",own:"all",stage:"all"};
+function renderDex(){
+  const box=$("dexBox");
+  const list=DRAGONS.filter(D=>{const o=GAME.own[D.id];
+    if(DX.race!=="all"&&D.r!==DX.race)return false;if(DX.rar!=="all"&&D.rar!==DX.rar)return false;
+    if(DX.own==="own"&&!o)return false;if(DX.own==="not"&&o)return false;if(DX.stage!=="all"&&(!o||o.st!==+DX.stage))return false;return true});
+  const n=Object.keys(GAME.own).length;
+  box.innerHTML=`<div class="head"><div><h2 class="ftitle">龍族圖鑑</h2><p>已收藏 ${n} / 50</p></div><button class="chip" data-go="dragon">回龍族首頁</button></div>
+  <div class="tools"><div class="seg">${[["all","全部"],...RK.map(r=>[r,RACE[r].n.replace("龍族","")])].map(([k,t])=>`<button class="${DX.race===k?"on":""}" data-dx="race:${k}">${t}</button>`).join("")}</div>
+  <select data-dxs="rar" aria-label="稀有度"><option value="all">全部稀有度</option>${Object.keys(RAR).map(k=>`<option value="${k}" ${DX.rar===k?"selected":""}>${k} ${RAR[k].n}</option>`).join("")}</select>
+  <select data-dxs="own" aria-label="收藏"><option value="all">全部</option><option value="own" ${DX.own==="own"?"selected":""}>已收藏</option><option value="not" ${DX.own==="not"?"selected":""}>未收藏</option></select>
+  <select data-dxs="stage" aria-label="階段"><option value="all">全部階段</option>${STAGE.map((s,i)=>`<option value="${i}" ${DX.stage===String(i)?"selected":""}>${s}</option>`).join("")}</select></div>
+  <div class="dex">${list.map(D=>{const o=GAME.own[D.id];return`<button class="dcard ${o?"":"lock"}" data-dd="${D.id}" style="--rc:${RACE[D.r].col};--rr:${RAR[D.rar].c}"><span class="no">${D.id}</span><span class="rb">${D.rar}</span>${dragonSVG(D,o?o.st:3,{sil:!o,anim:false})}<b>${o?esc(D.name):"？？？"}</b><span>${o?esc(STAGE[o.st]):esc(RACE[D.r].n)}</span></button>`}).join("")||`<div class="empty">沒有符合的龍。</div>`}</div>`;
+}
+function dexDetail(id,st){
+  const D=DBY[id],o=GAME.own[id];
+  if(!o){openModal(`<div class="dd">${dragonSVG(D,3,{sil:true})}<h3>？？？</h3><p><span class="rbadge" style="--c:${RAR[D.rar].c}">${D.rar}</span> ${esc(RACE[D.r].n)}</p><p class="mute">取得條件：${esc(uText(D.u))}（目前 ${Math.min(uVal(D.u),D.u.n)} / ${D.u.n}）</p><p class="mute">取得龍蛋後解鎖外觀、背景故事與技能。</p><button class="bgh" data-close>關閉</button></div>`);return}
+  const s=st==null?o.st:st;
+  openModal(`<div class="dd" style="--rc:${RACE[D.r].col}">
+   <div class="stabs">${STAGE.map((n,i)=>`<button class="${i===s?"on":""}" data-dds="${id}:${i}">${n}</button>`).join("")}</div>
+   ${dragonSVG(D,s,{sil:s>o.st,crack:0})}
+   <h3>${esc(D.name)} <small class="en">${esc(D.en)}</small></h3>
+   <p><span class="rbadge" style="--c:${RAR[D.rar].c}">${D.rar} ${RAR[D.rar].n}</span> ${esc(RACE[D.r].n)}・屬性：${esc(D.attr)}</p>
+   <div class="ks">
+    <div class="k"><span>背景</span><span>${esc(D.story)}</span></div>
+    <div class="k"><span>技能</span><span><b>${esc(D.skill)}</b>${o.st>=1?"":"（孵化後解鎖）"}：${esc(RACE[D.r].skill)}</span></div>
+    <div class="k"><span>階段</span><span>${esc(STAGE[o.st])}・養分 ${o.n}</span></div>
+    <div class="k"><span>進化</span><span>${o.st<3?`養分達 ${TH[o.st+1]} 進化為${STAGE[o.st+1]}`:o.st===3?"養分達 1,000 並通過覺醒試煉（10 題答對 8 題）":"已達最終型態"}</span></div>
+    <div class="k"><span>紀錄</span><span>${o.h.slice(-6).reverse().map(([d,t])=>`${esc(d)}　${esc(t)}`).join("<br>")}</span></div>
+   </div>
+   <div class="acts">${GAME.partner===id?`<button class="bgh" disabled>培育中</button>`:`<button class="bin" data-partner="${id}">設為培育中的龍</button>`}<button class="bgh" data-close>關閉</button></div></div>`);
+}
+
+/* ---------- 龍族事件 ---------- */
+function dragonClick(t){
+  if(quizClick(t))return true;
+  const pk=t.closest("[data-pick]");if(pk){const id=pk.dataset.pick;GAME.own[id]={n:0,st:0,got:today(),h:[[today(),"選為第一顆龍蛋"]]};GAME.partner=id;checkUnlocks();EVQ=EVQ.filter(e=>e.id!==id);saveGame();renderDragon();toast("你的第一顆龍蛋到手了！答對題目就能餵養牠");return true}
+  const pt=t.closest("[data-partner]");if(pt){GAME.partner=pt.dataset.partner;saveGame();if($("modal").classList.contains("open"))closeModal();render();toast("現在培育："+DBY[GAME.partner].name);return true}
+  if(t.closest("[data-feed]")){const P=partner();dSub="quiz";renderDragon();runQuiz("dq",itemsFor(P?P.D.r:"S",6).concat(itemsFor("S",4)),{onDone:()=>{dSub="home";renderDragon()}});return true}
+  if(t.closest("[data-trial]")){const P=partner();dSub="quiz";renderDragon();runQuiz("dq",itemsFor(P.D.r,10),{need:8,hints:0,doneText:"回龍族首頁",onEnd:(r,pass)=>{if(pass&&P.o.st===3){P.o.st=4;P.o.h.push([today(),"通過覺醒試煉，覺醒！"]);EVQ.push({id:P.id,st:4});saveGame();setTimeout(showEvents,400)}},onDone:()=>{dSub="home";renderDragon()}});return true}
+  if(t.closest("[data-close]")){closeModal();return true}
+  const dd=t.closest("[data-dd]");if(dd){dexDetail(dd.dataset.dd);return true}
+  const dds=t.closest("[data-dds]");if(dds){const[a,b]=dds.dataset.dds.split(":");dexDetail(a,+b);return true}
+  const dx=t.closest("[data-dx]");if(dx){const[k,v]=dx.dataset.dx.split(":");DX[k]=v;renderDex();return true}
+  const go=t.closest("[data-go]");if(go){location.hash=go.dataset.go;return true}
+  if(t.closest("[data-imp]")){const ta=$("bkTxt");ta.value="";ta.readOnly=false;ta.classList.remove("hide");$("impGo").classList.remove("hide");ta.placeholder="把備份或單字包的 JSON 貼在這裡";ta.focus();return true}
+  if(t.closest("[data-impgo]")){try{const v=JSON.parse($("bkTxt").value.trim());let nb=0;
+      const packs=Array.isArray(v)?v:v.words?[v]:(v.b||[]);const before=BATCHES.length;mergeBatches(packs);nb=packs.length;
+      if(v.st&&typeof v.st==="object"){ST={...ST,...v.st}}
+      if(v.game&&v.game.own){GAME={...defGame(),...v.game,c:{...defGame().c,...(v.game.c||{})}}}
+      saveLocal();saveGame();rebuild();render();toast("匯入成功"+(nb?"：單字批次 "+nb+" 包":"")+(v.st?"・已還原單字進度":"")+(v.game?"・已還原龍族進度":""))}catch(e){toast("格式不正確，請確認貼上的是完整的 JSON")}return true}
+  if(t.closest("[data-backup]")){const ta=$("bkTxt");ta.readOnly=true;ta.value=JSON.stringify({at:new Date().toISOString(),st:ST,game:GAME,b:BATCHES});ta.classList.remove("hide");ta.select();try{navigator.clipboard.writeText(ta.value).then(()=>toast("備份已複製，可以貼到記事本保存"),()=>toast("請長按文字全選複製"))}catch(e){toast("請長按文字全選複製")}return true}
+  return false;
+}
+document.addEventListener("change",e=>{const s=e.target.closest("[data-dxs]");if(s){DX[s.dataset.dxs]=s.value;renderDex()}});
+
+rebuild();render();
+
+/* ---------- database ---------- */
+(async()=>{
+  const timer=setTimeout(()=>{if(!ready)$("sync").textContent="暫時連不上雲端，先顯示這台裝置上的資料。"},10000);
+  if(LOCAL){clearTimeout(timer);mode="local";$("sync").textContent="離線版：所有進度都存在這支手機裡，記得偶爾匯出備份。";$("subline").textContent="每天自動排出 50 個字・晚上再複習一次";try{if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js")}catch(e){}return}
+  try{db=window.claude&&window.claude.use?await window.claude.use("db"):null}catch(e){db=null}
+  if(!db){clearTimeout(timer);mode="local";$("sync").textContent="離線模式：進度只存在這台裝置。";return}
+  mode="db";
+  db.doc("game/state").onSnapshot(s=>{
+    if(s.exists){const str=JSON.stringify(s.data());if(str!==gLast){gLast=str;const d=JSON.parse(str);GAME={...defGame(),...d,c:{...defGame().c,...(d.c||{})}};try{localStorage.setItem(GK,str)}catch(e){}}}
+    if(!s.metadata.fromCache&&!gReady){gReady=true;if(!s.exists&&Object.keys(GAME.own).length)saveGame()}
+    const v=cur();if((v==="dragon"&&dSub!=="quiz")||v==="dex")render();
+  },e=>{});
+  db.collection("batches").onSnapshot(s=>{
+    const nb=s.docs.map(d=>d.data()).filter(b=>b&&b.date&&Array.isArray(b.words));
+    const sig=x=>JSON.stringify(x.map(b=>[b.date,b.words.length,b.words[0]&&b.words[0].w]).sort());
+    if(sig(nb)===sig(BATCHES)&&bLoaded)return;
+    bLoaded=true;BATCHES=nb;rebuild();saveLocal();P=null;render();
+  },e=>{$("sync").textContent="讀取單字失敗（"+(e&&e.code||"")+"）"});
+  db.collection("st").onSnapshot(s=>{
+    const nx={};
+    s.docs.forEach(d=>{EXIST.add(d.id);const m=(d.data()||{}).m||{};for(const k in m)nx[k]=m[k]});
+    for(const k in PEND)nx[k]=PEND[k];
+    ST=nx;saveLocal();
+    if(!s.metadata.fromCache){ready=true;clearTimeout(timer);$("sync").textContent="已同步・手機和電腦看到同一份進度"}
+    const v=cur();renderStats();renderTonightProg();if(v==="tonight"||v==="bank")render();else if(v==="today")renderToday();
+  },e=>{clearTimeout(timer);$("sync").textContent="讀取進度失敗（"+(e&&e.code||"")+"）"});
+})();
+}
+</script>
+</body>
+</html>
