@@ -2,14 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b1124">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="龍族學院">
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>多益單字複習區</title>
 <meta name="claude:search" content="A TOEIC study game where correct answers feed and evolve 50 collectible dragons through egg, hatchling and awakened stages, with a dragon collection book. Also a vocabulary study hub: a daily batch of 50 high-level business words with phonetics, audio, example sentences, word families, memory hooks and the grammar each word is tested with, plus a base word list. Includes a one-word-at-a-time learning mode, learned and needs-review checkboxes, filters, flashcards, spaced repetition, quizzes, Part 5 style context questions, a self-test that hides meanings, an evening review with progress, and a grammar test. Similar to Anki or a vocabulary notebook.">
 <style>
@@ -135,12 +128,27 @@ nav#nav button{min-height:48px;font-size:10.5px}nav#nav button svg{width:22px;he
 [data-next],[data-qnext],[data-gnext],[data-again],[data-qdone],[data-gstart]{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 6px 20px #000a}
 .learn .acts{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:6;background:var(--card);padding:6px 0 2px}
 .deck{height:calc(var(--H,100dvh) - 230px)!important}#tnList .deck{height:calc(var(--H,100dvh) - 300px)!important}.gdeck{height:calc(var(--H,100dvh) - 262px)!important}
-html,body{height:var(--H,100dvh)!important;overflow:hidden!important}body{display:flex;flex-direction:column}#scr{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}nav#nav{position:relative!important;flex:none}main{padding-bottom:20px!important}</style>
+html,body{height:var(--H,100dvh)!important;overflow:hidden!important}body{display:flex;flex-direction:column}#scr{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}nav#nav{position:relative!important;flex:none}main{padding-bottom:20px!important}nav#nav{left:auto!important;transform:none!important;width:100%!important;max-width:none!important;border-radius:0!important;border-left:0!important;border-right:0!important;zoom:var(--nz,1);padding:calc(8px*var(--nf,1)) 4px calc(8px*var(--nf,1) + env(safe-area-inset-bottom))!important}nav#nav button{min-height:calc(60px*var(--nf,1))!important;font-size:12.5px!important;gap:calc(3px*var(--nf,1))!important;padding:0!important}nav#nav button svg{width:calc(28px*var(--nf,1))!important;height:calc(28px*var(--nf,1))!important}.sl-hd{display:flex;align-items:flex-start;gap:10px;margin-top:6px}.sl-hw{flex:1;min-width:0}
+.sl-w{white-space:nowrap!important;overflow:hidden;overflow-wrap:normal!important;word-break:keep-all!important;padding-inline-end:0!important;margin-top:0!important;font-size:34px!important;line-height:1.15!important}
+.sl-say{position:static!important;flex:none}
+.sl-m{margin-top:4px}.sl-m .pos{font-style:italic}
+.sl-ans{display:flex;flex-direction:column;gap:12px}
+.sl-zh{font-size:22px;font-weight:800;color:#fff;line-height:1.35}
+.sl-ex{background:#0a1230;border:1px solid #243154;border-radius:14px;padding:10px 12px}
+.sl-ex p{margin:0}.sl-ex .en{font-size:15.5px;line-height:1.55;color:#e8eeff}.sl-ex .zhs{font-size:13.5px;color:var(--mute);margin-top:4px}
+.sl-ex mark,.sl-ex b{color:var(--led);background:none;font-weight:800}
+.sl-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}.sl-tabs button{flex:1 0 auto;padding:7px 10px;border-radius:999px;font-size:13px;background:#18224a;color:var(--mute);border:1px solid #2a3866;box-shadow:none;white-space:nowrap}
+.sl-tabs button.on{background:#2b3f8a;color:#fff;border-color:#5b7cff}
+.sl-tp{background:#121b3d;border-radius:14px;padding:10px 12px;font-size:15px;line-height:1.6;min-height:64px}.sl-tp p{margin:0}.sl-tp .big{font-size:17px;font-weight:700}
+.fam{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:4px}.fam li{padding-left:14px;position:relative}.fam li:before{content:"•";position:absolute;left:2px;color:var(--led)}.fam i{color:var(--mute);font-size:13px}
+.warnl{color:#ffcf7a;font-size:13.5px;margin-top:6px!important}
+html,body{-webkit-text-size-adjust:none!important;text-size-adjust:none!important}
+</style>
 <script>
 (function(){function fit(){var p=1;try{p=+(localStorage.getItem("uiScale")||1)||1}catch(e){}
 var w=window.innerWidth,fs=window.__fs||1,z=(w<370?w/390:1)*p/fs;z=Math.max(.35,Math.min(1.3,z));
-var r=document.documentElement;r.style.zoom=z;r.style.setProperty("--H",(window.innerHeight/z)+"px");window.__uiz=z}
-fit();window.addEventListener("resize",fit);window.__fit=fit})();
+var r=document.documentElement;r.style.zoom=z;var wf=(w<370?w/390:1);r.style.setProperty("--nf",fs);r.style.setProperty("--nz",wf/(fs*z));r.style.setProperty("--H",(window.innerHeight/z)+"px");window.__uiz=z;var dg=document.getElementById("uidiag");if(dg)dg.textContent="畫面寬 "+w+"・縮放 "+z.toFixed(2)+"・字型放大 "+fs.toFixed(2)}
+fit();window.addEventListener("resize",function(){fit();window.fitWords&&setTimeout(function(){fitWords()},100)});window.__fit=fit})();
 </script>
 </head>
 <body>
@@ -2001,17 +2009,33 @@ function renderGrammar(){
 let DCOVER=true,DAUTO=true;try{const v=JSON.parse(localStorage.getItem("toeicDeckOpt")||"{}");if(v.c===false)DCOVER=false;if(v.a===false)DAUTO=false}catch(e){}
 const saveDeckOpt=()=>{try{localStorage.setItem("toeicDeckOpt",JSON.stringify({c:DCOVER,a:DAUTO}))}catch(e){}};
 const STXT={ok:"已學會",re:"需複習","":"還沒勾"};
+let DTAB="hk";try{DTAB=localStorage.getItem("toeicDTab")||"hk"}catch(e){}
+const DTABS=[["hk","💡 記憶"],["gr","📐 文法"],["fam","🌳 字家族"],["c","🔗 搭配"]];
+function famHTML(f){return f.split("→").map(x=>x.trim()).filter(Boolean).map(x=>{const m=x.match(/^([A-Za-z\- ]+?)\s+((?:v|n|adj|adv|prep|conj)\.)\s*(.*)$/);return m?`<li><b class="en">${esc(m[1])}</b> <i>${esc(m[2])}</i> ${esc(m[3])}</li>`:`<li>${esc(x)}</li>`}).join("")}
+function tabBody(w,t){
+  if(t==="hk")return w.hk?`<p>${esc(w.hk)}</p>`:`<p class="mute">這個字還沒有記憶法，試著用例句的情境記住它。</p>`;
+  if(t==="gr")return w.gr?`<p>${esc(w.gr)}</p>`:`<p class="mute">沒有特別的文法提醒。</p>`;
+  if(t==="fam")return w.fam?`<ul class="fam">${famHTML(w.fam)}</ul>`:`<p class="mute">沒有字家族資料。</p>`;
+  if(t==="c")return (w.c?`<p class="en big">${esc(w.c)}</p>`:`<p class="mute">沒有搭配詞資料。</p>`)+(w.n?`<p class="warnl">⚠ ${esc(w.n)}</p>`:"");
+  return "";
+}
 function slideHTML(w,i,n){
-  const s=stOf(w.k);
+  const s=stOf(w.k),tabs=DTABS.filter(([t])=>t!=="hk"||w.hk||true);
   return `<section class="slide ${s}${DCOVER?"":" rev"}" data-k="${w.k}"><div class="sl-in">
    <div class="sl-top"><span>${i+1} / ${n}</span><span class="sl-st">${STXT[s]}</span></div>
-   <div class="sl-w">${esc(w.w)}</div>
-   <div class="sl-m">${w.ipa?`<span class="ipa">${esc(w.ipa)}</span>`:""}<span>${esc(w.p)}</span>${w.t?`<span class="tag ${TAGC[w.t]||""}">${esc(w.t)}</span>`:""}</div>
-   <button class="sl-say" data-dsay aria-label="發音">${SPK}</button>
-   <div class="sl-body"><button class="sl-cover" data-dcov>先想中文意思<small>點一下翻開答案</small></button><div class="sl-ans">${detail(w)}</div></div>
+   <div class="sl-hd"><div class="sl-hw"><div class="sl-w">${esc(w.w)}</div>
+   <div class="sl-m">${w.ipa?`<span class="ipa">${esc(w.ipa)}</span>`:""}<span class="pos">${esc(w.p)}</span>${w.t?`<span class="tag ${TAGC[w.t]||""}">${esc(w.t)}</span>`:""}</div></div>
+   <button class="sl-say" data-dsay aria-label="發音">${SPK}</button></div>
+   <div class="sl-body"><button class="sl-cover" data-dcov>先想中文意思<small>點一下翻開答案</small></button><div class="sl-ans">
+    <div class="sl-zh">${esc(w.z)}</div>
+    ${w.ex?`<div class="sl-ex"><p class="en">${hl(w.ex,w.w)}</p><p class="zhs">${esc(w.ez||"")}</p></div>`:""}
+    <div class="sl-tabs">${tabs.map(([t,x])=>`<button class="${t===DTAB?"on":""}" data-dtab="${t}">${x}</button>`).join("")}</div>
+    <div class="sl-tp">${tabBody(w,DTAB)}</div>
+   </div></div>
    <div class="sl-acts"><button class="bre" data-dmark="re">需複習</button><button class="bok" data-dmark="ok">已學會</button></div>
   </div></section>`;
 }
+function fitWords(root){(root||document).querySelectorAll(".sl-w").forEach(el=>{el.style.fontSize="";let f=parseFloat(getComputedStyle(el).fontSize),n=0;while(el.scrollWidth>el.clientWidth+1&&n<30){f*=.92;el.style.fontSize=f+"px";n++}})}
 function deckHTML(id,ws,o){
   return `<div class="dkbar"><button class="chip ${DCOVER?"on":""}" data-dopt="c">遮住答案</button><button class="chip ${DAUTO?"on":""}" data-dopt="a">自動發音</button><span class="mute small dkhint">← 左右滑動換字 →</span></div>
   <div class="deck" id="dk-${id}" data-start="${o.start||0}" ${o.skipDone?'data-skip="1"':""} tabindex="0" aria-roledescription="輪播">${ws.map((w,i)=>slideHTML(w,i,ws.length)).join("")}${o.more?`<section class="slide"><div class="sl-in sl-end"><b>已滑完前 150 個字</b><p class="mute">用上方的篩選或搜尋縮小範圍，或切回列表模式。</p></div></section>`:""}</div>
@@ -2024,7 +2048,7 @@ function deckSettled(dk){const i=deckIdx(dk),sl=dk.children[i];const pos=documen
   if(sl&&sl.dataset.k&&DAUTO&&dk.dataset.last!==String(i)){speak(BYK.get(sl.dataset.k).w)}dk.dataset.last=i}
 function initDeck(id){
   const dk=document.getElementById("dk-"+id);if(!dk)return;
-  requestAnimationFrame(()=>{dk.scrollLeft=(+dk.dataset.start||0)*dk.clientWidth;dk.dataset.last=dk.dataset.start;const pos=document.getElementById("dkpos-"+id);if(pos)pos.textContent=((+dk.dataset.start||0)+1)+" / "+dk.children.length});
+  requestAnimationFrame(()=>{fitWords(dk);dk.scrollLeft=(+dk.dataset.start||0)*dk.clientWidth;dk.dataset.last=dk.dataset.start;const pos=document.getElementById("dkpos-"+id);if(pos)pos.textContent=((+dk.dataset.start||0)+1)+" / "+dk.children.length});
   dk.addEventListener("scroll",()=>{clearTimeout(DKT);DKT=setTimeout(()=>deckSettled(dk),160)},{passive:true});
 }
 function patchDecks(k){
@@ -2035,6 +2059,7 @@ addEventListener("keydown",e=>{const dk=[...document.querySelectorAll(".deck")].
 function deckClick(t){
   const sl=t.closest(".slide[data-k]");
   if(sl){const k=sl.dataset.k,dk=sl.parentElement;
+    const tb=t.closest("[data-dtab]");if(tb){DTAB=tb.dataset.dtab;try{localStorage.setItem("toeicDTab",DTAB)}catch(e){};document.querySelectorAll(".slide[data-k]").forEach(x=>{x.querySelectorAll("[data-dtab]").forEach(b=>b.classList.toggle("on",b.dataset.dtab===DTAB));const p=x.querySelector(".sl-tp");if(p)p.innerHTML=tabBody(BYK.get(x.dataset.k),DTAB)});return true}
     if(t.closest("[data-dsay]")){speak(BYK.get(k).w);return true}
     if(t.closest("[data-dcov]")){sl.classList.add("rev");speak(BYK.get(k).w);return true}
     const m=t.closest("[data-dmark]");if(m){const v=m.dataset.dmark;setStatus(k,{s:stOf(k)===v?"":v});
@@ -2535,9 +2560,9 @@ function renderDragon(){
   else if(dTab==="nest")body=`<div class="panel"><div class="ph"><h3>孵化室</h3><span class="mute small">已擁有 ${owned.length} / 50</span></div>
     <div class="nestg">${owned.map(id=>{const D=DBY[id],o=GAME.own[id];return`<button class="nestc ${id===GAME.partner?"on":""}" data-partner="${id}" style="--rc:${RACE[D.r].col}">${dragonSVG(D,o.st,{anim:false})}<b>${esc(D.name)}</b><span>${esc(STAGE[o.st])}・${o.n}</span></button>`}).join("")}</div>
     <p class="mute small">點一下切換培育中的龍，養分只會給培育中的那一隻。</p><button class="bgh wide" data-go="dex">打開完整圖鑑（50 隻）</button></div>`;
-  else body=`<div class="panel"><div class="ph"><h3>文字大小</h3><span class="mute small">畫面太擠或太小時調整</span></div>
-    <div class="seg" style="display:flex">${[["0.85","小"],["1","標準"],["1.15","大"],["1.3","特大"]].map(([v,x])=>`<button style="flex:1" class="${String(+(localStorage.getItem("uiScale")||1))===v?"on":""}" data-uis="${v}">${x}</button>`).join("")}</div>
-    <p class="mute small">手機的字型設定很大時，App 會自動縮回適合的大小；這裡可以再微調。</p></div>
+  else body=`<div class="panel"><div class="ph"><h3>文字大小</h3><span class="mute small">只調整內容字體・v10</span></div>
+    <div class="seg" style="display:flex">${[["0.5","極小"],["0.65","很小"],["0.8","小"],["1","標準"],["1.15","大"]].map(([v,x])=>`<button style="flex:1" class="${String(+(localStorage.getItem("uiScale")||1))===v?"on":""}" data-uis="${v}">${x}</button>`).join("")}</div>
+    <p class="mute small">手機的字型設定很大時，App 會自動縮回；如果字還是太大，直接選「很小」或「極小」。</p><p class="mute small" id="uidiag"></p></div>
   <div class="panel"><div class="ph"><h3>安裝到手機</h3></div><button class="bin wide hide" data-install>安裝龍族學院到手機</button><p class="mute small">如果沒有出現安裝按鈕：在手機 Chrome 點右上角「⋮」→「安裝應用程式」或「加到主畫面」。</p></div>
   <div class="panel boss"><div class="ph"><h3>BOSS 戰</h3><span class="lock">即將開放</span></div><p class="mute small">炎獄巨龍、冰霜巨獸、雷霆魔王、深淵古樹、虛空龍神正在甦醒中。</p></div>
   <div class="panel"><div class="ph"><h3>備份與匯入</h3></div>
