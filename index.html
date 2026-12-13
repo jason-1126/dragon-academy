@@ -465,7 +465,40 @@ textarea{width:100%;margin-top:8px;font:12px/1.4 monospace;padding:10px;border-r
 .ph h3{font-size:16px}.task b{font-size:13.5px}.panel{padding:12px 14px}
 .qw{font-size:22px}.starter b{font-size:13px}.intro2 .ftitle{font-size:21px}
 .dtabs button{font-size:13px}
+.dart{position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.live .dwf,.live .dwb,.live .dtl,.live .dhd,.live .dey,.live .dbr{transform-box:view-box}
+.live .dbr{animation:dbreath 3.2s ease-in-out infinite}
+.live .dwf{animation:dflap 2.4s ease-in-out infinite}
+.live .dwb{animation:dflap 2.4s ease-in-out .12s infinite}
+.live .dtl{animation:dtail 2s ease-in-out infinite}
+.live .dhd{animation:dhead 6s ease-in-out infinite}
+.live .dey{animation:dblink 4.6s infinite}
+@keyframes dbreath{0%,100%{transform:scale(1,1)}50%{transform:scale(1.015,1.035)}}
+@keyframes dflap{0%,100%{transform:rotate(0)}45%{transform:rotate(-13deg)}60%{transform:rotate(-9deg)}}
+@keyframes dtail{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(7deg)}}
+@keyframes dhead{0%,55%,100%{transform:rotate(0)}63%{transform:rotate(-7deg)}72%{transform:rotate(3deg)}80%{transform:rotate(-2deg)}}
+@keyframes dblink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.08)}96%{transform:scaleY(1)}}
+.dart.hungry .dhd{animation:ddroop 5s ease-in-out infinite}.dart.hungry .dwf,.dart.hungry .dwb{animation-duration:4s}.dart.hungry .dbr{animation-duration:4.5s}
+@keyframes ddroop{0%,100%{transform:rotate(6deg)}50%{transform:rotate(10deg)}}
+.dart.happy .dwf,.dart.happy .dwb{animation-duration:1.4s}.dart.happy .dtl{animation-duration:1.2s}
+.dart.happy:after{content:"✨";position:absolute;right:14%;top:18%;font-size:18px;animation:tw 1.8s ease-in-out infinite}
+.dart.jump svg{animation:djump .7s cubic-bezier(.3,.7,.4,1)}
+@keyframes djump{0%{transform:translateY(0) scale(1,1)}15%{transform:translateY(4px) scale(1.08,.9)}45%{transform:translateY(-30px) scale(.95,1.06)}70%{transform:translateY(0) scale(1.06,.94)}85%{transform:translateY(-6px)}100%{transform:none}}
+.dart.spin svg{animation:dspin .8s ease-in-out}
+@keyframes dspin{0%{transform:none}40%{transform:translateY(-22px) rotate(-12deg)}70%{transform:translateY(-6px) rotate(8deg)}100%{transform:none}}
+.dart.eat svg{animation:deat .9s ease-in-out}
+@keyframes deat{0%,100%{transform:none}20%{transform:scale(1.08,.92)}40%{transform:translateY(-16px) scale(.96,1.05)}60%{transform:scale(1.06,.95)}80%{transform:translateY(-6px)}}
+.dart.egg svg{animation:wob 3.2s ease-in-out infinite;transform-origin:50% 90%}
+.dart.knock svg{animation:shake .5s ease-in-out 2}
+.dbub{position:absolute;left:50%;top:-2px;transform:translate(-50%,6px) scale(.8);opacity:0;pointer-events:none;z-index:3;max-width:92%;width:max-content;
+ background:#fffaf0;color:#1b1f3a;font-size:13.5px;font-weight:700;line-height:1.35;padding:7px 12px;border-radius:14px;box-shadow:0 6px 18px #0006;transition:opacity .25s,transform .25s;text-align:center}
+.dbub:after{content:"";position:absolute;left:50%;bottom:-6px;margin-left:-6px;border:6px solid transparent;border-bottom:0;border-top-color:#fffaf0}
+.dbub.on{opacity:1;transform:translate(-50%,0) scale(1)}
+.dfx{position:absolute;font-size:18px;pointer-events:none;z-index:2;animation:dfly 1.3s ease-out forwards;opacity:0}
+@keyframes dfly{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-70px) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){.live *,.dart svg,.dfx{animation:none!important}}
 </style>
+
 <script>
 {
 const LOCAL=true;
@@ -2374,13 +2407,13 @@ function dragonBody(D,stage,u){
   if(stage===4||D.rar==="UR")o+=`<circle cx="100" cy="104" r="80" fill="url(#${u}hl)"/>`;
   if(stage===4)o+=`<ellipse cx="100" cy="178" rx="70" ry="9" fill="none" stroke="${c.a}" stroke-opacity=".6" stroke-width="2" filter="url(#${u}gl)"/>`;
   o+=`<ellipse cx="100" cy="179" rx="62" ry="7" fill="#000" opacity=".35"/>`;
-  o+=`<g transform="translate(100,178) scale(${SC}) translate(-100,-178)">`;
+  o+=`<g transform="translate(100,178) scale(${SC}) translate(-100,-178)"><g class="dbr" style="transform-origin:100px 178px">`;
   const W=[cx+rx*.12,cy-ry*.72];
-  if(g.wing)o+=`<g transform="translate(${W[0]-12},${W[1]+2}) scale(${(WSC*.9).toFixed(2)}) rotate(-18)">${wingSVG(g.wing,c,u,1)}</g>`;
+  if(g.wing)o+=`<g class="dwb" style="transform-origin:${W[0]-12}px ${W[1]+2}px"><g transform="translate(${W[0]-12},${W[1]+2}) scale(${(WSC*.9).toFixed(2)}) rotate(-18)">${wingSVG(g.wing,c,u,1)}</g></g>`;
   const S=[cx-rx+8,cy+10],long=g.body===2,E=long?[S[0]-66,S[1]-36]:[S[0]-48,S[1]-30];
   const tp=long?`M${S} C${S[0]-40},${S[1]+30} ${S[0]-78},${S[1]+12} ${E}`:`M${S} C${S[0]-30},${S[1]+22} ${S[0]-58},${S[1]+6} ${E}`;
-  o+=`<path d="${tp}" stroke="${c.d}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="${tp}" stroke="${c.m}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
-  o+=`<g transform="translate(${E}) rotate(-12)">${tipSVG(g.tail,c,u)}</g>`;
+  o+=`<g class="dtl" style="transform-origin:${S[0]}px ${S[1]}px">`;o+=`<path d="${tp}" stroke="${c.d}" stroke-width="15" fill="none" stroke-linecap="round"/><path d="${tp}" stroke="${c.m}" stroke-width="10" fill="none" stroke-linecap="round"/>`;
+  o+=`<g transform="translate(${E}) rotate(-12)">${tipSVG(g.tail,c,u)}</g></g>`;
   o+=`<ellipse cx="${cx-rx*.45}" cy="${cy+ry*.55}" rx="13" ry="${(ry*.6).toFixed(1)}" fill="${c.m}" stroke="${c.d}" stroke-width="1.5"/><ellipse cx="${cx-rx*.45+5}" cy="${cy+ry+5}" rx="12" ry="5" fill="${c.d}"/>`;
   o+=`<clipPath id="${u}bc"><ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}"/></clipPath>`;
   o+=`<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="url(#${u}bg)" stroke="${c.d}" stroke-width="1.5"/>`;
@@ -2397,7 +2430,7 @@ function dragonBody(D,stage,u){
   if(g.spk&&stage>=2)for(let i=0;i<5;i++){const a=Math.PI*(1.15+i*.13),x=cx+rx*Math.cos(a),y=cy+ry*Math.sin(a),nx=Math.cos(a),ny=Math.sin(a),tx=-ny,ty=nx;
     const b1=`${(x+tx*4).toFixed(1)},${(y+ty*4).toFixed(1)}`,b2=`${(x-tx*4).toFixed(1)},${(y-ty*4).toFixed(1)}`,tip=`${(x+nx*11).toFixed(1)},${(y+ny*11).toFixed(1)}`;
     o+=g.spk===1?`<path d="M${b1} L${tip} L${b2}Z" fill="${c.d}"/>`:g.spk===2?`<path d="M${b1} Q${tip} ${b2}Z" fill="${c.a}" fill-opacity=".8"/>`:`<path d="M${b1} L${tip} L${b2}Z" fill="${c.a}" fill-opacity=".85" stroke="${c.l}" stroke-width=".6"/>`}
-  if(g.wing)o+=`<g transform="translate(${W[0]},${W[1]}) scale(${WSC}) rotate(-6)">${wingSVG(g.wing,c,u,0)}</g>`;
+  if(g.wing)o+=`<g class="dwf" style="transform-origin:${W[0]}px ${W[1]}px"><g transform="translate(${W[0]},${W[1]}) scale(${WSC}) rotate(-6)">${wingSVG(g.wing,c,u,0)}</g></g>`;
   const N0=[cx+rx*.5,cy-ry*.55],H=[hx-6,hy+8],Q=[N0[0]+14,(N0[1]+H[1])/2+6];
   o+=`<path d="M${N0} Q${Q} ${H}" stroke="${c.d}" stroke-width="${NW+3}" stroke-linecap="round" fill="none"/><path d="M${N0} Q${Q} ${H}" stroke="${c.m}" stroke-width="${NW}" stroke-linecap="round" fill="none"/><path d="M${N0[0]+4},${N0[1]+3} Q${Q[0]+4},${Q[1]+3} ${H[0]+4},${H[1]+4}" stroke="${c.b}" stroke-width="${(NW*.38).toFixed(1)}" stroke-linecap="round" fill="none" opacity=".75"/>`;
   if(g.body!==3)o+=`<path d="M${cx+rx*.45},${cy+ry*.2} L${cx+rx*.5},${cy+ry+3}" stroke="${c.d}" stroke-width="12" stroke-linecap="round"/><path d="M${cx+rx*.45},${cy+ry*.2} L${cx+rx*.5},${cy+ry+3}" stroke="${c.m}" stroke-width="8" stroke-linecap="round"/><ellipse cx="${cx+rx*.5+4}" cy="${cy+ry+6}" rx="10" ry="4.5" fill="${c.d}"/>`;
@@ -2408,10 +2441,10 @@ function dragonBody(D,stage,u){
   hd+=`<path d="M${hx+4},${hy+9} Q${hx+18},${hy+13} ${hx+28},${hy+7}" stroke="${c.d}" stroke-width="1.6" fill="none"/><circle cx="${hx+25}" cy="${hy+1}" r="1.6" fill="${c.d}"/>`;
   hd+=`<path d="M${hx-3},${hy-9} Q${hx+5},${hy-13} ${hx+12},${hy-7}" stroke="${c.d}" stroke-width="2.6" stroke-linecap="round" fill="none"/>`;
   const ex=hx+4,ey=hy-3,gw=stage===4?` filter="url(#${u}gl)"`:"";
-  hd+=g.eye===0?`<circle cx="${ex}" cy="${ey}" r="4.6" fill="#fff"${gw}/><circle cx="${ex+1}" cy="${ey}" r="2.5" fill="#141018"/><circle cx="${ex+2}" cy="${ey-1.2}" r=".9" fill="#fff"/>`
+  hd+=`<g class="dey" style="transform-origin:${ex}px ${ey}px">`;hd+=g.eye===0?`<circle cx="${ex}" cy="${ey}" r="4.6" fill="#fff"${gw}/><circle cx="${ex+1}" cy="${ey}" r="2.5" fill="#141018"/><circle cx="${ex+2}" cy="${ey-1.2}" r=".9" fill="#fff"/>`
      :g.eye===1?`<circle cx="${ex}" cy="${ey}" r="4.6" fill="${c.a}"${gw}/><ellipse cx="${ex+.5}" cy="${ey}" rx="1.1" ry="3.8" fill="#141018"/>`
-     :`<circle cx="${ex}" cy="${ey}" r="4.6" fill="${c.a}" filter="url(#${u}gl)"/><circle cx="${ex}" cy="${ey}" r="1.6" fill="#fff"/>`;
-  o+=`<g transform="translate(${hx},${hy}) scale(${HS}) translate(${-hx},${-hy})">${hd}</g></g>`;
+     :`<circle cx="${ex}" cy="${ey}" r="4.6" fill="${c.a}" filter="url(#${u}gl)"/><circle cx="${ex}" cy="${ey}" r="1.6" fill="#fff"/>`;hd+=`</g>`;
+  o+=`<g class="dhd" style="transform-origin:${H[0]}px ${H[1]+6}px"><g transform="translate(${hx},${hy}) scale(${HS}) translate(${-hx},${-hy})">${hd}</g></g></g></g>`;
   return o;
 }
 function dragonSVG(D,stage,opt={}){
@@ -2447,7 +2480,7 @@ function uText(u){
 }
 function addNut(a,why){
   const P=partner();if(!P||a<=0)return;
-  P.o.n+=a;
+  P.o.n+=a;window.__fedFx=(window.__fedFx||0)+a;
   while(P.o.st<3&&P.o.n>=TH[P.o.st+1]){P.o.st++;P.o.h.push([today(),"進化為"+STAGE[P.o.st]]);EVQ.push({id:P.id,st:P.o.st})}
   gainToast(a,why);
 }
@@ -2574,7 +2607,7 @@ function renderDragon(){
     const nextName=o.st<4?(o.st===0?D.name.replace(/龍$/,"")+"幼龍":D.name+"・"+STAGE[o.st+1]):"";
     hero=`<div class="dhero" style="--rc:${RACE[D.r].col}">
       <div class="dtop"><span class="rbadge" style="--c:${RAR[D.rar].c}">${D.rar}</span><span class="race">${esc(RACE[D.r].n)}・${esc(RACE[D.r].en)}</span></div>
-      <div class="dart">${dragonSVG(D,o.st,{crack:o.st===0?Math.min(3,Math.floor(o.n/34)):0})}</div>
+      <div class="dart" data-dtap title="點我互動"><div class="dbub" id="dbub"></div>${dragonSVG(D,o.st,{cls:"live",crack:o.st===0?Math.min(3,Math.floor(o.n/34)):0})}</div>
       <h2 class="ftitle">${esc(D.name)}<small>${esc(STAGE[o.st])}・${esc(D.en)}</small></h2>
       <div class="nbar"><i style="width:${pct.toFixed(1)}%"></i></div>
       <div class="nrow"><span>目前養分 <b>${o.n}</b>${o.st<4?` / ${nx}`:""}</span><span>${esc(goal)}</span></div>
@@ -2599,7 +2632,7 @@ function renderDragon(){
   else if(dTab==="nest")body=`<div class="panel"><div class="ph"><h3>孵化室</h3><span class="mute small">已擁有 ${owned.length} / 50</span></div>
     <div class="nestg">${owned.map(id=>{const D=DBY[id],o=GAME.own[id];return`<button class="nestc ${id===GAME.partner?"on":""}" data-partner="${id}" style="--rc:${RACE[D.r].col}">${dragonSVG(D,o.st,{anim:false})}<b>${esc(D.name)}</b><span>${esc(STAGE[o.st])}・${o.n}</span></button>`}).join("")}</div>
     <p class="mute small">點一下切換培育中的龍，養分只會給培育中的那一隻。</p><button class="bgh wide" data-go="dex">打開完整圖鑑（50 隻）</button></div>`;
-  else body=`<div class="panel"><div class="ph"><h3>文字大小</h3><span class="mute small">只調整內容字體・v15</span></div>
+  else body=`<div class="panel"><div class="ph"><h3>文字大小</h3><span class="mute small">只調整內容字體・v16</span></div>
     <div class="seg" style="display:flex">${[["0.5","極小"],["0.65","很小"],["0.8","小"],["1","標準"],["1.15","大"]].map(([v,x])=>`<button style="flex:1" class="${String(+(localStorage.getItem("uiScale")||1))===v?"on":""}" data-uis="${v}">${x}</button>`).join("")}</div>
     <p class="mute small">手機的字型設定很大時，App 會自動縮回；如果字還是太大，直接選「很小」或「極小」。</p><div class="ph" style="margin-top:10px"><h3>上下留白</h3><span class="mute small">上面或下面被遮住時調整</span></div><div class="seg" style="display:flex">${[["-1","自動"],["0","不留"],["24","少"],["40","中"],["56","多"]].map(([v,x])=>`<button style="flex:1" class="${String(+(localStorage.getItem("padB")||-1))===v?"on":""}" data-pad="${v}">${x}</button>`).join("")}</div><p class="mute small" id="uidiag"></p></div>
   <div class="panel"><div class="ph"><h3>安裝到手機</h3></div><button class="bin wide hide" data-install>安裝龍族學院到手機</button><p class="mute small">如果沒有出現安裝按鈕：在手機 Chrome 點右上角「⋮」→「安裝應用程式」或「加到主畫面」。</p></div>
@@ -2650,6 +2683,7 @@ function dexDetail(id,st){
 /* ---------- 龍族事件 ---------- */
 function dragonClick(t){
   if(quizClick(t))return true;
+  const dtp=t.closest("[data-dtap]");if(dtp){petDragon(dtp);return true}
   const pk=t.closest("[data-pick]");if(pk){const id=pk.dataset.pick;GAME.own[id]={n:0,st:0,got:today(),h:[[today(),"選為第一顆龍蛋"]]};GAME.partner=id;checkUnlocks();EVQ=EVQ.filter(e=>e.id!==id);saveGame();renderDragon();toast("你的第一顆龍蛋到手了！答對題目就能餵養牠");return true}
   const pt=t.closest("[data-partner]");if(pt){GAME.partner=pt.dataset.partner;saveGame();if($("modal").classList.contains("open"))closeModal();render();toast("現在培育："+DBY[GAME.partner].name);return true}
   if(t.closest("[data-feed]")){const P=partner();dSub="quiz";renderDragon();runQuiz("dq",itemsFor(P?P.D.r:"S",6).concat(itemsFor("S",4)),{onDone:()=>{dSub="home";renderDragon()}});return true}
@@ -2673,6 +2707,34 @@ function dragonClick(t){
   return false;
 }
 document.addEventListener("change",e=>{const s=e.target.closest("[data-dxs]");if(s){DX[s.dataset.dxs]=s.value;renderDex()}});
+
+/* ---------- 龍的生命感 ---------- */
+const PET={n:0,greeted:false};
+function dMood(){try{rollDaily();const k=GAME.led.k.length;return k===0?"hungry":k>=10?"happy":"ok"}catch(e){return"ok"}}
+function dSay(t,ms){const b=$("dbub");if(!b)return;b.textContent=t;b.classList.remove("on");void b.offsetWidth;b.classList.add("on");clearTimeout(dSay.t);dSay.t=setTimeout(()=>b.classList.remove("on"),ms||3200)}
+function dFx(a,chars,n){const r=a.getBoundingClientRect();for(let i=0;i<(n||6);i++){const s=document.createElement("span");s.className="dfx";s.textContent=chars[i%chars.length];s.style.left=(30+Math.random()*40)+"%";s.style.top=(35+Math.random()*25)+"%";s.style.setProperty("--dx",(Math.random()*80-40)+"px");s.style.animationDelay=(i*60)+"ms";a.appendChild(s);setTimeout(()=>s.remove(),1600)}}
+function dAnim(a,cls){a.classList.remove(cls);void a.offsetWidth;a.classList.add(cls);setTimeout(()=>a.classList.remove(cls),900)}
+function todayPick(){try{const ws=batchWords(latestBatch());if(ws&&ws.length)return ws[Math.floor(Math.random()*ws.length)]}catch(e){}return null}
+function dragonLife(){
+  const a=document.querySelector("#dBox .dart");if(!a)return;const P=partner();if(!P)return;
+  const m=dMood();a.classList.remove("hungry","happy","ok");a.classList.add(m);if(P.o.st===0)a.classList.add("egg");
+  if(window.__fedFx>0){const n=window.__fedFx;window.__fedFx=0;setTimeout(()=>{dAnim(a,"eat");dFx(a,P.o.st===0?["✨","💫"]:["💖","✨","🍖"],8);dSay(P.o.st===0?`蛋殼在發光！+${n} 養分`:`好吃！謝謝你 +${n} 養分`)},250);return}
+  if(!PET.greeted){PET.greeted=true;const h=new Date().getHours();setTimeout(()=>{
+    if(P.o.st===0)dSay(m==="hungry"?"（蛋裡好安靜…答對題目叫醒牠）":"（蛋輕輕動了一下…）");
+    else if(m==="hungry")dSay(h<11?"早安…肚子好餓，來餵我 10 題吧 🍖":"今天還沒吃東西耶…餵我 10 題好嗎？");
+    else if(h>=21)dSay("晚上複習時間到了 🌙 一起把今天的字再看一次");
+    else if(h<11)dSay("早安！今天的新單字準備好了 ☀️");
+    else dSay(m==="happy"?"今天吃得好飽！你好認真 ✨":"再多答幾題，我就快長大了！")},400)}
+}
+function petDragon(a){
+  const P=partner();if(!P)return;PET.n++;
+  if(P.o.st===0){dAnim(a,"knock");const need=Math.max(0,100-P.o.n);dSay(["咚…咚…裡面有動靜！",`再 ${need} 點養分就孵化了`,"蛋殼暖暖的…"][PET.n%3]);dFx(a,["✨"],3);return}
+  dAnim(a,PET.n%3===0?"spin":"jump");dFx(a,["💖","✨","⭐"],5);
+  const w=todayPick();
+  if(PET.n%2===0&&w){dSay(`吼！${w.w} = ${w.z}`,3800);try{speak(w.w)}catch(e){}}
+  else{const nx=P.o.st<3?TH[P.o.st+1]-P.o.n:0;dSay([`嘿嘿，好癢！`,nx>0?`再 ${nx} 點我就要進化了！`:"我已經很強了，帶我去打 BOSS！","摸摸頭～今天也一起加油","吼～我也想學英文！"][PET.n%4])}
+}
+{const _rd=renderDragon;renderDragon=function(){_rd();try{dragonLife()}catch(e){}}}
 
 rebuild();render();
 
