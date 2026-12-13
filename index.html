@@ -135,7 +135,7 @@ nav#nav button{min-height:48px;font-size:10.5px}nav#nav button svg{width:22px;he
 [data-next],[data-qnext],[data-gnext],[data-again],[data-qdone],[data-gstart]{position:sticky;bottom:calc(72px + env(safe-area-inset-bottom));z-index:6;box-shadow:0 6px 20px #000a}
 .learn .acts{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));z-index:6;background:var(--card);padding:6px 0 2px}
 .deck{height:calc(var(--H,100dvh) - 230px)!important}#tnList .deck{height:calc(var(--H,100dvh) - 300px)!important}.gdeck{height:calc(var(--H,100dvh) - 262px)!important}
-</style>
+html,body{height:var(--H,100dvh)!important;overflow:hidden!important}body{display:flex;flex-direction:column}#scr{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}nav#nav{position:relative!important;flex:none}main{padding-bottom:20px!important}</style>
 <script>
 (function(){function fit(){var p=1;try{p=+(localStorage.getItem("uiScale")||1)||1}catch(e){}
 var w=window.innerWidth,z=(w<370?w/390:1)*p;z=Math.max(.45,Math.min(1.3,z));
@@ -306,6 +306,7 @@ nav button.on{background:var(--magic);color:#fff;font-weight:700;box-shadow:0 0 
 </section>
 
 </main>
+<script>(function(){var m=document.querySelector("main"),n=document.getElementById("nav"),w=document.createElement("div");w.id="scr";m.parentNode.insertBefore(w,m);w.appendChild(m);document.body.insertBefore(n,w.nextSibling)})()</script>
 <div id="toasts" aria-live="polite"></div>
 <div id="modal"><div class="mback" data-close></div><div class="mpanel" id="mBody"></div></div>
 <style>
@@ -1844,7 +1845,7 @@ function renderToday(){
     <div class="lb">${body}</div></div>
     <div class="lnav"><button data-lnav="-1">← 上一個</button><button data-lnav="1">跳過 →</button></div>`;
 }
-function learnGo(d){const ws=batchWords(latestBatch());if(!ws.length)return;L={i:(L.i+d+ws.length)%ws.length,step:0,ans:null};renderToday();speak(ws[L.i].w);const y=$("v-today").getBoundingClientRect().top+scrollY-60;if(scrollY>y)scrollTo({top:y})}
+function learnGo(d){const ws=batchWords(latestBatch());if(!ws.length)return;L={i:(L.i+d+ws.length)%ws.length,step:0,ans:null};renderToday();speak(ws[L.i].w);const S=$("scr"),y=$("v-today").getBoundingClientRect().top-S.getBoundingClientRect().top+S.scrollTop-10;if(S.scrollTop>y)S.scrollTo({top:y})}
 
 /* ---------- tonight ---------- */
 let tnFilter="all";
