@@ -58,6 +58,54 @@ main{padding-bottom:110px!important}
 .tc-acts{position:sticky;bottom:82px;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px;z-index:5}
 .tc-acts button{min-height:58px;font-size:18px;border-radius:16px;box-shadow:0 6px 20px #0008}
 .donebar{background:#0e2a22;border:1px solid #2f8a5a;color:#9ff0c0;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-size:14px}
+
+.dkbar{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:8px}.dkbar .chip{min-height:36px;font-size:13px;padding:0 12px}.dkhint{margin-left:auto}
+.deck{display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;gap:12px;height:calc(100dvh - 262px);min-height:400px;scrollbar-width:none;overscroll-behavior-x:contain;outline:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;min-width:0;scroll-snap-align:center;scroll-snap-stop:always;height:100%}
+.sl-in{position:relative;height:100%;display:flex;flex-direction:column;background:radial-gradient(360px 240px at 50% 0%,#2a3a7a55,transparent 70%),linear-gradient(180deg,#141f42,#0d1430);border:1px solid #2c3a66;border-radius:24px;padding:16px 18px 14px}
+.slide.ok .sl-in{box-shadow:inset 0 0 0 2px var(--ok)}.slide.re .sl-in{box-shadow:inset 0 0 0 2px var(--re)}
+.sl-top{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.slide.ok .sl-st{color:var(--ok)}.slide.re .sl-st{color:var(--re)}
+.sl-w{font:800 clamp(34px,11vw,52px)/1.08 Archivo,sans-serif;color:var(--led);margin-top:12px;padding-inline-end:58px;overflow-wrap:anywhere;cursor:pointer}
+.sl-m{display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:var(--mute);margin-top:6px;font-size:14px}
+.sl-say{position:absolute;right:16px;top:42px;width:50px;height:50px;border-radius:50%;background:#26325a;color:#fff;display:grid;place-items:center}
+.sl-body{flex:1;min-height:0;overflow-y:auto;margin-top:10px;overscroll-behavior:contain}
+.sl-cover{width:100%;height:100%;min-height:120px;border:1.5px dashed #3a4a7a;border-radius:18px;color:var(--mute);font-size:17px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.sl-cover small{font-size:13px}
+.slide:not(.rev) .sl-ans{display:none}.slide.rev .sl-cover{display:none}
+.sl-acts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.sl-acts button{min-height:56px;font-size:17px;border-radius:16px}
+.slide.ok [data-dmark=ok],.slide.re [data-dmark=re]{outline:3px solid #fff8}
+.sl-end{align-items:center;justify-content:center;text-align:center}
+.dknav{display:flex;justify-content:center;align-items:center;gap:18px;margin-top:6px;font:700 14px Archivo,sans-serif;color:var(--mute)}
+.dknav button{width:44px;font-size:26px;color:#c9d3f2}
+
+.gidx{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}.gidx::-webkit-scrollbar{display:none}.gidx .chip{flex:none;min-height:36px;font-size:13px}
+.gn-t{font:900 26px "Noto Serif TC",serif;margin:10px 0 0;color:var(--led)}
+.gn-r{margin:4px 0 0;padding-left:20px;display:grid;gap:6px;font-size:15.5px}
+.gn-ex{display:grid;gap:8px;margin-top:12px}
+.gn-ex>div{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;align-items:start;background:var(--soft);border-radius:12px;padding:8px 10px}
+.gn-say{width:40px;min-height:40px;background:#26325a;color:#fff;border-radius:50%;display:grid;place-items:center}
+.gn-trap{margin-top:12px;padding:10px 12px;border-radius:12px;background:#2a1a0e;border:1px solid #6a4214;color:#ffd2a1;font-size:14.5px}
+.gn-trap b{display:block;color:var(--re);margin-bottom:2px}
+.sl-acts.one{grid-template-columns:1fr}
+.gdeck{height:calc(100dvh - 300px)}
+
+#sync{display:none}
+main{padding-top:10px!important}
+.head{margin:0 0 10px!important;align-items:center!important}
+.head h2{font-size:20px!important}
+.head p{font-size:12.5px!important}
+.deck{height:calc(100dvh - 250px)!important;min-height:380px}
+.gdeck{height:calc(100dvh - 285px)!important}
+.goalp{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.goalp .ring{width:72px;height:72px;position:relative}.goalp .ring svg{width:72px;height:72px;transform:rotate(-90deg)}.goalp .ring b{position:absolute;inset:0;display:grid;place-items:center;font:800 14px Archivo,sans-serif;color:var(--led)}
+.goalp .gt strong{font:800 26px Archivo,sans-serif;color:#fff}.goalp .gt{font-size:14px;color:var(--mute)}
+.goalp .gs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:6px;font-size:12px;color:var(--mute)}.goalp .gs b{display:block;font:700 17px Archivo,sans-serif;color:#fff}
+#v-tonight>.wd{padding:8px 12px;margin-bottom:8px}#v-tonight>.wd .bar2{margin:6px 0 2px;height:8px}#tnDetail{display:none}
+#v-tonight .head p{display:none}
+#tnList .deck{height:calc(100dvh - 330px)!important;min-height:340px}
 </style>
 </head>
 <body>
@@ -81,11 +129,7 @@ nav button{font-size:14.5px;padding:0 4px;color:var(--mute);line-height:1.2}
 nav button.on{background:var(--magic);color:#fff;font-weight:700;box-shadow:0 0 18px #5a6cff55}
 .sync{font-size:13px;color:var(--mute);margin:8px 2px 12px}
 </style>
-<header class="appbar">
-  <div class="ring sm"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#2e3757" stroke-width="4"/><circle id="gArc" cx="18" cy="18" r="15.5" fill="none" stroke="#ffd76a" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100"/></svg><b id="gPct">0%</b></div>
-  <div class="abt"><b>多益龍族學院</b><span>已學會 <b id="gOk">0</b>/2,650・需複習 <b id="gRe">0</b>・每天 <b id="gPace">0</b> 字<span id="gDays" class="hide"></span></span></div>
-  <button class="instb hide" data-install>安裝</button>
-</header>
+
 <nav id="nav"><button data-v="dragon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18c3-1 5-4 6-8l2-6 2 5c2 1 4 3 4 6-3 0-4 1-5 3H4z"/><circle cx="13" cy="9" r=".8" fill="currentColor"/></svg><span>龍族</span></button><button data-v="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>今日</span></button><button data-v="tonight"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg><span>晚上</span></button><button data-v="bank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M5 17a3 3 0 0 1 3-3h11"/></svg><span>單字庫</span></button><button data-v="practice"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></svg><span>練習</span></button><button data-v="grammar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20 9 4h2l5 16M6.5 13h7"/><path d="M18 9v6M15 12h6"/></svg><span>文法</span></button></nav>
 <p class="sync" id="sync">連線中…</p><span id="subline" class="hide"></span>
 
@@ -183,7 +227,7 @@ nav button.on{background:var(--magic);color:#fff;font-weight:700;box-shadow:0 0 
 <section id="v-dex" class="hide"><div id="dexBox"></div></section>
 <section id="v-today" class="hide">
   <div class="head"><div><h2 id="tdTitle">今日 50 字</h2><p id="tdSub"></p></div>
-    <div class="seg"><button data-tm="learn" class="on">學習模式</button><button data-tm="list">清單</button></div></div>
+    <div class="seg"><button data-tm="deck" class="on">滑卡</button><button data-tm="learn">學習模式</button><button data-tm="list">清單</button></div></div>
   <div id="tdBox"></div>
 </section>
 
@@ -194,12 +238,12 @@ nav button.on{background:var(--magic);color:#fff;font-weight:700;box-shadow:0 0 
     <div class="bar2"><i id="tnOk" style="background:var(--ok);width:0"></i><i id="tnRe" style="background:var(--re);width:0"></i></div>
     <div style="font-size:14px;color:var(--mute)" id="tnDetail"></div>
   </div>
-  <div class="tools"><div class="seg"><button class="on" data-tmode="card">逐張複習</button><button data-tmode="list">清單</button></div><div class="seg hide" id="tnFil"><button class="on" data-tf="all">全部</button><button data-tf="none">還沒勾</button><button data-tf="re">需複習</button><button data-tf="ok">已學會</button></div></div>
+  <div class="tools"><div class="seg"><button class="on" data-tmode="card">滑卡複習</button><button data-tmode="list">清單</button></div><div class="seg hide" id="tnFil"><button class="on" data-tf="all">全部</button><button data-tf="none">還沒勾</button><button data-tf="re">需複習</button><button data-tf="ok">已學會</button></div></div>
   <div id="tnList"></div>
 </section>
 
 <section id="v-bank" class="hide">
-  <div class="head"><div><h2>單字庫</h2><p id="bkSub"></p></div><button class="chip" data-cover>全部遮住自測</button></div>
+  <div class="head"><div><h2>單字庫</h2><p id="bkSub"></p></div><div class="seg"><button data-bm="list" class="on">列表</button><button data-bm="deck">滑卡</button></div></div>
   <div class="tools">
     <select id="bkSt" aria-label="狀態篩選"><option value="all">全部狀態</option><option value="re">只看需複習</option><option value="ok">只看已學會</option><option value="none">還沒標記</option></select>
     <select id="bkSrc" aria-label="來源篩選"></select>
@@ -219,9 +263,10 @@ nav button.on{background:var(--magic);color:#fff;font-weight:700;box-shadow:0 0 
 </section>
 
 <section id="v-grammar" class="hide">
-  <div class="head"><div><h2>文法測驗</h2><p>Part 5 題型，每輪 10 題，每題附解析</p></div></div>
-  <div class="tools" id="gTopics"></div>
-  <div id="gBox"></div>
+  <div class="head"><div><h2 id="gTitle">文法複習區</h2><p id="gSubT">16 個必考重點，左右滑動看下一張</p></div><div class="seg"><button data-gm="notes" class="on">文法筆記</button><button data-gm="test">文法測驗</button></div></div>
+  <div id="gNotes"></div>
+  <div class="tools hide" id="gTopics"></div>
+  <div id="gBox" class="hide"></div>
 </section>
 
 </main>
@@ -330,6 +375,12 @@ textarea{width:100%;margin-top:8px;font:12px/1.4 monospace;padding:10px;border-r
 .dtabs{display:flex;width:100%;margin-bottom:12px}.dtabs button{flex:1;padding:0 6px}
 .nestg{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.nestg .nestc{width:auto}
 .dhero{padding:14px 16px}.dhero .ftitle{font-size:24px;margin-top:0}.nextg{margin-top:8px;padding:8px 12px}.dacts{margin:10px 0 4px}.hint1{margin:4px 0 0;text-align:center}
+.intro2{text-align:center;margin:4px 0 12px}.intro2 .ftitle{font-size:24px;margin:2px 0}
+.starters{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.starter{padding:8px 4px 10px;border-radius:16px}.starter .dsvg{max-width:78px}.starter b{font-size:14px}.starter span{display:none}
+.starter{width:calc(33.33% - 6px)}
+.dart{max-width:190px}
+@media(max-height:760px){.dart{max-width:160px}}
 </style>
 <script>
 {
@@ -1661,7 +1712,7 @@ function related(w){
 function setStatus(k,patch){
   const w=BYK.get(k);if(!w)return;
   ST[k]={l:0,d:0,wr:0,s:"",...ST[k],...patch};
-  saveLocal();patchRow(k);renderStats();renderTonightProg();try{gameAfterStatus()}catch(e){}
+  saveLocal();patchRow(k);patchDecks(k);renderStats();renderTonightProg();try{gameAfterStatus()}catch(e){}
   if(mode!=="db")return;
   PEND[k]=ST[k];
   const ch=w.ch,val=ST[k];
@@ -1708,16 +1759,16 @@ function card(w,cp){
 function patchRow(k){document.querySelectorAll(`.wd[data-k="${k}"]`).forEach(el=>{const t=document.createElement("div");t.innerHTML=card(BYK.get(k),el.dataset.c==="1");el.replaceWith(t.firstElementChild)})}
 
 /* ---------- stats ---------- */
+function goalStats(){let ok=0,re=0;for(const w of WORDS){const s=stOf(w.k);if(s==="ok")ok++;else if(s==="re")re++}
+  const days=Math.max(1,Math.ceil((END-new Date())/864e5));return{ok,re,days,pace:Math.max(0,Math.ceil((GOAL-ok)/days)),pct:Math.min(100,ok/GOAL*100)}}
 function renderStats(){
-  let ok=0,re=0;for(const w of WORDS){const s=stOf(w.k);if(s==="ok")ok++;else if(s==="re")re++}
-  const days=Math.max(1,Math.ceil((END-new Date())/864e5)),pct=Math.min(100,ok/GOAL*100);
-  $("gOk").textContent=ok.toLocaleString();$("gRe").textContent=re;$("gDays").textContent=days;
-  $("gPace").textContent=Math.max(0,Math.ceil((GOAL-ok)/days));
-  $("gPct").textContent=(pct<10?pct.toFixed(1):Math.round(pct))+"%";$("gArc").setAttribute("stroke-dasharray",pct+" 100");
+  const g=goalStats(),set=(id,v)=>{const el=$(id);if(el)el.textContent=v};
+  set("gOk",g.ok.toLocaleString());set("gRe",g.re);set("gDays",g.days);set("gPace",g.pace);set("gPct",(g.pct<10?g.pct.toFixed(1):Math.round(g.pct))+"%");
+  const a=$("gArc");if(a)a.setAttribute("stroke-dasharray",g.pct+" 100");
 }
 
 /* ---------- today ---------- */
-let tm="learn",L={i:0,step:0,ans:null};
+let tm="deck",L={i:0,step:0,ans:null};
 function renderToday(){
   const b=latestBatch(),ws=batchWords(b);
   document.querySelectorAll("[data-tm]").forEach(x=>x.classList.toggle("on",x.dataset.tm===tm));
@@ -1726,6 +1777,7 @@ function renderToday(){
   $("tdTitle").textContent=isT?"今日 50 字":"最近一批 50 字";
   let n=0;ws.forEach(w=>{if(stOf(w.k))n++});
   $("tdSub").textContent=b.date+"・已標記 "+n+" / "+ws.length+(isT?"":"・今天的新字 8:00 送達");
+  if(tm==="deck"){$("tdBox").innerHTML=deckHTML("td",ws,{start:Math.max(0,ws.findIndex(w=>!stOf(w.k)))});initDeck("td");return}
   if(tm==="list"){$("tdBox").innerHTML=`<div class="tools"><button class="chip" data-cover>全部遮住自測</button></div>`+ws.map(card).join("");return}
   if(L.i>=ws.length)L.i=0;
   const w=ws[L.i],q=w.q;
@@ -1769,17 +1821,8 @@ function renderTonight(){
   $("tnFil").classList.toggle("hide",tnMode==="card");$("tnCov").classList.toggle("hide",tnMode==="card");
   if(tnMode==="card"){
     if(!ws.length){$("tnList").innerHTML=`<div class="empty">今天的單字還沒送達。</div>`;return}
-    if(TNI<0||TNI>=ws.length){TNI=ws.findIndex(w=>!stOf(w.k));if(TNI<0)TNI=0}
     const allDone=ws.every(w=>stOf(w.k));
-    const w=ws[TNI],s=stOf(w.k);
-    $("tnList").innerHTML=`${allDone?`<div class="donebar">今晚 50 個字都勾完了！可以再看一次需複習的字，或去龍族頁看看你的龍。</div>`:""}
-    <div class="tcard ${s}"><div class="tc-top"><span>${TNI+1} / ${ws.length}</span><span>${s==="ok"?"已學會":s==="re"?"需複習":"還沒勾"}</span></div>
-      <div class="tc-w">${esc(w.w)}</div><div class="tc-m">${w.ipa?`<span class="ipa">${esc(w.ipa)}</span>`:""}<span>${esc(w.p)}</span></div>
-      <button class="tc-say" data-tsay aria-label="發音">${SPK}</button>
-      ${TNR?`<div class="tc-d">${detail(w)}</div>`:`<button class="tc-rev" data-trev>先想中文意思<br><small>點這裡翻開答案</small></button>`}
-    </div>
-    <div class="tc-acts"><button class="bre" data-tmark="re">需複習</button><button class="bok" data-tmark="ok">已學會</button></div>
-    <div class="lnav"><button data-tmv="-1">← 上一個</button><button data-tmv="1">下一個 →</button></div>`;
+    $("tnList").innerHTML=(allDone?`<div class="donebar">今晚 50 個字都勾完了！可以再滑一次，或去龍族頁看看你的龍。</div>`:"")+deckHTML("tn",ws,{start:Math.max(0,ws.findIndex(w=>!stOf(w.k))),skipDone:1});initDeck("tn");
     return;
   }
   if(tnFilter!=="all")ws=ws.filter(w=>tnFilter==="none"?!stOf(w.k):stOf(w.k)===tnFilter);
@@ -1804,9 +1847,12 @@ function bankList(){
     if(q&&!(w.w.toLowerCase().includes(q)||w.z.includes(q)))return false;
     return true});
 }
+let bkMode="list";
 function renderBank(){
   const l=bankList();
   $("bkSub").textContent=`共 ${WORDS.length.toLocaleString()} 字・符合 ${l.length} 字`;
+  document.querySelectorAll("[data-bm]").forEach(x=>x.classList.toggle("on",x.dataset.bm===bkMode));
+  if(bkMode==="deck"){$("bkMore").classList.add("hide");$("bkList").innerHTML=l.length?deckHTML("bk",l.slice(0,150),{start:0,more:l.length>150}):`<div class="empty">沒有符合的單字。</div>`;initDeck("bk");return}
   $("bkList").innerHTML=l.length?l.slice(0,bkN).map(w=>card(w,1)).join(""):`<div class="empty">沒有符合的單字。</div>`;
   $("bkMore").classList.toggle("hide",l.length<=bkN);
 }
@@ -1905,6 +1951,104 @@ function renderGrammar(){
   ${G.ans!==null?`<div class="why"><b>${G.ans===q[3]?"答對了！":"正確答案："+esc(q[2][q[3]])}</b> ${esc(q[4])}</div><button class="bin" style="width:100%;min-height:52px" data-gnext>下一題</button>`:""}`;
 }
 
+
+/* ---------- 滑卡 ---------- */
+let DCOVER=true,DAUTO=true;try{const v=JSON.parse(localStorage.getItem("toeicDeckOpt")||"{}");if(v.c===false)DCOVER=false;if(v.a===false)DAUTO=false}catch(e){}
+const saveDeckOpt=()=>{try{localStorage.setItem("toeicDeckOpt",JSON.stringify({c:DCOVER,a:DAUTO}))}catch(e){}};
+const STXT={ok:"已學會",re:"需複習","":"還沒勾"};
+function slideHTML(w,i,n){
+  const s=stOf(w.k);
+  return `<section class="slide ${s}${DCOVER?"":" rev"}" data-k="${w.k}"><div class="sl-in">
+   <div class="sl-top"><span>${i+1} / ${n}</span><span class="sl-st">${STXT[s]}</span></div>
+   <div class="sl-w">${esc(w.w)}</div>
+   <div class="sl-m">${w.ipa?`<span class="ipa">${esc(w.ipa)}</span>`:""}<span>${esc(w.p)}</span>${w.t?`<span class="tag ${TAGC[w.t]||""}">${esc(w.t)}</span>`:""}</div>
+   <button class="sl-say" data-dsay aria-label="發音">${SPK}</button>
+   <div class="sl-body"><button class="sl-cover" data-dcov>先想中文意思<small>點一下翻開答案</small></button><div class="sl-ans">${detail(w)}</div></div>
+   <div class="sl-acts"><button class="bre" data-dmark="re">需複習</button><button class="bok" data-dmark="ok">已學會</button></div>
+  </div></section>`;
+}
+function deckHTML(id,ws,o){
+  return `<div class="dkbar"><button class="chip ${DCOVER?"on":""}" data-dopt="c">遮住答案</button><button class="chip ${DAUTO?"on":""}" data-dopt="a">自動發音</button><span class="mute small dkhint">← 左右滑動換字 →</span></div>
+  <div class="deck" id="dk-${id}" data-start="${o.start||0}" ${o.skipDone?'data-skip="1"':""} tabindex="0" aria-roledescription="輪播">${ws.map((w,i)=>slideHTML(w,i,ws.length)).join("")}${o.more?`<section class="slide"><div class="sl-in sl-end"><b>已滑完前 150 個字</b><p class="mute">用上方的篩選或搜尋縮小範圍，或切回列表模式。</p></div></section>`:""}</div>
+  <div class="dknav"><button data-dnav="-1" aria-label="上一個">‹</button><span id="dkpos-${id}"></span><button data-dnav="1" aria-label="下一個">›</button></div>`;
+}
+let DKT=null;
+function deckIdx(dk){return Math.round(dk.scrollLeft/dk.clientWidth)}
+function deckGo(dk,i){const n=dk.children.length;i=Math.max(0,Math.min(n-1,i));dk.scrollTo({left:i*dk.clientWidth,behavior:matchMedia("(prefers-reduced-motion:reduce)").matches?"auto":"smooth"})}
+function deckSettled(dk){const i=deckIdx(dk),sl=dk.children[i];const pos=document.getElementById("dkpos-"+dk.id.slice(3));if(pos)pos.textContent=(i+1)+" / "+dk.children.length;
+  if(sl&&sl.dataset.k&&DAUTO&&dk.dataset.last!==String(i)){speak(BYK.get(sl.dataset.k).w)}dk.dataset.last=i}
+function initDeck(id){
+  const dk=document.getElementById("dk-"+id);if(!dk)return;
+  requestAnimationFrame(()=>{dk.scrollLeft=(+dk.dataset.start||0)*dk.clientWidth;dk.dataset.last=dk.dataset.start;const pos=document.getElementById("dkpos-"+id);if(pos)pos.textContent=((+dk.dataset.start||0)+1)+" / "+dk.children.length});
+  dk.addEventListener("scroll",()=>{clearTimeout(DKT);DKT=setTimeout(()=>deckSettled(dk),160)},{passive:true});
+}
+function patchDecks(k){
+  document.querySelectorAll(".slide[data-k]").forEach(sl=>{if(k&&sl.dataset.k!==k)return;const s=stOf(sl.dataset.k);sl.classList.remove("ok","re");if(s)sl.classList.add(s);const st=sl.querySelector(".sl-st");if(st)st.textContent=STXT[s]})
+}
+addEventListener("keydown",e=>{const dk=[...document.querySelectorAll(".deck")].find(d=>d.offsetParent);if(!dk||/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return;
+  if(e.key==="ArrowRight"){deckGo(dk,deckIdx(dk)+1);e.preventDefault()}else if(e.key==="ArrowLeft"){deckGo(dk,deckIdx(dk)-1);e.preventDefault()}});
+function deckClick(t){
+  const sl=t.closest(".slide[data-k]");
+  if(sl){const k=sl.dataset.k,dk=sl.parentElement;
+    if(t.closest("[data-dsay]")){speak(BYK.get(k).w);return true}
+    if(t.closest("[data-dcov]")){sl.classList.add("rev");speak(BYK.get(k).w);return true}
+    const m=t.closest("[data-dmark]");if(m){const v=m.dataset.dmark;setStatus(k,{s:stOf(k)===v?"":v});
+      if(stOf(k)){const i=[...dk.children].indexOf(sl);let nx=i+1;if(dk.dataset.skip){for(let j=i+1;j<dk.children.length;j++){const c=dk.children[j];if(c.dataset.k&&!stOf(c.dataset.k)){nx=j;break}}}
+        if(nx<dk.children.length)setTimeout(()=>deckGo(dk,nx),220)}
+      return true}
+    if(t.closest(".sl-w")){speak(BYK.get(k).w);return true}
+  }
+  const dn=t.closest("[data-dnav]");if(dn){const dk=dn.parentElement.previousElementSibling;deckGo(dk,deckIdx(dk)+ +dn.dataset.dnav);return true}
+  const op=t.closest("[data-dopt]");if(op){if(op.dataset.dopt==="c"){DCOVER=!DCOVER;document.querySelectorAll(".slide[data-k]").forEach(s=>s.classList.toggle("rev",!DCOVER))}else DAUTO=!DAUTO;saveDeckOpt();document.querySelectorAll(`[data-dopt="${op.dataset.dopt}"]`).forEach(b=>b.classList.toggle("on",op.dataset.dopt==="c"?DCOVER:DAUTO));return true}
+  const bm=t.closest("[data-bm]");if(bm){bkMode=bm.dataset.bm;renderBank();return true}
+  const gm=t.closest("[data-gm]");if(gm){gMode=gm.dataset.gm;renderGrammarView();return true}
+  const gj=t.closest("[data-gj]");if(gj){deckGo($("dk-gn"),+gj.dataset.gj);return true}
+  const gs=t.closest("[data-gsay]");if(gs){speak(gs.dataset.gsay);return true}
+  const gp=t.closest("[data-gpractice]");if(gp){gTopic=gp.dataset.gpractice;gMode="test";G=null;renderGrammarView();startGrammar();return true}
+  return false;
+}
+/* ---------- 文法複習區 ---------- */
+const GN=[
+["詞性判斷","詞性",["冠詞、所有格、形容詞、介系詞、及物動詞後面 → 名詞","冠詞 + ___ + 名詞 → 形容詞","be、remain、become、stay、seem、prove 後面 → 形容詞（主詞補語）","keep、make、find、consider + 受詞 + 形容詞（受詞補語）","修飾動詞、形容詞、分詞或整句 → 副詞","助動詞（will、can、must）後面 → 原形動詞","名詞 + 名詞 = 複合名詞：performance review、application fee、safety precautions","字尾：-tion / -ment / -ness / -ity 名詞；-ive / -ful / -able / -ous 形容詞；-ly 多半是副詞"],[["Our clients can buy these items at a substantial discount.","客戶能以相當大的折扣購買這些商品。（a + 形容詞 + 名詞）"],["We will keep your information confidential.","我們會將您的資料保密。（keep + 受詞 + 形容詞）"],["The firm introduced a greatly improved version.","公司推出大幅改良的版本。（副詞修飾分詞）"]],"friendly、costly、timely、likely 結尾是 -ly，但它們是形容詞。"],
+["主詞動詞一致","主詞動詞一致",["單數主詞配單數動詞，複數主詞配複數動詞","of 片語、介系詞片語、關係子句都不算主詞：The list of products is…","each、every、everyone、anyone 當主詞 → 單數動詞","a number of + 複數名詞 → 複數動詞；the number of + 複數名詞 → 單數動詞"],[["The list of new products is on the website.","新產品清單在網站上。（主詞是 list）"],["The number of applicants has increased.","應徵人數增加了。（主詞是 the number）"]],"主詞和動詞中間夾著很長的修飾語時，先把修飾語劃掉再判斷。"],
+["動詞時態","時態",["usually、every + 時間、on a regular basis → 現在簡單式","currently、now、at present → 現在進行式","yesterday、時間 + ago、last + 時間、previously → 過去簡單式","since、for / over / throughout the past + 時間段 → 現在完成式","next、in + 時間段（從現在算起）、as of next Tuesday → 未來式","by + 未來時間 → 未來完成式"],[["The firm has maintained high-quality service for the past five years.","過去五年來公司一直維持高品質服務。"],["In ten years, AI will revolutionize how we live.","十年後 AI 將徹底改變我們的生活方式。"]],"when、if、before、as soon as 開頭的時間或條件子句，用現在式代替未來式：As soon as he arrives, we will start."],
+["主動與被動","主被動",["空格後面直接接名詞（受詞）→ 主動","空格後面沒有受詞 → 被動 be + p.p.","主詞是物品、被人處理 → 多半是被動","常考慣用：be located in、be scheduled for、be required to、be expected to"],[["Plans for the new station will be revealed on Tuesday.","新車站的計畫將於週二公布。（後面沒有受詞 → 被動）"],["The new station will be transforming the city's transport system.","新車站將改變城市的交通系統。（後面有受詞 → 主動）"]],"arrive、occur、rise、happen 這類不及物動詞沒有被動。"],
+["不定詞與動名詞","不定詞動名詞",["後接 to V：want、plan、decide、hope、agree、expect、fail、refuse、strive、wish","後接 V-ing：enjoy、finish、avoid、consider、suggest、mind、recommend、deny、discontinue","介系詞後面一律接 V-ing","名詞後接 to V：the right to、an attempt to、efforts to、an opportunity to、willingness to"],[["Employees should strive to improve their time management skills.","員工應該努力提升時間管理能力。"],["The company is considering expanding its operations overseas.","公司正在考慮把業務擴展到海外。"],["Employees have the right to take paid leave every year.","員工每年都有權享有帶薪假。"]],"look forward to、be committed to、be dedicated to 的 to 是介系詞，後面接 V-ing。"],
+["分詞當形容詞","分詞",["V-ing：主動、令人…的：a challenging task、a leading company、the existing equipment、a promising candidate、a lasting impression","p.p.：被動、感到…的：qualified applicants、the attached file、the revised version、the proposed plan、the preferred means","分詞構句：Located near the airport, the hotel is popular.（飯店「被設置」→ p.p.）"],[["The qualified applicants will be contacted.","符合資格的應徵者會接到通知。"],["Working overtime every day is a challenging task.","每天加班是個有挑戰性的任務。"]],"interesting（令人感興趣的，修飾事物）vs. interested（感到興趣的，修飾人）。"],
+["過去分詞慣用語","分詞慣用語",["be delighted with 對…感到滿意","be acquainted with 熟悉","be equipped with 配備","be alarmed at 對…感到震驚","be dedicated to + V-ing 致力於","be attributed to 歸功於","be composed of 由…組成","be involved in 參與","be engaged in 從事","be absorbed in 專注於","be divided into 被分成","be associated with 與…有關聯"],[["The lab is equipped with state-of-the-art technology.","實驗室配備了最先進的技術。"],["The success is attributed to the team's hard work.","成功歸功於團隊的努力。"]],"這類題目常考後面的介系詞，要整組一起記。"],
+["關係代名詞","關係代名詞",["先行詞是人：who（主格）、whom（受格）、whose（所有格）","先行詞是物：which、that；所有格 whose","Those who + 複數動詞；Anyone who + 單數動詞","Those with + 名詞：具備…的人"],[["Those who wish to take the course need to register first.","想上這門課的人必須先報名。"],["Anyone who wishes to take the course needs to register first.","任何想上這門課的人都必須先報名。"],["Those with excellent communication skills are often successful.","溝通能力好的人通常比較成功。"]],"逗號後面不能用 that；介系詞後面只能用 which 或 whom。"],
+["連接詞與介系詞","連接詞介系詞",["後面接完整子句 → 連接詞；後面接名詞片語 → 介系詞","因為：because、since、as、now that、in that（連接詞）／because of、due to、owing to、thanks to、on account of（介系詞）","雖然：although、even though、though、while（連接詞）／despite、in spite of、notwithstanding（介系詞）","在…期間：while（連接詞）／during（介系詞）","除非：unless（連接詞）／without（介系詞）"],[["The proposal was rejected on account of insufficient details.","提案因細節不足被退回。（介系詞 + 名詞）"],["The proposal was rejected in that it lacked sufficient details.","提案被退回，因為缺乏足夠細節。（連接詞 + 子句）"],["Notwithstanding the heavy traffic, she arrived on time.","儘管交通壅塞，她還是準時抵達。"]],"先看空格後面有沒有主詞 + 動詞，再決定選連接詞還是介系詞。"],
+["介系詞與常考片語","介系詞片語",["時間：at + 時刻、on + 日期／星期、in + 月份／年份","by + 截止時間（最晚在…之前）；until + 持續到…","within + 期限：within 24 hours","within walking distance of 步行可到","behind schedule 進度落後；ahead of schedule 超前","under construction 施工中；under warranty 保固中","on a first-come, first-served basis 先到先得","in a friendly manner 以友善的方式","out of order 故障；out of stock 缺貨","in advance 事先；across the country 全國各地；up to 50% 多達五成"],[["The hotel is within walking distance of the convention center.","飯店距離會議中心步行即可到達。"],["The project is slightly behind schedule due to delays.","專案因延誤而稍微落後進度。"]],"by 和 until 最常混淆：Submit it by Friday（週五前交）／The office is open until 6 p.m.（營業到六點）。"],
+["代名詞","代名詞",["主格 I / he / they、受格 me / him / them、所有格 my / his / their","所有代名詞 mine / his / theirs、反身代名詞 myself / himself / themselves","強調主詞本身：Mr. Davis himself plans to…／…the interviews himself","by oneself = on one's own 獨自","所有格 + own + 名詞：their own laptops"],[["Mr. Davis plans to conduct the interviews himself.","戴維斯先生打算親自面試。"],["Mrs. Perry finished the task by herself.","佩里太太獨自完成了這項工作。"]],"空格後面接名詞 → 選所有格；空格在句尾強調 → 選反身代名詞。"],
+["比較級與最高級","比較",["比較級 + than：cheaper than","the + 最高級：the most popular","加強比較級用 much、far、even、still，不能用 very","as + 原級 + as：as soon as possible","the + 比較級, the + 比較級：越…就越…"],[["This model is much cheaper than the old one.","這款比舊款便宜很多。"],["The sooner you register, the better the price.","越早報名，價格越好。"]],"看到 than 選比較級；看到 the 加上 of all、in the store 選最高級。"],
+["假設語氣與倒裝","假設倒裝",["與現在相反：If + 過去式（be 用 were），would + V","與過去相反：If + had p.p.，would have p.p.","Should you have any questions = If you should have any questions","Had I known = If I had known","否定副詞放句首要倒裝：Never have I…／Not only did…","Only + 時間或條件放句首也要倒裝：Only after the meeting did we decide."],[["Should you have any questions, please contact us.","如有任何問題，請與我們聯絡。"],["Not only did sales rise, but profits also grew.","不只銷售上升，利潤也成長了。"]],"Should you…、Had I… 是多益最愛考的倒裝，看到句首空格先想到它們。"],
+["數量詞與不可數名詞","數量詞",["many、few、a few、several、a number of + 可數複數名詞","much、little、a little、an amount of + 不可數名詞","some、any、a lot of、most 兩種都可以","each、every + 單數名詞","常考不可數名詞：information、equipment、advice、luggage、furniture、merchandise、stationery"],[["We need more information before we decide.","做決定前我們需要更多資訊。"],["Every employee must wear a badge.","每位員工都必須配戴識別證。"]],"不可數名詞不能加 s，也不能用 many 或 a few 修飾。"],
+["對等連接詞","對等連接詞",["both A and B：A 和 B 都","either A or B：不是 A 就是 B","neither A nor B：A 和 B 都不","not only A but (also) B：不只 A，B 也","whether A or B：不論 A 或 B","so + 形容詞／副詞 + that；such + (a) + 名詞 + that：如此…以至於"],[["The job requires both experience and creativity.","這份工作需要經驗和創意。"],["Neither the printer nor the scanner is working.","印表機和掃描器都壞了。"]],"either…or、neither…nor 的動詞跟最靠近的主詞一致：Either the manager or the assistants are…"],
+["名詞子句與間接問句","",["that、whether、if、疑問詞開頭的子句可以當主詞或受詞","whether or not 是否","間接問句用直述句語序：Do you know where the office is?"],[["We are not sure whether the shipment will arrive on time.","我們不確定貨物是否會準時到達。"],["Could you tell me when the meeting starts?","可以告訴我會議幾點開始嗎？"]],"間接問句不要倒裝：where the office is，不是 where is the office。"]
+];
+
+let gMode="notes";
+function renderGrammarView(){
+  document.querySelectorAll("[data-gm]").forEach(x=>x.classList.toggle("on",x.dataset.gm===gMode));
+  const notes=gMode==="notes";
+  $("gNotes").classList.toggle("hide",!notes);$("gTopics").classList.toggle("hide",notes);$("gBox").classList.toggle("hide",notes);
+  $("gTitle").textContent=notes?"文法複習區":"文法測驗";$("gSubT").textContent=notes?GN.length+" 個必考重點，左右滑動看下一張":"Part 5 題型，每輪 10 題，每題附解析";
+  if(!notes){renderGTopics();renderGrammar();return}
+  if($("gNotes").dataset.built)return;
+  $("gNotes").innerHTML=`<div class="gidx">${GN.map((n,i)=>`<button class="chip" data-gj="${i}">${i+1}. ${esc(n[0])}</button>`).join("")}</div>
+  <div class="deck gdeck" id="dk-gn" data-start="0" tabindex="0">${GN.map((n,i)=>`<section class="slide gslide"><div class="sl-in">
+    <div class="sl-top"><span>${i+1} / ${GN.length}</span><span>文法重點</span></div>
+    <h3 class="gn-t">${esc(n[0])}</h3>
+    <div class="sl-body">
+      <ul class="gn-r">${n[2].map(r=>`<li>${esc(r)}</li>`).join("")}</ul>
+      <div class="gn-ex">${n[3].map(([e,z])=>`<div><button class="gn-say" data-gsay="${esc(e)}" aria-label="朗讀例句">${SPK}</button><div><div class="en">${esc(e)}</div><div class="ez">${esc(z)}</div></div></div>`).join("")}</div>
+      <div class="gn-trap"><b>常見陷阱</b>${esc(n[4])}</div>
+    </div>
+    ${n[1]&&GQ.some(q=>q[0]===n[1])?`<div class="sl-acts one"><button class="bin" data-gpractice="${esc(n[1])}">練這個主題的題目</button></div>`:""}
+  </div></section>`).join("")}</div>
+  <div class="dknav"><button data-dnav="-1" aria-label="上一張">‹</button><span id="dkpos-gn">1 / ${GN.length}</span><button data-dnav="1" aria-label="下一張">›</button></div>`;
+  $("gNotes").dataset.built="1";initDeck("gn");
+}
 /* ---------- routing ---------- */
 const VIEWS=["dragon","dex","today","tonight","bank","practice","grammar"];
 const cur=()=>{const h=location.hash.slice(1);return VIEWS.includes(h)?h:"dragon"};
@@ -1914,13 +2058,14 @@ function render(){
   document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v||(v==="dex"&&b.dataset.v==="dragon")));
   renderStats();
   if(v==="dragon")renderDragon();else if(v==="dex")renderDex();else if(v==="today")renderToday();else if(v==="tonight")renderTonight();else if(v==="bank"){renderSrcOptions();renderBank()}
-  else if(v==="practice"){if(!P)startPractice();else renderPractice()}else{renderGTopics();renderGrammar()}
+  else if(v==="practice"){if(!P)startPractice();else renderPractice()}else renderGrammarView()
 }
 addEventListener("hashchange",render);
 
 document.addEventListener("click",e=>{
   const t=e.target;
   const nb=t.closest("#nav button");if(nb){location.hash=nb.dataset.v;return}
+  if(deckClick(t))return;
   if(dragonClick(t))return;
   const wd=t.closest(".wd[data-k]");
   if(wd){
@@ -2306,7 +2451,7 @@ function renderDragon(){
   const box=$("dBox");
   if(!Object.keys(GAME.own).length){
     const st=DRAGONS.filter(d=>d.starter);
-    box.innerHTML=`<div class="dhero intro"><p class="kick">TOEIC Dragon Academy</p><h2 class="ftitle">選擇你的第一顆龍蛋</h2><p class="mute">學英文就是培育你的龍。每答對一題都會變成養分；龍蛋吃飽就會孵化，最後成長為覺醒龍。每一族主要吃不同的題型，選你最想加強的那一族。</p></div>
+    box.innerHTML=`<div class="intro2"><p class="kick">TOEIC Dragon Academy</p><h2 class="ftitle">選一顆龍蛋開始</h2><p class="mute small">答對題目就能餵養牠。每一族主要吃不同題型。</p></div>
     <div class="starters">${st.map(D=>`<button class="starter" data-pick="${D.id}" style="--rc:${RACE[D.r].col}">${dragonSVG(D,0)}<b>${esc(RACE[D.r].n)}</b><span>${esc(RACE[D.r].en)}・主要吃${esc(RACE[D.r].feed)}</span></button>`).join("")}</div>`;
     return}
   checkUnlocks();
@@ -2324,18 +2469,22 @@ function renderDragon(){
       <h2 class="ftitle">${esc(D.name)}<small>${esc(STAGE[o.st])}・${esc(D.en)}</small></h2>
       <div class="nbar"><i style="width:${pct.toFixed(1)}%"></i></div>
       <div class="nrow"><span>目前養分 <b>${o.n}</b>${o.st<4?` / ${nx}`:""}</span><span>${esc(goal)}</span></div>
-      ${o.st<4?`<div class="nextg"><span>下一個成長目標</span><b>${esc(STAGE[o.st+1])}</b>${o.st===0?`<em>孵化後解鎖專屬技能：${esc(D.skill)}</em>`:o.st===3?"<em>覺醒後全身發光，外觀與技能全面強化</em>":""}</div>`:""}
       <div class="dacts"><button class="bin" data-feed>快速餵養・10 題</button>${o.st===3&&o.n>=1000?`<button class="bok" data-trial>挑戰覺醒試煉</button>`:`<button class="bgh" data-go="practice">去練習區</button>`}</div>
+      ${o.st<4?`<div class="nextg"><span>下一個成長目標</span><b>${esc(STAGE[o.st+1])}</b>${o.st===0?`<em>孵化後解鎖專屬技能：${esc(D.skill)}</em>`:o.st===3?"<em>覺醒後全身發光，外觀與技能全面強化</em>":""}</div>`:""}
+
       <p class="mute small hint1">主要吃「${esc(RACE[D.r].feed)}」：養分 ×${D.r==="S"?"1.2":"2"}${o.st>=1?"・技能「"+esc(D.skill)+"」":""}</p>
     </div>`}
   else hero=`<div class="dhero"><h2 class="ftitle">選一隻龍來培育</h2><p class="mute">從下方的孵化室選擇。</p></div>`;
   const tasks=TASKS.map((t,i)=>{const v=Math.min(t.goal,t.f()),d=GAME.dt.cl[i];return`<div class="task ${d?"done":""}"><span class="tk">${d?"✓":""}</span><div><b>${esc(t.n)}</b><div class="tbar"><i style="width:${v/t.goal*100}%"></i></div></div><span class="tn">${d?"+15":v+"/"+t.goal}</span></div>`}).join("");
-  const near=DRAGONS.filter(D=>!GAME.own[D.id]).map(D=>({D,p:Math.min(1,uVal(D.u)/D.u.n)})).sort((a,b)=>b.p-a.p).slice(0,3);
+  const near=DRAGONS.filter(D=>!GAME.own[D.id]&&D.u.t!=="collect"&&D.u.t!=="boss").map(D=>({D,p:Math.min(1,uVal(D.u)/D.u.n)})).sort((a,b)=>b.p-a.p).slice(0,3);
   const done=GAME.dt.cl.filter(Boolean).length;
-  const tabs=`<div class="seg dtabs">${[["grow","培育"],["tasks","任務 "+done+"/3"],["nest","孵化室"],["more","更多"]].map(([k,x])=>`<button class="${dTab===k?"on":""}" data-dtab="${k}">${x}</button>`).join("")}</div>`;
+  const tabs=`<div class="seg dtabs">${[["grow","培育"],["tasks","目標 "+done+"/3"],["nest","孵化室"],["more","更多"]].map(([k,x])=>`<button class="${dTab===k?"on":""}" data-dtab="${k}">${x}</button>`).join("")}</div>`;
   let body="";
   if(dTab==="grow")body=hero;
-  else if(dTab==="tasks")body=`<div class="panel"><div class="ph"><h3>今日任務</h3><span class="mute small">每項 +15 養分</span></div>${tasks}</div>
+  else if(dTab==="tasks")body=`<div class="panel"><div class="ph"><h3>學習目標</h3><span class="mute small">1/31 前學會 2,650 字</span></div>
+    <div class="goalp"><div class="ring"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15.5" fill="none" stroke="#2e3757" stroke-width="4"/><circle id="gArc" cx="18" cy="18" r="15.5" fill="none" stroke="#ffd76a" stroke-width="4" stroke-linecap="round" stroke-dasharray="0 100" pathLength="100"/></svg><b id="gPct">0%</b></div>
+    <div><div class="gt"><strong id="gOk">0</strong> / 2,650 已學會</div><div class="gs"><div><b id="gRe">0</b>需複習</div><div><b id="gDays">0</b>距 1/31 天</div><div><b id="gPace">0</b>每天需學會</div></div></div></div></div>
+  <div class="panel"><div class="ph"><h3>今日任務</h3><span class="mute small">每項 +15 養分</span></div>${tasks}</div>
   <div class="panel"><div class="ph"><h3>即將獲得的龍蛋</h3><button class="link" data-go="dex">圖鑑</button></div>
     ${near.map(({D,p})=>`<div class="near"><div class="nicon">${dragonSVG(D,0,{sil:true,anim:false})}</div><div><b>${esc(RACE[D.r].n)}・<span style="color:${RAR[D.rar].c}">${RAR[D.rar].n}</span></b><div class="mute small">${esc(uText(D.u))}</div><div class="tbar"><i style="width:${p*100}%"></i></div></div><span class="tn">${Math.min(uVal(D.u),D.u.n)}/${D.u.n}</span></div>`).join("")}</div>`;
   else if(dTab==="nest")body=`<div class="panel"><div class="ph"><h3>孵化室</h3><span class="mute small">已擁有 ${owned.length} / 50</span></div>
@@ -2347,7 +2496,8 @@ function renderDragon(){
     <div class="dacts" style="margin:0"><button class="bgh" data-backup>匯出完整備份</button>${LOCAL?`<button class="bgh" data-imp>匯入備份或單字包</button>`:`<span></span>`}</div>
     <textarea id="bkTxt" class="hide" rows="4"></textarea>
     ${LOCAL?`<button class="bin wide hide" id="impGo" data-impgo>確認匯入</button><p class="mute small">備份包含單字進度、龍族進度和所有單字批次。</p>`:`<p class="mute small">匯出的備份可以匯入離線版，把進度帶過去。</p>`}</div>`;
-  box.innerHTML=tabs+body;
+  box.innerHTML=tabs+body;renderStats();
+  if(dTab==="more"){const st=$("sync").textContent;const p=document.createElement("p");p.className="mute small";p.style.margin="0 4px 12px";p.textContent="狀態："+st;box.appendChild(p)}
   if(DEFERRED)box.querySelectorAll("[data-install]").forEach(x=>x.classList.remove("hide"));
 }
 
@@ -2415,7 +2565,7 @@ rebuild();render();
 /* ---------- database ---------- */
 (async()=>{
   const timer=setTimeout(()=>{if(!ready)$("sync").textContent="暫時連不上雲端，先顯示這台裝置上的資料。"},10000);
-  if(LOCAL){clearTimeout(timer);mode="local";$("sync").textContent="離線版：所有進度都存在這支手機裡，記得偶爾匯出備份。";$("subline").textContent="每天自動排出 50 個字・晚上再複習一次";try{if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js")}catch(e){}return}
+  if(LOCAL){clearTimeout(timer);mode="local";$("sync").textContent="離線版・進度存在這支手機（記得定期備份）";$("subline").textContent="每天自動排出 50 個字・晚上再複習一次";try{if("serviceWorker" in navigator&&location.protocol.startsWith("http"))navigator.serviceWorker.register("sw.js")}catch(e){}return}
   try{db=window.claude&&window.claude.use?await window.claude.use("db"):null}catch(e){db=null}
   if(!db){clearTimeout(timer);mode="local";$("sync").textContent="離線模式：進度只存在這台裝置。";return}
   mode="db";
@@ -2436,7 +2586,7 @@ rebuild();render();
     for(const k in PEND)nx[k]=PEND[k];
     ST=nx;saveLocal();
     if(!s.metadata.fromCache){ready=true;clearTimeout(timer);$("sync").textContent="已同步・手機和電腦看到同一份進度"}
-    const v=cur();renderStats();renderTonightProg();if(v==="tonight"||v==="bank")render();else if(v==="today")renderToday();
+    const v=cur();renderStats();renderTonightProg();if(document.querySelector(".deck")){patchDecks()}else if(v==="tonight"||v==="bank")render();else if(v==="today")renderToday();
   },e=>{clearTimeout(timer);$("sync").textContent="讀取進度失敗（"+(e&&e.code||"")+"）"});
 })();
 }
