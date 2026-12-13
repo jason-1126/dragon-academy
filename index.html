@@ -497,6 +497,10 @@ textarea{width:100%;margin-top:8px;font:12px/1.4 monospace;padding:10px;border-r
 .dfx{position:absolute;font-size:18px;pointer-events:none;z-index:2;animation:dfly 1.3s ease-out forwards;opacity:0}
 @keyframes dfly{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-70px) scale(1.2)}}
 @media (prefers-reduced-motion:reduce){.live *,.dart svg,.dfx{animation:none!important}}
+body{position:relative}
+#toasts{position:absolute!important;top:calc(var(--padT,0px) + 12px)!important;z-index:60}
+#toasts .toast{font-size:14px;max-width:100%;zoom:var(--nz,1)}
+#modal{position:absolute!important;inset:0!important}
 </style>
 
 <script>
@@ -2632,7 +2636,7 @@ function renderDragon(){
   else if(dTab==="nest")body=`<div class="panel"><div class="ph"><h3>孵化室</h3><span class="mute small">已擁有 ${owned.length} / 50</span></div>
     <div class="nestg">${owned.map(id=>{const D=DBY[id],o=GAME.own[id];return`<button class="nestc ${id===GAME.partner?"on":""}" data-partner="${id}" style="--rc:${RACE[D.r].col}">${dragonSVG(D,o.st,{anim:false})}<b>${esc(D.name)}</b><span>${esc(STAGE[o.st])}・${o.n}</span></button>`}).join("")}</div>
     <p class="mute small">點一下切換培育中的龍，養分只會給培育中的那一隻。</p><button class="bgh wide" data-go="dex">打開完整圖鑑（50 隻）</button></div>`;
-  else body=`<div class="panel"><div class="ph"><h3>文字大小</h3><span class="mute small">只調整內容字體・v16</span></div>
+  else body=`<div class="panel"><div class="ph"><h3>文字大小</h3><span class="mute small">只調整內容字體・v17</span></div>
     <div class="seg" style="display:flex">${[["0.5","極小"],["0.65","很小"],["0.8","小"],["1","標準"],["1.15","大"]].map(([v,x])=>`<button style="flex:1" class="${String(+(localStorage.getItem("uiScale")||1))===v?"on":""}" data-uis="${v}">${x}</button>`).join("")}</div>
     <p class="mute small">手機的字型設定很大時，App 會自動縮回；如果字還是太大，直接選「很小」或「極小」。</p><div class="ph" style="margin-top:10px"><h3>上下留白</h3><span class="mute small">上面或下面被遮住時調整</span></div><div class="seg" style="display:flex">${[["-1","自動"],["0","不留"],["24","少"],["40","中"],["56","多"]].map(([v,x])=>`<button style="flex:1" class="${String(+(localStorage.getItem("padB")||-1))===v?"on":""}" data-pad="${v}">${x}</button>`).join("")}</div><p class="mute small" id="uidiag"></p></div>
   <div class="panel"><div class="ph"><h3>安裝到手機</h3></div><button class="bin wide hide" data-install>安裝龍族學院到手機</button><p class="mute small">如果沒有出現安裝按鈕：在手機 Chrome 點右上角「⋮」→「安裝應用程式」或「加到主畫面」。</p></div>
